@@ -1,0 +1,310 @@
+[
+ {
+  "id": "kick_gigante",
+  "type": "kick",
+  "name": "Bombo gigante (24\" sem abafador, afinado em baixo)",
+  "credit": "Big Rusty Drums, Karoryfer · CC0",
+  "pack": "biblioteca",
+  "layers": [
+   [
+    "kick_gigante_0_0.mp3",
+    "kick_gigante_0_1.mp3"
+   ],
+   [
+    "kick_gigante_1_0.mp3",
+    "kick_gigante_1_1.mp3"
+   ],
+   [
+    "kick_gigante_2_0.mp3",
+    "kick_gigante_2_1.mp3"
+   ]
+  ]
+ },
+ {
+  "id": "kick_aberto",
+  "type": "kick",
+  "name": "Bombo 24\" sem abafador",
+  "credit": "Big Rusty Drums, Karoryfer · CC0",
+  "pack": "biblioteca",
+  "layers": [
+   [
+    "kick_aberto_0_0.mp3",
+    "kick_aberto_0_1.mp3"
+   ],
+   [
+    "kick_aberto_1_0.mp3",
+    "kick_aberto_1_1.mp3"
+   ],
+   [
+    "kick_aberto_2_0.mp3",
+    "kick_aberto_2_1.mp3"
+   ]
+  ]
+ },
+ {
+  "id": "kick_grancassa",
+  "type": "kick",
+  "name": "Gran cassa de orquestra",
+  "credit": "VCSL · CC0",
+  "pack": "biblioteca",
+  "layers": [
+   [
+    "kick_grancassa_0_0.mp3",
+    "kick_grancassa_0_1.mp3"
+   ],
+   [
+    "kick_grancassa_1_0.mp3"
+   ],
+   [
+    "kick_grancassa_2_0.mp3"
+   ]
+  ]
+ },
+ {
+  "id": "sn_22x5",
+  "type": "snare",
+  "name": "Tarola 22×5 mogno (diâmetro grande)",
+  "credit": "Frankensnare, Karoryfer Samples · CC0",
+  "pack": "biblioteca",
+  "layers": [
+   [
+    "sn_22x5_0_0.mp3",
+    "sn_22x5_0_1.mp3"
+   ],
+   [
+    "sn_22x5_1_0.mp3",
+    "sn_22x5_1_1.mp3"
+   ],
+   [
+    "sn_22x5_2_0.mp3",
+    "sn_22x5_2_1.mp3"
+   ],
+   [
+    "sn_22x5_3_0.mp3",
+    "sn_22x5_3_1.mp3"
+   ]
+  ]
+ },
+ {
+  "id": "sn_20x6",
+  "type": "snare",
+  "name": "Tarola 20×6 choupo (diâmetro grande)",
+  "credit": "Frankensnare, Karoryfer Samples · CC0",
+  "pack": "biblioteca",
+  "layers": [
+   [
+    "sn_20x6_0_0.mp3",
+    "sn_20x6_0_1.mp3"
+   ],
+   [
+    "sn_20x6_1_0.mp3",
+    "sn_20x6_1_1.mp3"
+   ],
+   [
+    "sn_20x6_2_0.mp3",
+    "sn_20x6_2_1.mp3"
+   ]
+  ]
+ },
+ {
+  "id": "sn_20x12",
+  "type": "snare",
+  "name": "Tarola 20×12 amieiro (grande e funda)",
+  "credit": "Frankensnare, Karoryfer Samples · CC0",
+  "pack": "biblioteca",
+  "layers": [
+   [
+    "sn_20x12_0_0.mp3",
+    "sn_20x12_0_1.mp3"
+   ],
+   [
+    "sn_20x12_1_0.mp3",
+    "sn_20x12_1_1.mp3"
+   ],
+   [
+    "sn_20x12_2_0.mp3",
+    "sn_20x12_2_1.mp3"
+   ]
+  ]
+ },
+ {
+  "id": "sn_13x9",
+  "type": "snare",
+  "name": "Tarola 13×9 bétula (muito funda)",
+  "credit": "Frankensnare, Karoryfer Samples · CC0",
+  "pack": "biblioteca",
+  "layers": [
+   [
+    "sn_13x9_0_0.mp3",
+    "sn_13x9_0_1.mp3"
+   ],
+   [
+    "sn_13x9_1_0.mp3",
+    "sn_13x9_1_1.mp3"
+   ],
+   [
+    "sn_13x9_2_0.mp3",
+    "sn_13x9_2_1.mp3"
+   ]
+  ]
+ },
+ {
+  "id": "sn_14x8al",
+  "type": "snare",
+  "name": "Tarola 14×8 alumínio (funda)",
+  "credit": "Frankensnare, Karoryfer Samples · CC0",
+  "pack": "biblioteca",
+  "layers": [
+   [
+    "sn_14x8al_0_0.mp3",
+    "sn_14x8al_0_1.mp3"
+   ],
+   [
+    "sn_14x8al_1_0.mp3",
+    "sn_14x8al_1_1.mp3"
+   ],
+   [
+    "sn_14x8al_2_0.mp3",
+    "sn_14x8al_2_1.mp3"
+   ],
+   [
+    "sn_14x8al_3_0.mp3",
+    "sn_14x8al_3_1.mp3"
+   ]
+  ]
+ },
+ {
+  "id": "sn_14x8bi",
+  "type": "snare",
+  "name": "Tarola 14×8 bétula (funda)",
+  "credit": "Frankensnare, Karoryfer Samples · CC0",
+  "pack": "biblioteca",
+  "layers": [
+   [
+    "sn_14x8bi_0_0.mp3",
+    "sn_14x8bi_0_1.mp3"
+   ],
+   [
+    "sn_14x8bi_1_0.mp3",
+    "sn_14x8bi_1_1.mp3"
+   ],
+   [
+    "sn_14x8bi_2_0.mp3",
+    "sn_14x8bi_2_1.mp3"
+   ]
+  ]
+ },
+ {
+  "id": "sn_16x7",
+  "type": "snare",
+  "name": "Tarola 16×7 sapele",
+  "credit": "Frankensnare, Karoryfer Samples · CC0",
+  "pack": "biblioteca",
+  "layers": [
+   [
+    "sn_16x7_0_0.mp3",
+    "sn_16x7_0_1.mp3"
+   ],
+   [
+    "sn_16x7_1_0.mp3",
+    "sn_16x7_1_1.mp3"
+   ],
+   [
+    "sn_16x7_2_0.mp3",
+    "sn_16x7_2_1.mp3"
+   ],
+   [
+    "sn_16x7_3_0.mp3",
+    "sn_16x7_3_1.mp3"
+   ]
+  ]
+ },
+ {
+  "id": "sn_14x65",
+  "type": "snare",
+  "name": "Tarola 14×6,5 ácer",
+  "credit": "Frankensnare, Karoryfer Samples · CC0",
+  "pack": "biblioteca",
+  "layers": [
+   [
+    "sn_14x65_0_0.mp3",
+    "sn_14x65_0_1.mp3"
+   ],
+   [
+    "sn_14x65_1_0.mp3",
+    "sn_14x65_1_1.mp3"
+   ],
+   [
+    "sn_14x65_2_0.mp3",
+    "sn_14x65_2_1.mp3"
+   ],
+   [
+    "sn_14x65_3_0.mp3",
+    "sn_14x65_3_1.mp3"
+   ]
+  ]
+ },
+ {
+  "id": "sn_14x5",
+  "type": "snare",
+  "name": "Tarola 14×5 ácer",
+  "credit": "Frankensnare, Karoryfer Samples · CC0",
+  "pack": "biblioteca",
+  "layers": [
+   [
+    "sn_14x5_0_0.mp3",
+    "sn_14x5_0_1.mp3"
+   ],
+   [
+    "sn_14x5_1_0.mp3",
+    "sn_14x5_1_1.mp3"
+   ],
+   [
+    "sn_14x5_2_0.mp3",
+    "sn_14x5_2_1.mp3"
+   ]
+  ]
+ },
+ {
+  "id": "sn_12x5",
+  "type": "snare",
+  "name": "Tarola 12×5 aço",
+  "credit": "Frankensnare, Karoryfer Samples · CC0",
+  "pack": "biblioteca",
+  "layers": [
+   [
+    "sn_12x5_0_0.mp3",
+    "sn_12x5_0_1.mp3"
+   ],
+   [
+    "sn_12x5_1_0.mp3",
+    "sn_12x5_1_1.mp3"
+   ],
+   [
+    "sn_12x5_2_0.mp3",
+    "sn_12x5_2_1.mp3"
+   ]
+  ]
+ },
+ {
+  "id": "sn_10x6",
+  "type": "snare",
+  "name": "Tarola 10×6 freixo (piccolo)",
+  "credit": "Frankensnare, Karoryfer Samples · CC0",
+  "pack": "biblioteca",
+  "layers": [
+   [
+    "sn_10x6_0_0.mp3",
+    "sn_10x6_0_1.mp3"
+   ],
+   [
+    "sn_10x6_1_0.mp3",
+    "sn_10x6_1_1.mp3"
+   ],
+   [
+    "sn_10x6_2_0.mp3",
+    "sn_10x6_2_1.mp3"
+   ]
+  ]
+ }
+]

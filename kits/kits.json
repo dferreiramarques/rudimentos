@@ -1,0 +1,2076 @@
+[
+ {
+  "id": "clube",
+  "name": "Clube de jazz",
+  "desc": "Kit da casa da Virtuosity (Boston), tocado com baquetas por Austin McMahon. Close + overheads + sala.",
+  "credit": "Virtuosity Drums · CC0",
+  "url": "https://github.com/sfzinstruments/virtuosity_drums",
+  "tune": {
+   "tomf": -4
+  },
+  "map": {
+   "kick": [
+    [
+     "kick_0_0.mp3",
+     "kick_0_1.mp3"
+    ],
+    [
+     "kick_1_0.mp3",
+     "kick_1_1.mp3"
+    ],
+    [
+     "kick_2_0.mp3",
+     "kick_2_1.mp3"
+    ]
+   ],
+   "snare": [
+    [
+     "snare_0_0.mp3",
+     "snare_0_1.mp3"
+    ],
+    [
+     "snare_1_0.mp3",
+     "snare_1_1.mp3"
+    ],
+    [
+     "snare_2_0.mp3",
+     "snare_2_1.mp3"
+    ],
+    [
+     "snare_3_0.mp3",
+     "snare_3_1.mp3"
+    ]
+   ],
+   "snare_z": [
+    [
+     "snare_z_0_0.mp3"
+    ],
+    [
+     "snare_z_1_0.mp3"
+    ],
+    [
+     "snare_z_2_0.mp3"
+    ]
+   ],
+   "snare_f": [
+    [
+     "snare_f_0_0.mp3"
+    ],
+    [
+     "snare_f_1_0.mp3"
+    ]
+   ],
+   "rim": [
+    [
+     "rim_0_0.mp3",
+     "rim_0_1.mp3"
+    ],
+    [
+     "rim_1_0.mp3",
+     "rim_1_1.mp3"
+    ]
+   ],
+   "hhc": [
+    [
+     "hhc_0_0.mp3",
+     "hhc_0_1.mp3"
+    ],
+    [
+     "hhc_1_0.mp3",
+     "hhc_1_1.mp3"
+    ],
+    [
+     "hhc_2_0.mp3",
+     "hhc_2_1.mp3"
+    ]
+   ],
+   "hho": [
+    [
+     "hho_0_0.mp3",
+     "hho_0_1.mp3"
+    ],
+    [
+     "hho_1_0.mp3",
+     "hho_1_1.mp3"
+    ]
+   ],
+   "hhp": [
+    [
+     "hhp_0_0.mp3",
+     "hhp_0_1.mp3"
+    ],
+    [
+     "hhp_1_0.mp3",
+     "hhp_1_1.mp3"
+    ]
+   ],
+   "ride": [
+    [
+     "ride_0_0.mp3",
+     "ride_0_1.mp3"
+    ],
+    [
+     "ride_1_0.mp3",
+     "ride_1_1.mp3"
+    ],
+    [
+     "ride_2_0.mp3",
+     "ride_2_1.mp3"
+    ]
+   ],
+   "bell": [
+    [
+     "bell_0_0.mp3",
+     "bell_0_1.mp3"
+    ],
+    [
+     "bell_1_0.mp3",
+     "bell_1_1.mp3"
+    ]
+   ],
+   "crash": [
+    [
+     "crash_0_0.mp3",
+     "crash_0_1.mp3"
+    ],
+    [
+     "crash_1_0.mp3",
+     "crash_1_1.mp3"
+    ]
+   ],
+   "tomh": [
+    [
+     "tomh_0_0.mp3",
+     "tomh_0_1.mp3"
+    ],
+    [
+     "tomh_1_0.mp3",
+     "tomh_1_1.mp3"
+    ],
+    [
+     "tomh_2_0.mp3",
+     "tomh_2_1.mp3"
+    ]
+   ],
+   "toml": [
+    [
+     "toml_0_0.mp3",
+     "toml_0_1.mp3"
+    ],
+    [
+     "toml_1_0.mp3",
+     "toml_1_1.mp3"
+    ],
+    [
+     "toml_2_0.mp3",
+     "toml_2_1.mp3"
+    ]
+   ],
+   "tomf": [
+    [
+     "tomf_0_0.mp3",
+     "tomf_0_1.mp3"
+    ],
+    [
+     "tomf_1_0.mp3",
+     "tomf_1_1.mp3"
+    ],
+    [
+     "tomf_2_0.mp3",
+     "tomf_2_1.mp3"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "clube-lofi",
+  "name": "Clube de jazz · micro lo-fi",
+  "desc": "O mesmo kit captado pelo microfone lo-fi: fino, comprimido, com cor de cassete.",
+  "credit": "Virtuosity Drums · CC0",
+  "url": "https://github.com/sfzinstruments/virtuosity_drums",
+  "tune": {
+   "tomf": -4
+  },
+  "map": {
+   "kick": [
+    [
+     "kick_0_0.mp3",
+     "kick_0_1.mp3"
+    ],
+    [
+     "kick_1_0.mp3",
+     "kick_1_1.mp3"
+    ],
+    [
+     "kick_2_0.mp3",
+     "kick_2_1.mp3"
+    ]
+   ],
+   "snare": [
+    [
+     "snare_0_0.mp3",
+     "snare_0_1.mp3"
+    ],
+    [
+     "snare_1_0.mp3",
+     "snare_1_1.mp3"
+    ],
+    [
+     "snare_2_0.mp3",
+     "snare_2_1.mp3"
+    ],
+    [
+     "snare_3_0.mp3",
+     "snare_3_1.mp3"
+    ]
+   ],
+   "snare_z": [
+    [
+     "snare_z_0_0.mp3"
+    ],
+    [
+     "snare_z_1_0.mp3"
+    ],
+    [
+     "snare_z_2_0.mp3"
+    ]
+   ],
+   "snare_f": [
+    [
+     "snare_f_0_0.mp3"
+    ],
+    [
+     "snare_f_1_0.mp3"
+    ]
+   ],
+   "rim": [
+    [
+     "rim_0_0.mp3",
+     "rim_0_1.mp3"
+    ],
+    [
+     "rim_1_0.mp3",
+     "rim_1_1.mp3"
+    ]
+   ],
+   "hhc": [
+    [
+     "hhc_0_0.mp3",
+     "hhc_0_1.mp3"
+    ],
+    [
+     "hhc_1_0.mp3",
+     "hhc_1_1.mp3"
+    ],
+    [
+     "hhc_2_0.mp3",
+     "hhc_2_1.mp3"
+    ]
+   ],
+   "hho": [
+    [
+     "hho_0_0.mp3",
+     "hho_0_1.mp3"
+    ],
+    [
+     "hho_1_0.mp3",
+     "hho_1_1.mp3"
+    ]
+   ],
+   "hhp": [
+    [
+     "hhp_0_0.mp3",
+     "hhp_0_1.mp3"
+    ],
+    [
+     "hhp_1_0.mp3",
+     "hhp_1_1.mp3"
+    ]
+   ],
+   "ride": [
+    [
+     "ride_0_0.mp3",
+     "ride_0_1.mp3"
+    ],
+    [
+     "ride_1_0.mp3",
+     "ride_1_1.mp3"
+    ],
+    [
+     "ride_2_0.mp3",
+     "ride_2_1.mp3"
+    ]
+   ],
+   "bell": [
+    [
+     "bell_0_0.mp3",
+     "bell_0_1.mp3"
+    ],
+    [
+     "bell_1_0.mp3",
+     "bell_1_1.mp3"
+    ]
+   ],
+   "crash": [
+    [
+     "crash_0_0.mp3",
+     "crash_0_1.mp3"
+    ],
+    [
+     "crash_1_0.mp3",
+     "crash_1_1.mp3"
+    ]
+   ],
+   "tomh": [
+    [
+     "tomh_0_0.mp3",
+     "tomh_0_1.mp3"
+    ],
+    [
+     "tomh_1_0.mp3",
+     "tomh_1_1.mp3"
+    ],
+    [
+     "tomh_2_0.mp3",
+     "tomh_2_1.mp3"
+    ]
+   ],
+   "toml": [
+    [
+     "toml_0_0.mp3",
+     "toml_0_1.mp3"
+    ],
+    [
+     "toml_1_0.mp3",
+     "toml_1_1.mp3"
+    ],
+    [
+     "toml_2_0.mp3",
+     "toml_2_1.mp3"
+    ]
+   ],
+   "tomf": [
+    [
+     "tomf_0_0.mp3",
+     "tomf_0_1.mp3"
+    ],
+    [
+     "tomf_1_0.mp3",
+     "tomf_1_1.mp3"
+    ],
+    [
+     "tomf_2_0.mp3",
+     "tomf_2_1.mp3"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "rusty",
+  "name": "Big Rusty · baquetas",
+  "desc": "Kit enorme dos anos 80, da Polónia: bombo de 24\", timbalões de 14/18/22\". Som de sala grande.",
+  "credit": "Big Rusty Drums, Karoryfer Samples · CC0",
+  "url": "https://github.com/sfzinstruments/karoryfer.big-rusty-drums",
+  "tune": {},
+  "map": {
+   "kick": [
+    [
+     "kick_0_0.mp3",
+     "kick_0_1.mp3"
+    ],
+    [
+     "kick_1_0.mp3",
+     "kick_1_1.mp3"
+    ],
+    [
+     "kick_2_0.mp3",
+     "kick_2_1.mp3"
+    ],
+    [
+     "kick_3_0.mp3",
+     "kick_3_1.mp3"
+    ]
+   ],
+   "snare": [
+    [
+     "snare_0_0.mp3",
+     "snare_0_1.mp3"
+    ],
+    [
+     "snare_1_0.mp3",
+     "snare_1_1.mp3"
+    ],
+    [
+     "snare_2_0.mp3",
+     "snare_2_1.mp3"
+    ],
+    [
+     "snare_3_0.mp3",
+     "snare_3_1.mp3"
+    ]
+   ],
+   "rim": [
+    [
+     "rim_0_0.mp3",
+     "rim_0_1.mp3"
+    ],
+    [
+     "rim_1_0.mp3",
+     "rim_1_1.mp3"
+    ]
+   ],
+   "hhc": [
+    [
+     "hhc_0_0.mp3",
+     "hhc_0_1.mp3"
+    ],
+    [
+     "hhc_1_0.mp3",
+     "hhc_1_1.mp3"
+    ],
+    [
+     "hhc_2_0.mp3",
+     "hhc_2_1.mp3"
+    ]
+   ],
+   "hho": [
+    [
+     "hho_0_0.mp3",
+     "hho_0_1.mp3"
+    ],
+    [
+     "hho_1_0.mp3",
+     "hho_1_1.mp3"
+    ]
+   ],
+   "hhp": [
+    [
+     "hhp_0_0.mp3",
+     "hhp_0_1.mp3"
+    ],
+    [
+     "hhp_1_0.mp3",
+     "hhp_1_1.mp3"
+    ]
+   ],
+   "ride": [
+    [
+     "ride_0_0.mp3",
+     "ride_0_1.mp3"
+    ],
+    [
+     "ride_1_0.mp3",
+     "ride_1_1.mp3"
+    ],
+    [
+     "ride_2_0.mp3",
+     "ride_2_1.mp3"
+    ]
+   ],
+   "bell": [
+    [
+     "bell_0_0.mp3",
+     "bell_0_1.mp3"
+    ],
+    [
+     "bell_1_0.mp3",
+     "bell_1_1.mp3"
+    ]
+   ],
+   "crash": [
+    [
+     "crash_0_0.mp3",
+     "crash_0_1.mp3"
+    ],
+    [
+     "crash_1_0.mp3",
+     "crash_1_1.mp3"
+    ]
+   ],
+   "tomh": [
+    [
+     "tomh_0_0.mp3",
+     "tomh_0_1.mp3"
+    ],
+    [
+     "tomh_1_0.mp3",
+     "tomh_1_1.mp3"
+    ],
+    [
+     "tomh_2_0.mp3",
+     "tomh_2_1.mp3"
+    ]
+   ],
+   "toml": [
+    [
+     "toml_0_0.mp3",
+     "toml_0_1.mp3"
+    ],
+    [
+     "toml_1_0.mp3",
+     "toml_1_1.mp3"
+    ],
+    [
+     "toml_2_0.mp3",
+     "toml_2_1.mp3"
+    ]
+   ],
+   "tomf": [
+    [
+     "tomf_0_0.mp3",
+     "tomf_0_1.mp3"
+    ],
+    [
+     "tomf_1_0.mp3",
+     "tomf_1_1.mp3"
+    ],
+    [
+     "tomf_2_0.mp3",
+     "tomf_2_1.mp3"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "escovas",
+  "name": "Big Rusty · escovas",
+  "desc": "O mesmo kit tocado com escovas. O buzz roll vira varrimento circular de escova na caixa.",
+  "credit": "Big Rusty Drums, Karoryfer Samples · CC0",
+  "url": "https://github.com/sfzinstruments/karoryfer.big-rusty-drums",
+  "tune": {},
+  "map": {
+   "kick": [
+    [
+     "kick_0_0.mp3",
+     "kick_0_1.mp3"
+    ],
+    [
+     "kick_1_0.mp3",
+     "kick_1_1.mp3"
+    ],
+    [
+     "kick_2_0.mp3",
+     "kick_2_1.mp3"
+    ],
+    [
+     "kick_3_0.mp3",
+     "kick_3_1.mp3"
+    ]
+   ],
+   "snare": [
+    [
+     "snare_0_0.mp3",
+     "snare_0_1.mp3"
+    ],
+    [
+     "snare_1_0.mp3",
+     "snare_1_1.mp3"
+    ],
+    [
+     "snare_2_0.mp3",
+     "snare_2_1.mp3"
+    ],
+    [
+     "snare_3_0.mp3",
+     "snare_3_1.mp3"
+    ]
+   ],
+   "snare_z": [
+    [
+     "snare_z_0_0.mp3",
+     "snare_z_0_1.mp3"
+    ],
+    [
+     "snare_z_1_0.mp3",
+     "snare_z_1_1.mp3"
+    ],
+    [
+     "snare_z_2_0.mp3",
+     "snare_z_2_1.mp3"
+    ],
+    [
+     "snare_z_3_0.mp3",
+     "snare_z_3_1.mp3"
+    ]
+   ],
+   "rim": [
+    [
+     "rim_0_0.mp3",
+     "rim_0_1.mp3"
+    ],
+    [
+     "rim_1_0.mp3",
+     "rim_1_1.mp3"
+    ]
+   ],
+   "hhc": [
+    [
+     "hhc_0_0.mp3",
+     "hhc_0_1.mp3"
+    ],
+    [
+     "hhc_1_0.mp3",
+     "hhc_1_1.mp3"
+    ],
+    [
+     "hhc_2_0.mp3",
+     "hhc_2_1.mp3"
+    ]
+   ],
+   "hho": [
+    [
+     "hho_0_0.mp3",
+     "hho_0_1.mp3"
+    ],
+    [
+     "hho_1_0.mp3",
+     "hho_1_1.mp3"
+    ]
+   ],
+   "hhp": [
+    [
+     "hhp_0_0.mp3",
+     "hhp_0_1.mp3"
+    ],
+    [
+     "hhp_1_0.mp3",
+     "hhp_1_1.mp3"
+    ]
+   ],
+   "ride": [
+    [
+     "ride_0_0.mp3",
+     "ride_0_1.mp3"
+    ],
+    [
+     "ride_1_0.mp3",
+     "ride_1_1.mp3"
+    ],
+    [
+     "ride_2_0.mp3",
+     "ride_2_1.mp3"
+    ]
+   ],
+   "bell": [
+    [
+     "bell_0_0.mp3",
+     "bell_0_1.mp3"
+    ],
+    [
+     "bell_1_0.mp3",
+     "bell_1_1.mp3"
+    ]
+   ],
+   "crash": [
+    [
+     "crash_0_0.mp3",
+     "crash_0_1.mp3"
+    ],
+    [
+     "crash_1_0.mp3",
+     "crash_1_1.mp3"
+    ]
+   ],
+   "tomh": [
+    [
+     "tomh_0_0.mp3",
+     "tomh_0_1.mp3"
+    ],
+    [
+     "tomh_1_0.mp3",
+     "tomh_1_1.mp3"
+    ],
+    [
+     "tomh_2_0.mp3",
+     "tomh_2_1.mp3"
+    ]
+   ],
+   "toml": [
+    [
+     "toml_0_0.mp3",
+     "toml_0_1.mp3"
+    ],
+    [
+     "toml_1_0.mp3",
+     "toml_1_1.mp3"
+    ],
+    [
+     "toml_2_0.mp3",
+     "toml_2_1.mp3"
+    ]
+   ],
+   "tomf": [
+    [
+     "tomf_0_0.mp3",
+     "tomf_0_1.mp3"
+    ],
+    [
+     "tomf_1_0.mp3",
+     "tomf_1_1.mp3"
+    ],
+    [
+     "tomf_2_0.mp3",
+     "tomf_2_1.mp3"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "pearl",
+  "name": "Black Pearl · rock",
+  "desc": "Pearl de 5 peças com pratos Sabian. Seco e direto, bom para rock e pop.",
+  "credit": "AVL Drumkits, Glen MacArthur · CC-BY-SA 4.0",
+  "url": "https://github.com/oramics/sampled/tree/master/DRUMS/avl-drumkits-1.1",
+  "tune": {},
+  "map": {
+   "kick": [
+    [
+     "kick_0_0.mp3"
+    ],
+    [
+     "kick_1_0.mp3"
+    ],
+    [
+     "kick_2_0.mp3"
+    ],
+    [
+     "kick_3_0.mp3"
+    ]
+   ],
+   "snare": [
+    [
+     "snare_0_0.mp3"
+    ],
+    [
+     "snare_3_0.mp3"
+    ],
+    [
+     "snare_1_0.mp3"
+    ],
+    [
+     "snare_2_0.mp3"
+    ]
+   ],
+   "rim": [
+    [
+     "rim_0_0.mp3"
+    ],
+    [
+     "rim_1_0.mp3"
+    ]
+   ],
+   "hhc": [
+    [
+     "hhc_0_0.mp3"
+    ],
+    [
+     "hhc_2_0.mp3"
+    ],
+    [
+     "hhc_3_0.mp3"
+    ],
+    [
+     "hhc_1_0.mp3"
+    ]
+   ],
+   "hho": [
+    [
+     "hho_0_0.mp3"
+    ],
+    [
+     "hho_1_0.mp3"
+    ]
+   ],
+   "hhp": [
+    [
+     "hhp_0_0.mp3"
+    ],
+    [
+     "hhp_1_0.mp3"
+    ]
+   ],
+   "ride": [
+    [
+     "ride_0_0.mp3"
+    ],
+    [
+     "ride_2_0.mp3"
+    ],
+    [
+     "ride_1_0.mp3"
+    ]
+   ],
+   "bell": [
+    [
+     "bell_1_0.mp3"
+    ],
+    [
+     "bell_0_0.mp3"
+    ]
+   ],
+   "crash": [
+    [
+     "crash_0_0.mp3"
+    ],
+    [
+     "crash_1_0.mp3"
+    ]
+   ],
+   "tomh": [
+    [
+     "tomh_1_0.mp3"
+    ],
+    [
+     "tomh_0_0.mp3"
+    ],
+    [
+     "tomh_2_0.mp3"
+    ]
+   ],
+   "toml": [
+    [
+     "toml_0_0.mp3"
+    ],
+    [
+     "toml_1_0.mp3"
+    ],
+    [
+     "toml_2_0.mp3"
+    ]
+   ],
+   "tomf": [
+    [
+     "tomf_0_0.mp3"
+    ],
+    [
+     "tomf_2_0.mp3"
+    ],
+    [
+     "tomf_1_0.mp3"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "zeppelin",
+  "name": "Red Zeppelin · rock pesado",
+  "desc": "Ludwig com bombo de 26\" e caixa Porkpie, pratos Zildjian. Grande e grave.",
+  "credit": "AVL Drumkits, Glen MacArthur · CC-BY-SA 4.0",
+  "url": "https://github.com/oramics/sampled/tree/master/DRUMS/avl-drumkits-1.1",
+  "tune": {},
+  "map": {
+   "kick": [
+    [
+     "kick_0_0.mp3"
+    ],
+    [
+     "kick_1_0.mp3"
+    ],
+    [
+     "kick_2_0.mp3"
+    ],
+    [
+     "kick_3_0.mp3"
+    ]
+   ],
+   "snare": [
+    [
+     "snare_1_0.mp3"
+    ],
+    [
+     "snare_0_0.mp3"
+    ],
+    [
+     "snare_3_0.mp3"
+    ],
+    [
+     "snare_2_0.mp3"
+    ]
+   ],
+   "rim": [
+    [
+     "rim_0_0.mp3"
+    ],
+    [
+     "rim_1_0.mp3"
+    ]
+   ],
+   "hhc": [
+    [
+     "hhc_0_0.mp3"
+    ],
+    [
+     "hhc_2_0.mp3"
+    ],
+    [
+     "hhc_3_0.mp3"
+    ],
+    [
+     "hhc_1_0.mp3"
+    ]
+   ],
+   "hho": [
+    [
+     "hho_0_0.mp3"
+    ],
+    [
+     "hho_1_0.mp3"
+    ]
+   ],
+   "hhp": [
+    [
+     "hhp_0_0.mp3"
+    ],
+    [
+     "hhp_1_0.mp3"
+    ]
+   ],
+   "ride": [
+    [
+     "ride_0_0.mp3"
+    ],
+    [
+     "ride_1_0.mp3"
+    ],
+    [
+     "ride_2_0.mp3"
+    ]
+   ],
+   "bell": [
+    [
+     "bell_0_0.mp3"
+    ],
+    [
+     "bell_1_0.mp3"
+    ]
+   ],
+   "crash": [
+    [
+     "crash_0_0.mp3"
+    ],
+    [
+     "crash_1_0.mp3"
+    ]
+   ],
+   "tomh": [
+    [
+     "tomh_0_0.mp3"
+    ],
+    [
+     "tomh_1_0.mp3"
+    ],
+    [
+     "tomh_2_0.mp3"
+    ]
+   ],
+   "toml": [
+    [
+     "toml_0_0.mp3"
+    ],
+    [
+     "toml_1_0.mp3"
+    ],
+    [
+     "toml_2_0.mp3"
+    ]
+   ],
+   "tomf": [
+    [
+     "tomf_0_0.mp3"
+    ],
+    [
+     "tomf_1_0.mp3"
+    ],
+    [
+     "tomf_2_0.mp3"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "orquestral",
+  "name": "Orquestral",
+  "desc": "Percussão de orquestra: bombo de concerto, caixa moderna, pratos suspensos. Pede o corpo sintético do bombo.",
+  "credit": "VCSL, Versilian Studios · CC0",
+  "url": "https://github.com/sgossner/VCSL",
+  "tune": {
+   "tomf": -4
+  },
+  "map": {
+   "kick": [
+    [
+     "kick_0_0.mp3"
+    ],
+    [
+     "kick_1_0.mp3"
+    ]
+   ],
+   "snare": [
+    [
+     "snare_0_0.mp3"
+    ],
+    [
+     "snare_1_0.mp3"
+    ],
+    [
+     "snare_2_0.mp3",
+     "snare_2_1.mp3"
+    ]
+   ],
+   "rim": [
+    [
+     "rim_0_0.mp3"
+    ]
+   ],
+   "hhc": [
+    [
+     "hhc_0_0.mp3"
+    ],
+    [
+     "hhc_1_0.mp3",
+     "hhc_1_1.mp3"
+    ]
+   ],
+   "hho": [
+    [
+     "hho_0_0.mp3"
+    ]
+   ],
+   "hhp": [
+    [
+     "hhp_0_0.mp3"
+    ]
+   ],
+   "ride": [
+    [
+     "ride_0_0.mp3"
+    ]
+   ],
+   "bell": [
+    [
+     "bell_0_0.mp3"
+    ]
+   ],
+   "crash": [
+    [
+     "crash_0_0.mp3"
+    ]
+   ],
+   "tomh": [
+    [
+     "tomh_0_0.mp3"
+    ],
+    [
+     "tomh_1_0.mp3"
+    ]
+   ],
+   "toml": [
+    [
+     "toml_0_0.mp3"
+    ],
+    [
+     "toml_1_0.mp3"
+    ]
+   ],
+   "tomf": [
+    [
+     "tomf_0_0.mp3"
+    ],
+    [
+     "tomf_1_0.mp3"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "maos",
+  "name": "Percussão · cajón e congas",
+  "desc": "Cajón no lugar do bombo e da caixa, congas nos timbalões, shaker, pandeireta e cowbell.",
+  "credit": "VCSL, Versilian Studios · CC0",
+  "url": "https://github.com/sgossner/VCSL",
+  "tune": {},
+  "map": {
+   "kick": [
+    [
+     "kick_0_0.mp3",
+     "kick_0_1.mp3"
+    ],
+    [
+     "kick_1_0.mp3",
+     "kick_1_1.mp3"
+    ],
+    [
+     "kick_2_0.mp3",
+     "kick_2_1.mp3"
+    ]
+   ],
+   "snare": [
+    [
+     "snare_0_0.mp3",
+     "snare_0_1.mp3"
+    ],
+    [
+     "snare_1_0.mp3",
+     "snare_1_1.mp3"
+    ],
+    [
+     "snare_2_0.mp3",
+     "snare_2_1.mp3"
+    ]
+   ],
+   "rim": [
+    [
+     "rim_0_0.mp3",
+     "rim_0_1.mp3"
+    ],
+    [
+     "rim_1_0.mp3",
+     "rim_1_1.mp3"
+    ],
+    [
+     "rim_2_0.mp3",
+     "rim_2_1.mp3"
+    ]
+   ],
+   "hhc": [
+    [
+     "hhc_0_0.mp3",
+     "hhc_0_1.mp3"
+    ],
+    [
+     "hhc_1_0.mp3",
+     "hhc_1_1.mp3"
+    ]
+   ],
+   "hho": [
+    [
+     "hho_0_0.mp3"
+    ],
+    [
+     "hho_1_0.mp3"
+    ]
+   ],
+   "hhp": [
+    [
+     "hhp_0_0.mp3",
+     "hhp_0_1.mp3"
+    ]
+   ],
+   "ride": [
+    [
+     "ride_0_0.mp3"
+    ],
+    [
+     "ride_1_0.mp3"
+    ]
+   ],
+   "bell": [
+    [
+     "bell_0_0.mp3"
+    ],
+    [
+     "bell_1_0.mp3"
+    ],
+    [
+     "bell_2_0.mp3"
+    ]
+   ],
+   "crash": [
+    [
+     "crash_0_0.mp3",
+     "crash_0_1.mp3"
+    ]
+   ],
+   "tomh": [
+    [
+     "tomh_0_0.mp3",
+     "tomh_0_1.mp3"
+    ],
+    [
+     "tomh_1_0.mp3",
+     "tomh_1_1.mp3"
+    ],
+    [
+     "tomh_2_0.mp3",
+     "tomh_2_1.mp3"
+    ]
+   ],
+   "toml": [
+    [
+     "toml_0_0.mp3",
+     "toml_0_1.mp3"
+    ],
+    [
+     "toml_1_0.mp3",
+     "toml_1_1.mp3"
+    ],
+    [
+     "toml_2_0.mp3",
+     "toml_2_1.mp3"
+    ]
+   ],
+   "tomf": [
+    [
+     "tomf_0_0.mp3",
+     "tomf_0_1.mp3"
+    ],
+    [
+     "tomf_1_0.mp3",
+     "tomf_1_1.mp3"
+    ],
+    [
+     "tomf_2_0.mp3",
+     "tomf_2_1.mp3"
+    ]
+   ]
+  },
+  "cym": "none",
+  "labels": {
+   "kick": "Cajón grave",
+   "snare": "Cajón slap",
+   "rim": "Cajón médio",
+   "hhc": "Shaker",
+   "hho": "Pandeireta",
+   "hhp": "Cabasa",
+   "ride": "Cowbell",
+   "bell": "Agogô",
+   "crash": "Guizos",
+   "tomh": "Quinto",
+   "toml": "Conga",
+   "tomf": "Tumba"
+  }
+ },
+ {
+  "id": "mundo",
+  "name": "Percussão · do mundo",
+  "desc": "Bendir, darbuka, bongôs, claves, triângulo e gongo. Bom para 6/8 e grooves sem bateria.",
+  "credit": "VCSL, Versilian Studios · CC0",
+  "url": "https://github.com/sgossner/VCSL",
+  "tune": {},
+  "map": {
+   "kick": [
+    [
+     "kick_0_0.mp3",
+     "kick_0_1.mp3"
+    ],
+    [
+     "kick_1_0.mp3",
+     "kick_1_1.mp3"
+    ]
+   ],
+   "snare": [
+    [
+     "snare_0_0.mp3",
+     "snare_0_1.mp3"
+    ],
+    [
+     "snare_1_0.mp3",
+     "snare_1_1.mp3"
+    ]
+   ],
+   "rim": [
+    [
+     "rim_0_0.mp3",
+     "rim_0_1.mp3"
+    ],
+    [
+     "rim_1_0.mp3",
+     "rim_1_1.mp3"
+    ]
+   ],
+   "hhc": [
+    [
+     "hhc_0_0.mp3"
+    ],
+    [
+     "hhc_1_0.mp3"
+    ],
+    [
+     "hhc_2_0.mp3"
+    ]
+   ],
+   "hho": [
+    [
+     "hho_0_0.mp3",
+     "hho_0_1.mp3"
+    ]
+   ],
+   "hhp": [
+    [
+     "hhp_0_0.mp3",
+     "hhp_0_1.mp3"
+    ],
+    [
+     "hhp_1_0.mp3",
+     "hhp_1_1.mp3"
+    ]
+   ],
+   "ride": [
+    [
+     "ride_0_0.mp3"
+    ],
+    [
+     "ride_1_0.mp3"
+    ]
+   ],
+   "bell": [
+    [
+     "bell_0_0.mp3",
+     "bell_0_1.mp3"
+    ],
+    [
+     "bell_1_0.mp3",
+     "bell_1_1.mp3"
+    ]
+   ],
+   "crash": [
+    [
+     "crash_0_0.mp3"
+    ],
+    [
+     "crash_1_0.mp3"
+    ]
+   ],
+   "tomh": [
+    [
+     "tomh_0_0.mp3",
+     "tomh_0_1.mp3"
+    ],
+    [
+     "tomh_1_0.mp3",
+     "tomh_1_1.mp3"
+    ],
+    [
+     "tomh_2_0.mp3",
+     "tomh_2_1.mp3"
+    ]
+   ],
+   "toml": [
+    [
+     "toml_0_0.mp3",
+     "toml_0_1.mp3"
+    ],
+    [
+     "toml_1_0.mp3",
+     "toml_1_1.mp3"
+    ],
+    [
+     "toml_2_0.mp3",
+     "toml_2_1.mp3"
+    ]
+   ],
+   "tomf": [
+    [
+     "tomf_0_0.mp3",
+     "tomf_0_1.mp3"
+    ],
+    [
+     "tomf_1_0.mp3",
+     "tomf_1_1.mp3"
+    ]
+   ]
+  },
+  "cym": "none",
+  "labels": {
+   "kick": "Bendir grave",
+   "snare": "Darbuka",
+   "rim": "Darbuka seco",
+   "hhc": "Claves",
+   "hho": "Shaker grande",
+   "hhp": "Bloco de madeira",
+   "ride": "Agogô grave",
+   "bell": "Triângulo",
+   "crash": "Gongo",
+   "tomh": "Bongô agudo",
+   "toml": "Bongô grave",
+   "tomf": "Bendir agudo"
+  }
+ },
+ {
+  "id": "sucata",
+  "name": "Abstrato · sucata",
+  "desc": "Objetos encontrados: travão de carro, bigorna, chicote, tambor de fenda, flexatone, guiro e vibraslap.",
+  "credit": "VCSL, Versilian Studios · CC0",
+  "url": "https://github.com/sgossner/VCSL",
+  "tune": {},
+  "map": {
+   "kick": [
+    [
+     "kick_0_0.mp3",
+     "kick_0_1.mp3"
+    ],
+    [
+     "kick_1_0.mp3",
+     "kick_1_1.mp3"
+    ]
+   ],
+   "snare": [
+    [
+     "snare_0_0.mp3",
+     "snare_0_1.mp3"
+    ],
+    [
+     "snare_1_0.mp3",
+     "snare_1_1.mp3"
+    ]
+   ],
+   "rim": [
+    [
+     "rim_0_0.mp3"
+    ],
+    [
+     "rim_1_0.mp3"
+    ],
+    [
+     "rim_2_0.mp3"
+    ]
+   ],
+   "hhc": [
+    [
+     "hhc_0_0.mp3",
+     "hhc_0_1.mp3"
+    ],
+    [
+     "hhc_1_0.mp3",
+     "hhc_1_1.mp3"
+    ]
+   ],
+   "hho": [
+    [
+     "hho_0_0.mp3",
+     "hho_0_1.mp3"
+    ]
+   ],
+   "hhp": [
+    [
+     "hhp_0_0.mp3",
+     "hhp_0_1.mp3"
+    ]
+   ],
+   "ride": [
+    [
+     "ride_0_0.mp3"
+    ],
+    [
+     "ride_1_0.mp3"
+    ],
+    [
+     "ride_2_0.mp3"
+    ]
+   ],
+   "bell": [
+    [
+     "bell_0_0.mp3"
+    ],
+    [
+     "bell_1_0.mp3"
+    ],
+    [
+     "bell_2_0.mp3"
+    ]
+   ],
+   "crash": [
+    [
+     "crash_0_0.mp3",
+     "crash_0_1.mp3"
+    ]
+   ],
+   "tomh": [
+    [
+     "tomh_0_0.mp3"
+    ],
+    [
+     "tomh_1_0.mp3"
+    ],
+    [
+     "tomh_2_0.mp3"
+    ]
+   ],
+   "toml": [
+    [
+     "toml_0_0.mp3"
+    ],
+    [
+     "toml_1_0.mp3"
+    ],
+    [
+     "toml_2_0.mp3"
+    ]
+   ],
+   "tomf": [
+    [
+     "tomf_0_0.mp3",
+     "tomf_0_1.mp3"
+    ]
+   ]
+  },
+  "cym": "none",
+  "labels": {
+   "kick": "Bombo de concerto",
+   "snare": "Chicote",
+   "rim": "Bigorna",
+   "hhc": "Madeira",
+   "hho": "Guiro",
+   "hhp": "Cabasa",
+   "ride": "Travão de carro",
+   "bell": "Bigorna aguda",
+   "crash": "Flexatone",
+   "tomh": "Fenda aguda",
+   "toml": "Fenda grave",
+   "tomf": "Vibraslap"
+  }
+ },
+ {
+  "id": "analogica",
+  "name": "Eletrónica · analógica",
+  "desc": "Caixa de ritmos analógica sintetizada aqui: bombo comprido, palmas, metais quadrados, cowbell.",
+  "credit": "Sintetizado nesta app · livre de direitos",
+  "url": "",
+  "tune": {},
+  "map": {
+   "kick": [
+    [
+     "kick_0_0.mp3",
+     "kick_0_1.mp3"
+    ],
+    [
+     "kick_1_0.mp3",
+     "kick_1_1.mp3"
+    ]
+   ],
+   "snare": [
+    [
+     "snare_0_0.mp3",
+     "snare_0_1.mp3"
+    ],
+    [
+     "snare_1_0.mp3",
+     "snare_1_1.mp3"
+    ]
+   ],
+   "rim": [
+    [
+     "rim_0_0.mp3",
+     "rim_0_1.mp3"
+    ],
+    [
+     "rim_1_0.mp3",
+     "rim_1_1.mp3"
+    ]
+   ],
+   "hhc": [
+    [
+     "hhc_0_0.mp3",
+     "hhc_0_1.mp3"
+    ],
+    [
+     "hhc_1_0.mp3",
+     "hhc_1_1.mp3"
+    ]
+   ],
+   "hho": [
+    [
+     "hho_0_0.mp3",
+     "hho_0_1.mp3"
+    ],
+    [
+     "hho_1_0.mp3",
+     "hho_1_1.mp3"
+    ]
+   ],
+   "hhp": [
+    [
+     "hhp_0_0.mp3",
+     "hhp_0_1.mp3"
+    ],
+    [
+     "hhp_1_0.mp3",
+     "hhp_1_1.mp3"
+    ]
+   ],
+   "ride": [
+    [
+     "ride_0_0.mp3",
+     "ride_0_1.mp3"
+    ],
+    [
+     "ride_1_0.mp3",
+     "ride_1_1.mp3"
+    ]
+   ],
+   "bell": [
+    [
+     "bell_0_0.mp3",
+     "bell_0_1.mp3"
+    ],
+    [
+     "bell_1_0.mp3",
+     "bell_1_1.mp3"
+    ]
+   ],
+   "crash": [
+    [
+     "crash_0_0.mp3",
+     "crash_0_1.mp3"
+    ],
+    [
+     "crash_1_0.mp3",
+     "crash_1_1.mp3"
+    ]
+   ],
+   "tomh": [
+    [
+     "tomh_0_0.mp3",
+     "tomh_0_1.mp3"
+    ],
+    [
+     "tomh_1_0.mp3",
+     "tomh_1_1.mp3"
+    ]
+   ],
+   "toml": [
+    [
+     "toml_0_0.mp3",
+     "toml_0_1.mp3"
+    ],
+    [
+     "toml_1_0.mp3",
+     "toml_1_1.mp3"
+    ]
+   ],
+   "tomf": [
+    [
+     "tomf_0_0.mp3",
+     "tomf_0_1.mp3"
+    ],
+    [
+     "tomf_1_0.mp3",
+     "tomf_1_1.mp3"
+    ]
+   ]
+  },
+  "cym": "machine",
+  "labels": {
+   "snare": "Caixa",
+   "rim": "Palmas",
+   "bell": "Cowbell"
+  }
+ },
+ {
+  "id": "house",
+  "name": "Eletrónica · house",
+  "desc": "Bombo curto e seco com clique, caixa ruidosa, hi-hats de ruído. Sintetizada aqui.",
+  "credit": "Sintetizado nesta app · livre de direitos",
+  "url": "",
+  "tune": {},
+  "map": {
+   "kick": [
+    [
+     "kick_0_0.mp3",
+     "kick_0_1.mp3"
+    ],
+    [
+     "kick_1_0.mp3",
+     "kick_1_1.mp3"
+    ]
+   ],
+   "snare": [
+    [
+     "snare_0_0.mp3",
+     "snare_0_1.mp3"
+    ],
+    [
+     "snare_1_0.mp3",
+     "snare_1_1.mp3"
+    ]
+   ],
+   "rim": [
+    [
+     "rim_0_0.mp3",
+     "rim_0_1.mp3"
+    ],
+    [
+     "rim_1_0.mp3",
+     "rim_1_1.mp3"
+    ]
+   ],
+   "hhc": [
+    [
+     "hhc_0_0.mp3",
+     "hhc_0_1.mp3"
+    ],
+    [
+     "hhc_1_0.mp3",
+     "hhc_1_1.mp3"
+    ]
+   ],
+   "hho": [
+    [
+     "hho_0_0.mp3",
+     "hho_0_1.mp3"
+    ],
+    [
+     "hho_1_0.mp3",
+     "hho_1_1.mp3"
+    ]
+   ],
+   "hhp": [
+    [
+     "hhp_0_0.mp3",
+     "hhp_0_1.mp3"
+    ],
+    [
+     "hhp_1_0.mp3",
+     "hhp_1_1.mp3"
+    ]
+   ],
+   "ride": [
+    [
+     "ride_0_0.mp3",
+     "ride_0_1.mp3"
+    ],
+    [
+     "ride_1_0.mp3",
+     "ride_1_1.mp3"
+    ]
+   ],
+   "bell": [
+    [
+     "bell_0_0.mp3",
+     "bell_0_1.mp3"
+    ],
+    [
+     "bell_1_0.mp3",
+     "bell_1_1.mp3"
+    ]
+   ],
+   "crash": [
+    [
+     "crash_0_0.mp3",
+     "crash_0_1.mp3"
+    ],
+    [
+     "crash_1_0.mp3",
+     "crash_1_1.mp3"
+    ]
+   ],
+   "tomh": [
+    [
+     "tomh_0_0.mp3",
+     "tomh_0_1.mp3"
+    ],
+    [
+     "tomh_1_0.mp3",
+     "tomh_1_1.mp3"
+    ]
+   ],
+   "toml": [
+    [
+     "toml_0_0.mp3",
+     "toml_0_1.mp3"
+    ],
+    [
+     "toml_1_0.mp3",
+     "toml_1_1.mp3"
+    ]
+   ],
+   "tomf": [
+    [
+     "tomf_0_0.mp3",
+     "tomf_0_1.mp3"
+    ],
+    [
+     "tomf_1_0.mp3",
+     "tomf_1_1.mp3"
+    ]
+   ]
+  },
+  "cym": "machine",
+  "labels": {
+   "rim": "Palmas"
+  }
+ },
+ {
+  "id": "chip",
+  "name": "Eletrónica · chip 8-bit",
+  "desc": "Bateria de consola antiga: triângulo, ondas quadradas e ruído de registo, a 4 bits.",
+  "credit": "Sintetizado nesta app · livre de direitos",
+  "url": "",
+  "tune": {},
+  "map": {
+   "kick": [
+    [
+     "kick_0_0.mp3",
+     "kick_0_1.mp3"
+    ],
+    [
+     "kick_1_0.mp3",
+     "kick_1_1.mp3"
+    ]
+   ],
+   "snare": [
+    [
+     "snare_0_0.mp3",
+     "snare_0_1.mp3"
+    ],
+    [
+     "snare_1_0.mp3",
+     "snare_1_1.mp3"
+    ]
+   ],
+   "rim": [
+    [
+     "rim_0_0.mp3",
+     "rim_0_1.mp3"
+    ],
+    [
+     "rim_1_0.mp3",
+     "rim_1_1.mp3"
+    ]
+   ],
+   "hhc": [
+    [
+     "hhc_0_0.mp3",
+     "hhc_0_1.mp3"
+    ],
+    [
+     "hhc_1_0.mp3",
+     "hhc_1_1.mp3"
+    ]
+   ],
+   "hho": [
+    [
+     "hho_0_0.mp3",
+     "hho_0_1.mp3"
+    ],
+    [
+     "hho_1_0.mp3",
+     "hho_1_1.mp3"
+    ]
+   ],
+   "hhp": [
+    [
+     "hhp_0_0.mp3",
+     "hhp_0_1.mp3"
+    ],
+    [
+     "hhp_1_0.mp3",
+     "hhp_1_1.mp3"
+    ]
+   ],
+   "ride": [
+    [
+     "ride_0_0.mp3",
+     "ride_0_1.mp3"
+    ],
+    [
+     "ride_1_0.mp3",
+     "ride_1_1.mp3"
+    ]
+   ],
+   "bell": [
+    [
+     "bell_0_0.mp3",
+     "bell_0_1.mp3"
+    ],
+    [
+     "bell_1_0.mp3",
+     "bell_1_1.mp3"
+    ]
+   ],
+   "crash": [
+    [
+     "crash_0_0.mp3",
+     "crash_0_1.mp3"
+    ],
+    [
+     "crash_1_0.mp3",
+     "crash_1_1.mp3"
+    ]
+   ],
+   "tomh": [
+    [
+     "tomh_0_0.mp3",
+     "tomh_0_1.mp3"
+    ],
+    [
+     "tomh_1_0.mp3",
+     "tomh_1_1.mp3"
+    ]
+   ],
+   "toml": [
+    [
+     "toml_0_0.mp3",
+     "toml_0_1.mp3"
+    ],
+    [
+     "toml_1_0.mp3",
+     "toml_1_1.mp3"
+    ]
+   ],
+   "tomf": [
+    [
+     "tomf_0_0.mp3",
+     "tomf_0_1.mp3"
+    ],
+    [
+     "tomf_1_0.mp3",
+     "tomf_1_1.mp3"
+    ]
+   ]
+  },
+  "cym": "machine",
+  "labels": {
+   "ride": "Blip agudo",
+   "bell": "Blip",
+   "tomh": "Tom quadrado 1",
+   "toml": "Tom quadrado 2",
+   "tomf": "Tom quadrado 3"
+  }
+ },
+ {
+  "id": "circuito",
+  "name": "Abstrato · circuito",
+  "desc": "Sons de circuito: FM metálica, modulação em anel, grãos de ruído. Nada aqui soa a bateria, de propósito.",
+  "credit": "Sintetizado nesta app · livre de direitos",
+  "url": "",
+  "tune": {},
+  "map": {
+   "kick": [
+    [
+     "kick_0_0.mp3",
+     "kick_0_1.mp3"
+    ],
+    [
+     "kick_1_0.mp3",
+     "kick_1_1.mp3"
+    ]
+   ],
+   "snare": [
+    [
+     "snare_0_0.mp3",
+     "snare_0_1.mp3"
+    ],
+    [
+     "snare_1_0.mp3",
+     "snare_1_1.mp3"
+    ]
+   ],
+   "rim": [
+    [
+     "rim_0_0.mp3",
+     "rim_0_1.mp3"
+    ],
+    [
+     "rim_1_0.mp3",
+     "rim_1_1.mp3"
+    ]
+   ],
+   "hhc": [
+    [
+     "hhc_0_0.mp3",
+     "hhc_0_1.mp3"
+    ],
+    [
+     "hhc_1_0.mp3",
+     "hhc_1_1.mp3"
+    ]
+   ],
+   "hho": [
+    [
+     "hho_0_0.mp3",
+     "hho_0_1.mp3"
+    ],
+    [
+     "hho_1_0.mp3",
+     "hho_1_1.mp3"
+    ]
+   ],
+   "hhp": [
+    [
+     "hhp_0_0.mp3",
+     "hhp_0_1.mp3"
+    ],
+    [
+     "hhp_1_0.mp3",
+     "hhp_1_1.mp3"
+    ]
+   ],
+   "ride": [
+    [
+     "ride_0_0.mp3",
+     "ride_0_1.mp3"
+    ],
+    [
+     "ride_1_0.mp3",
+     "ride_1_1.mp3"
+    ]
+   ],
+   "bell": [
+    [
+     "bell_0_0.mp3",
+     "bell_0_1.mp3"
+    ],
+    [
+     "bell_1_0.mp3",
+     "bell_1_1.mp3"
+    ]
+   ],
+   "crash": [
+    [
+     "crash_0_0.mp3",
+     "crash_0_1.mp3"
+    ],
+    [
+     "crash_1_0.mp3",
+     "crash_1_1.mp3"
+    ]
+   ],
+   "tomh": [
+    [
+     "tomh_0_0.mp3",
+     "tomh_0_1.mp3"
+    ],
+    [
+     "tomh_1_0.mp3",
+     "tomh_1_1.mp3"
+    ]
+   ],
+   "toml": [
+    [
+     "toml_0_0.mp3",
+     "toml_0_1.mp3"
+    ],
+    [
+     "toml_1_0.mp3",
+     "toml_1_1.mp3"
+    ]
+   ],
+   "tomf": [
+    [
+     "tomf_0_0.mp3",
+     "tomf_0_1.mp3"
+    ],
+    [
+     "tomf_1_0.mp3",
+     "tomf_1_1.mp3"
+    ]
+   ]
+  },
+  "cym": "machine",
+  "labels": {
+   "kick": "Queda FM",
+   "snare": "Grãos",
+   "rim": "Gota FM",
+   "hhc": "Anel",
+   "hho": "Sirene",
+   "hhp": "Faísca",
+   "ride": "Sino FM",
+   "bell": "Sino agudo",
+   "crash": "Nuvem",
+   "tomh": "FM 1",
+   "toml": "FM 2",
+   "tomf": "FM 3"
+  }
+ }
+]
