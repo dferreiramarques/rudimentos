@@ -2072,5 +2072,880 @@
    "toml": "FM 2",
    "tomf": "FM 3"
   }
+ },
+ {
+  "id": "motorik",
+  "name": "Indie · motorik (krautrock)",
+  "desc": "Seco e apertado como numa gravação de 1972: caixa com toalha por cima, hi-hat curto, timbalões mortos e bombo sem cauda. Feito para colcheias direitas durante dez minutos.",
+  "credit": "Virtuosity Drums + Big Rusty (Karoryfer), reprocessados aqui · CC0",
+  "url": "https://github.com/sfzinstruments/virtuosity_drums",
+  "tune": {},
+  "map": {
+   "kick": [
+    [
+     "kick_0_0.mp3",
+     "kick_0_1.mp3"
+    ],
+    [
+     "kick_1_0.mp3",
+     "kick_1_1.mp3"
+    ],
+    [
+     "kick_2_0.mp3",
+     "kick_2_1.mp3"
+    ],
+    [
+     "kick_3_0.mp3",
+     "kick_3_1.mp3"
+    ]
+   ],
+   "snare": [
+    [
+     "snare_0_0.mp3",
+     "snare_0_1.mp3"
+    ],
+    [
+     "snare_1_0.mp3",
+     "snare_1_1.mp3"
+    ],
+    [
+     "snare_2_0.mp3",
+     "snare_2_1.mp3"
+    ],
+    [
+     "snare_3_0.mp3",
+     "snare_3_1.mp3"
+    ]
+   ],
+   "snare_f": [
+    [
+     "snare_f_0_0.mp3"
+    ],
+    [
+     "snare_f_1_0.mp3"
+    ]
+   ],
+   "rim": [
+    [
+     "rim_0_0.mp3",
+     "rim_0_1.mp3"
+    ],
+    [
+     "rim_1_0.mp3",
+     "rim_1_1.mp3"
+    ]
+   ],
+   "hhc": [
+    [
+     "hhc_0_0.mp3",
+     "hhc_0_1.mp3"
+    ],
+    [
+     "hhc_1_0.mp3",
+     "hhc_1_1.mp3"
+    ],
+    [
+     "hhc_2_0.mp3",
+     "hhc_2_1.mp3"
+    ]
+   ],
+   "hho": [
+    [
+     "hho_0_0.mp3",
+     "hho_0_1.mp3"
+    ],
+    [
+     "hho_1_0.mp3",
+     "hho_1_1.mp3"
+    ]
+   ],
+   "hhp": [
+    [
+     "hhp_0_0.mp3",
+     "hhp_0_1.mp3"
+    ],
+    [
+     "hhp_1_0.mp3",
+     "hhp_1_1.mp3"
+    ]
+   ],
+   "ride": [
+    [
+     "ride_0_0.mp3",
+     "ride_0_1.mp3"
+    ],
+    [
+     "ride_1_0.mp3",
+     "ride_1_1.mp3"
+    ],
+    [
+     "ride_2_0.mp3",
+     "ride_2_1.mp3"
+    ]
+   ],
+   "bell": [
+    [
+     "bell_0_0.mp3",
+     "bell_0_1.mp3"
+    ],
+    [
+     "bell_1_0.mp3",
+     "bell_1_1.mp3"
+    ]
+   ],
+   "crash": [
+    [
+     "crash_0_0.mp3",
+     "crash_0_1.mp3"
+    ],
+    [
+     "crash_1_0.mp3",
+     "crash_1_1.mp3"
+    ]
+   ],
+   "tomh": [
+    [
+     "tomh_0_0.mp3",
+     "tomh_0_1.mp3"
+    ],
+    [
+     "tomh_1_0.mp3",
+     "tomh_1_1.mp3"
+    ],
+    [
+     "tomh_2_0.mp3",
+     "tomh_2_1.mp3"
+    ]
+   ],
+   "toml": [
+    [
+     "toml_0_0.mp3",
+     "toml_0_1.mp3"
+    ],
+    [
+     "toml_1_0.mp3",
+     "toml_1_1.mp3"
+    ],
+    [
+     "toml_2_0.mp3",
+     "toml_2_1.mp3"
+    ]
+   ],
+   "tomf": [
+    [
+     "tomf_0_0.mp3",
+     "tomf_0_1.mp3"
+    ],
+    [
+     "tomf_1_0.mp3",
+     "tomf_1_1.mp3"
+    ],
+    [
+     "tomf_2_0.mp3",
+     "tomf_2_1.mp3"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "garagem",
+  "name": "Indie · garagem",
+  "desc": "Kit grande numa garagem de betão, com o microfone a saturar: pratos lavados, caixa com muito bordão e o eco curto das paredes.",
+  "credit": "Virtuosity Drums + Big Rusty (Karoryfer), reprocessados aqui · CC0",
+  "url": "https://github.com/sfzinstruments/virtuosity_drums",
+  "tune": {},
+  "map": {
+   "kick": [
+    [
+     "kick_0_0.mp3",
+     "kick_0_1.mp3"
+    ],
+    [
+     "kick_1_0.mp3",
+     "kick_1_1.mp3"
+    ],
+    [
+     "kick_2_0.mp3",
+     "kick_2_1.mp3"
+    ],
+    [
+     "kick_3_0.mp3",
+     "kick_3_1.mp3"
+    ]
+   ],
+   "snare": [
+    [
+     "snare_0_0.mp3",
+     "snare_0_1.mp3"
+    ],
+    [
+     "snare_1_0.mp3",
+     "snare_1_1.mp3"
+    ],
+    [
+     "snare_2_0.mp3",
+     "snare_2_1.mp3"
+    ],
+    [
+     "snare_3_0.mp3",
+     "snare_3_1.mp3"
+    ]
+   ],
+   "rim": [
+    [
+     "rim_0_0.mp3",
+     "rim_0_1.mp3"
+    ],
+    [
+     "rim_1_0.mp3",
+     "rim_1_1.mp3"
+    ]
+   ],
+   "hhc": [
+    [
+     "hhc_0_0.mp3",
+     "hhc_0_1.mp3"
+    ],
+    [
+     "hhc_1_0.mp3",
+     "hhc_1_1.mp3"
+    ],
+    [
+     "hhc_2_0.mp3",
+     "hhc_2_1.mp3"
+    ]
+   ],
+   "hho": [
+    [
+     "hho_0_0.mp3",
+     "hho_0_1.mp3"
+    ],
+    [
+     "hho_1_0.mp3",
+     "hho_1_1.mp3"
+    ]
+   ],
+   "hhp": [
+    [
+     "hhp_0_0.mp3",
+     "hhp_0_1.mp3"
+    ],
+    [
+     "hhp_1_0.mp3",
+     "hhp_1_1.mp3"
+    ]
+   ],
+   "ride": [
+    [
+     "ride_0_0.mp3",
+     "ride_0_1.mp3"
+    ],
+    [
+     "ride_1_0.mp3",
+     "ride_1_1.mp3"
+    ],
+    [
+     "ride_2_0.mp3",
+     "ride_2_1.mp3"
+    ]
+   ],
+   "bell": [
+    [
+     "bell_0_0.mp3",
+     "bell_0_1.mp3"
+    ],
+    [
+     "bell_1_0.mp3",
+     "bell_1_1.mp3"
+    ]
+   ],
+   "crash": [
+    [
+     "crash_0_0.mp3",
+     "crash_0_1.mp3"
+    ],
+    [
+     "crash_1_0.mp3",
+     "crash_1_1.mp3"
+    ]
+   ],
+   "tomh": [
+    [
+     "tomh_0_0.mp3",
+     "tomh_0_1.mp3"
+    ],
+    [
+     "tomh_1_0.mp3",
+     "tomh_1_1.mp3"
+    ],
+    [
+     "tomh_2_0.mp3",
+     "tomh_2_1.mp3"
+    ]
+   ],
+   "toml": [
+    [
+     "toml_0_0.mp3",
+     "toml_0_1.mp3"
+    ],
+    [
+     "toml_1_0.mp3",
+     "toml_1_1.mp3"
+    ],
+    [
+     "toml_2_0.mp3",
+     "toml_2_1.mp3"
+    ]
+   ],
+   "tomf": [
+    [
+     "tomf_0_0.mp3",
+     "tomf_0_1.mp3"
+    ],
+    [
+     "tomf_1_0.mp3",
+     "tomf_1_1.mp3"
+    ],
+    [
+     "tomf_2_0.mp3",
+     "tomf_2_1.mp3"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "pospunk",
+  "name": "Indie · pós-punk",
+  "desc": "Frio e enorme: caixa e timbalões com reverb que corta de repente (gate), hi-hat fino e brilhante, bombo curto com clique.",
+  "credit": "Virtuosity Drums + Big Rusty (Karoryfer), reprocessados aqui · CC0",
+  "url": "https://github.com/sfzinstruments/virtuosity_drums",
+  "tune": {},
+  "map": {
+   "kick": [
+    [
+     "kick_0_0.mp3",
+     "kick_0_1.mp3"
+    ],
+    [
+     "kick_1_0.mp3",
+     "kick_1_1.mp3"
+    ],
+    [
+     "kick_2_0.mp3",
+     "kick_2_1.mp3"
+    ],
+    [
+     "kick_3_0.mp3",
+     "kick_3_1.mp3"
+    ]
+   ],
+   "snare": [
+    [
+     "snare_0_0.mp3",
+     "snare_0_1.mp3"
+    ],
+    [
+     "snare_1_0.mp3",
+     "snare_1_1.mp3"
+    ],
+    [
+     "snare_2_0.mp3",
+     "snare_2_1.mp3"
+    ],
+    [
+     "snare_3_0.mp3",
+     "snare_3_1.mp3"
+    ]
+   ],
+   "snare_f": [
+    [
+     "snare_f_0_0.mp3"
+    ],
+    [
+     "snare_f_1_0.mp3"
+    ]
+   ],
+   "snare_z": [
+    [
+     "snare_z_0_0.mp3"
+    ],
+    [
+     "snare_z_1_0.mp3"
+    ],
+    [
+     "snare_z_2_0.mp3"
+    ]
+   ],
+   "rim": [
+    [
+     "rim_0_0.mp3",
+     "rim_0_1.mp3"
+    ],
+    [
+     "rim_1_0.mp3",
+     "rim_1_1.mp3"
+    ]
+   ],
+   "hhc": [
+    [
+     "hhc_0_0.mp3",
+     "hhc_0_1.mp3"
+    ],
+    [
+     "hhc_1_0.mp3",
+     "hhc_1_1.mp3"
+    ],
+    [
+     "hhc_2_0.mp3",
+     "hhc_2_1.mp3"
+    ]
+   ],
+   "hho": [
+    [
+     "hho_0_0.mp3",
+     "hho_0_1.mp3"
+    ],
+    [
+     "hho_1_0.mp3",
+     "hho_1_1.mp3"
+    ]
+   ],
+   "hhp": [
+    [
+     "hhp_0_0.mp3",
+     "hhp_0_1.mp3"
+    ],
+    [
+     "hhp_1_0.mp3",
+     "hhp_1_1.mp3"
+    ]
+   ],
+   "ride": [
+    [
+     "ride_0_0.mp3",
+     "ride_0_1.mp3"
+    ],
+    [
+     "ride_1_0.mp3",
+     "ride_1_1.mp3"
+    ],
+    [
+     "ride_2_0.mp3",
+     "ride_2_1.mp3"
+    ]
+   ],
+   "bell": [
+    [
+     "bell_0_0.mp3",
+     "bell_0_1.mp3"
+    ],
+    [
+     "bell_1_0.mp3",
+     "bell_1_1.mp3"
+    ]
+   ],
+   "crash": [
+    [
+     "crash_0_0.mp3",
+     "crash_0_1.mp3"
+    ],
+    [
+     "crash_1_0.mp3",
+     "crash_1_1.mp3"
+    ]
+   ],
+   "tomh": [
+    [
+     "tomh_0_0.mp3",
+     "tomh_0_1.mp3"
+    ],
+    [
+     "tomh_1_0.mp3",
+     "tomh_1_1.mp3"
+    ],
+    [
+     "tomh_2_0.mp3",
+     "tomh_2_1.mp3"
+    ]
+   ],
+   "toml": [
+    [
+     "toml_0_0.mp3",
+     "toml_0_1.mp3"
+    ],
+    [
+     "toml_1_0.mp3",
+     "toml_1_1.mp3"
+    ],
+    [
+     "toml_2_0.mp3",
+     "toml_2_1.mp3"
+    ]
+   ],
+   "tomf": [
+    [
+     "tomf_0_0.mp3",
+     "tomf_0_1.mp3"
+    ],
+    [
+     "tomf_1_0.mp3",
+     "tomf_1_1.mp3"
+    ],
+    [
+     "tomf_2_0.mp3",
+     "tomf_2_1.mp3"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "shoegaze",
+  "name": "Indie · shoegaze",
+  "desc": "Pratos que nunca acabam, caixa enterrada num mar de ecos e bombo macio. Para tocar debaixo de uma parede de guitarras.",
+  "credit": "Virtuosity Drums + Big Rusty (Karoryfer), reprocessados aqui · CC0",
+  "url": "https://github.com/sfzinstruments/virtuosity_drums",
+  "tune": {},
+  "map": {
+   "kick": [
+    [
+     "kick_0_0.mp3",
+     "kick_0_1.mp3"
+    ],
+    [
+     "kick_1_0.mp3",
+     "kick_1_1.mp3"
+    ],
+    [
+     "kick_2_0.mp3",
+     "kick_2_1.mp3"
+    ],
+    [
+     "kick_3_0.mp3",
+     "kick_3_1.mp3"
+    ]
+   ],
+   "snare": [
+    [
+     "snare_0_0.mp3",
+     "snare_0_1.mp3"
+    ],
+    [
+     "snare_1_0.mp3",
+     "snare_1_1.mp3"
+    ],
+    [
+     "snare_2_0.mp3",
+     "snare_2_1.mp3"
+    ],
+    [
+     "snare_3_0.mp3",
+     "snare_3_1.mp3"
+    ]
+   ],
+   "rim": [
+    [
+     "rim_0_0.mp3",
+     "rim_0_1.mp3"
+    ],
+    [
+     "rim_1_0.mp3",
+     "rim_1_1.mp3"
+    ]
+   ],
+   "hhc": [
+    [
+     "hhc_0_0.mp3",
+     "hhc_0_1.mp3"
+    ],
+    [
+     "hhc_1_0.mp3",
+     "hhc_1_1.mp3"
+    ],
+    [
+     "hhc_2_0.mp3",
+     "hhc_2_1.mp3"
+    ]
+   ],
+   "hho": [
+    [
+     "hho_0_0.mp3",
+     "hho_0_1.mp3"
+    ],
+    [
+     "hho_1_0.mp3",
+     "hho_1_1.mp3"
+    ]
+   ],
+   "hhp": [
+    [
+     "hhp_0_0.mp3",
+     "hhp_0_1.mp3"
+    ],
+    [
+     "hhp_1_0.mp3",
+     "hhp_1_1.mp3"
+    ]
+   ],
+   "ride": [
+    [
+     "ride_0_0.mp3",
+     "ride_0_1.mp3"
+    ],
+    [
+     "ride_1_0.mp3",
+     "ride_1_1.mp3"
+    ],
+    [
+     "ride_2_0.mp3",
+     "ride_2_1.mp3"
+    ]
+   ],
+   "bell": [
+    [
+     "bell_0_0.mp3",
+     "bell_0_1.mp3"
+    ],
+    [
+     "bell_1_0.mp3",
+     "bell_1_1.mp3"
+    ]
+   ],
+   "crash": [
+    [
+     "crash_0_0.mp3",
+     "crash_0_1.mp3"
+    ],
+    [
+     "crash_1_0.mp3",
+     "crash_1_1.mp3"
+    ]
+   ],
+   "tomh": [
+    [
+     "tomh_0_0.mp3",
+     "tomh_0_1.mp3"
+    ],
+    [
+     "tomh_1_0.mp3",
+     "tomh_1_1.mp3"
+    ],
+    [
+     "tomh_2_0.mp3",
+     "tomh_2_1.mp3"
+    ]
+   ],
+   "toml": [
+    [
+     "toml_0_0.mp3",
+     "toml_0_1.mp3"
+    ],
+    [
+     "toml_1_0.mp3",
+     "toml_1_1.mp3"
+    ],
+    [
+     "toml_2_0.mp3",
+     "toml_2_1.mp3"
+    ]
+   ],
+   "tomf": [
+    [
+     "tomf_0_0.mp3",
+     "tomf_0_1.mp3"
+    ],
+    [
+     "tomf_1_0.mp3",
+     "tomf_1_1.mp3"
+    ],
+    [
+     "tomf_2_0.mp3",
+     "tomf_2_1.mp3"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "quarto",
+  "name": "Indie · quarto (escovas em cassete)",
+  "desc": "Escovas gravadas num gravador de 4 pistas no quarto: abafado, com \"wow\" da fita e grão. O buzz roll vira varrimento de escova.",
+  "credit": "Virtuosity Drums + Big Rusty (Karoryfer), reprocessados aqui · CC0",
+  "url": "https://github.com/sfzinstruments/virtuosity_drums",
+  "tune": {},
+  "map": {
+   "kick": [
+    [
+     "kick_0_0.mp3",
+     "kick_0_1.mp3"
+    ],
+    [
+     "kick_1_0.mp3",
+     "kick_1_1.mp3"
+    ],
+    [
+     "kick_2_0.mp3",
+     "kick_2_1.mp3"
+    ],
+    [
+     "kick_3_0.mp3",
+     "kick_3_1.mp3"
+    ]
+   ],
+   "snare": [
+    [
+     "snare_0_0.mp3",
+     "snare_0_1.mp3"
+    ],
+    [
+     "snare_1_0.mp3",
+     "snare_1_1.mp3"
+    ],
+    [
+     "snare_2_0.mp3",
+     "snare_2_1.mp3"
+    ],
+    [
+     "snare_3_0.mp3",
+     "snare_3_1.mp3"
+    ]
+   ],
+   "snare_z": [
+    [
+     "snare_z_0_0.mp3",
+     "snare_z_0_1.mp3"
+    ],
+    [
+     "snare_z_1_0.mp3",
+     "snare_z_1_1.mp3"
+    ],
+    [
+     "snare_z_2_0.mp3",
+     "snare_z_2_1.mp3"
+    ],
+    [
+     "snare_z_3_0.mp3",
+     "snare_z_3_1.mp3"
+    ]
+   ],
+   "rim": [
+    [
+     "rim_0_0.mp3",
+     "rim_0_1.mp3"
+    ],
+    [
+     "rim_1_0.mp3",
+     "rim_1_1.mp3"
+    ]
+   ],
+   "hhc": [
+    [
+     "hhc_0_0.mp3",
+     "hhc_0_1.mp3"
+    ],
+    [
+     "hhc_1_0.mp3",
+     "hhc_1_1.mp3"
+    ],
+    [
+     "hhc_2_0.mp3",
+     "hhc_2_1.mp3"
+    ]
+   ],
+   "hho": [
+    [
+     "hho_0_0.mp3",
+     "hho_0_1.mp3"
+    ],
+    [
+     "hho_1_0.mp3",
+     "hho_1_1.mp3"
+    ]
+   ],
+   "hhp": [
+    [
+     "hhp_0_0.mp3",
+     "hhp_0_1.mp3"
+    ],
+    [
+     "hhp_1_0.mp3",
+     "hhp_1_1.mp3"
+    ]
+   ],
+   "ride": [
+    [
+     "ride_0_0.mp3",
+     "ride_0_1.mp3"
+    ],
+    [
+     "ride_1_0.mp3",
+     "ride_1_1.mp3"
+    ],
+    [
+     "ride_2_0.mp3",
+     "ride_2_1.mp3"
+    ]
+   ],
+   "bell": [
+    [
+     "bell_0_0.mp3",
+     "bell_0_1.mp3"
+    ],
+    [
+     "bell_1_0.mp3",
+     "bell_1_1.mp3"
+    ]
+   ],
+   "crash": [
+    [
+     "crash_0_0.mp3",
+     "crash_0_1.mp3"
+    ],
+    [
+     "crash_1_0.mp3",
+     "crash_1_1.mp3"
+    ]
+   ],
+   "tomh": [
+    [
+     "tomh_0_0.mp3",
+     "tomh_0_1.mp3"
+    ],
+    [
+     "tomh_1_0.mp3",
+     "tomh_1_1.mp3"
+    ],
+    [
+     "tomh_2_0.mp3",
+     "tomh_2_1.mp3"
+    ]
+   ],
+   "toml": [
+    [
+     "toml_0_0.mp3",
+     "toml_0_1.mp3"
+    ],
+    [
+     "toml_1_0.mp3",
+     "toml_1_1.mp3"
+    ],
+    [
+     "toml_2_0.mp3",
+     "toml_2_1.mp3"
+    ]
+   ],
+   "tomf": [
+    [
+     "tomf_0_0.mp3",
+     "tomf_0_1.mp3"
+    ],
+    [
+     "tomf_1_0.mp3",
+     "tomf_1_1.mp3"
+    ],
+    [
+     "tomf_2_0.mp3",
+     "tomf_2_1.mp3"
+    ]
+   ]
+  }
  }
 ]
