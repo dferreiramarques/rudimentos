@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Baterista de Rudimentos</title>
+<title>Rudimentos</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Rubik+Mono+One&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
 <style>
@@ -214,7 +214,7 @@ table.grid{border-collapse:separate;border-spacing:0}
 <body>
 <header>
   <div class="transport">
-    <h1>Baterista<small>esboça com rudimentos, ouve, exporta</small></h1>
+    <h1>Rudimentos<small>esboça uma bateria, ouve um baterista, exporta</small></h1>
     <span class="pos" id="pos">compasso –</span>
     <div class="bpm"><button id="bpmDown" aria-label="Baixar tempo">−</button><input id="bpm" type="number" min="40" max="240" value="96" aria-label="Tempo em BPM"><span>BPM</span><button id="bpmUp" aria-label="Subir tempo">+</button></div>
     <select id="kitSel" aria-label="Kit de bateria" style="max-width:200px"></select>
@@ -1318,7 +1318,7 @@ $('export').addEventListener('click',async()=>{
   }catch(err){ st.textContent= err&&err.code==='declined'?'Exportação cancelada.':'Falhou a exportação: '+(err&&(err.message||err.code)||err); }
   btn.disabled=false;
 });
-$('importJson').addEventListener('change',async e=>{ const f=e.target.files[0]; if(!f) return; try{ const o=JSON.parse(await f.text()); P={...P_DEFAULT,...o.P}; grid=o.grid; sticking=o.sticking||[]; mix={...defaultMix(),...o.mix}; if(o.setups){ Object.entries(o.setups).forEach(([t,l])=>{ SETUPS[t]=SETUPS[t]||[]; l.forEach(it=>{ if(!SETUPS[t].some(x=>x.name===it.name)) SETUPS[t].push(it); }); }); saveSetups(); renderSetups(); } syncControls(); renderGrid(); renderMix(); renderChars(); await selectKit(P.kit,false); save(); rebuild(); $('expStatus').textContent='Projeto importado (com setups).'; }catch(err){ $('expStatus').textContent='Esse ficheiro não é um projeto deste baterista.'; } });
+$('importJson').addEventListener('change',async e=>{ const f=e.target.files[0]; if(!f) return; try{ const o=JSON.parse(await f.text()); P={...P_DEFAULT,...o.P}; grid=o.grid; sticking=o.sticking||[]; mix={...defaultMix(),...o.mix}; if(o.setups){ Object.entries(o.setups).forEach(([t,l])=>{ SETUPS[t]=SETUPS[t]||[]; l.forEach(it=>{ if(!SETUPS[t].some(x=>x.name===it.name)) SETUPS[t].push(it); }); }); saveSetups(); renderSetups(); } syncControls(); renderGrid(); renderMix(); renderChars(); await selectKit(P.kit,false); save(); rebuild(); $('expStatus').textContent='Projeto importado (com setups).'; }catch(err){ $('expStatus').textContent='Esse ficheiro não é um projeto do Rudimentos.'; } });
 
 
 // ---------- setups por separador ----------

@@ -1,4 +1,4 @@
-# Baterista de Rudimentos
+# Rudimentos
 
 Baterista virtual no navegador para esboçar partes de bateria com rudimentos e ouvi-las tocadas por um baterista acústico (ou indie, eletrónico, percussão, abstrato). Exporta WAV 24-bit + MIDI.
 
