@@ -5,127 +5,226 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Baterista de Rudimentos</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Rubik+Mono+One&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
 <style>
-/* Layout: transporte fixo no topo, separadores (Padrão / Baterista / Sonoplastia / Kit / Exportar), grelha com scroll horizontal próprio. Tema único: hardware de estúdio. */
+/* Tema "pedaleira": sala de ensaio, pedais de efeitos, botões rotativos e LEDs.
+   Os controlos originais (range/select) continuam no DOM, escondidos em #raw: os botões rotativos,
+   o pad XY e as palavras escrevem neles e disparam os mesmos eventos. */
 :root{
-  --bg:#141312; --panel:#1d1b19; --line:#34302b; --ink:#ece6dc; --muted:#9b9286;
-  --brass:#d9a441; --head:#f3efe6; --flam:#e2674b; --ghost:#6d665c;
-  --display:"Barlow Condensed","Arial Narrow",sans-serif;
-  --body:"IBM Plex Sans",system-ui,sans-serif;
-  --mono:"IBM Plex Mono",ui-monospace,monospace;
+  --bg:#191614; --panel:#24201c; --panel2:#2c2722; --well:#111; --line:#3b342c; --ink:#efe7da; --muted:#a79c8c;
+  --brass:#f0c24a; --hot:#ff6a3d; --head:#efe7da; --flam:#e2674b; --ghost:#8a8072;
+  --display:"Rubik Mono One","Arial Black",sans-serif;
+  --body:"Space Mono",ui-monospace,monospace;
+  --mono:"Space Mono",ui-monospace,monospace;
   color-scheme:dark;
 }
 *{box-sizing:border-box}
-html,body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--body);font-size:15px}
+html,body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--body);font-size:14px}
+body{background-image:radial-gradient(#ffffff08 1px,transparent 1px);background-size:14px 14px}
 button,select,input{font:inherit;color:inherit}
 button{cursor:pointer}
-:focus-visible{outline:2px solid var(--brass);outline-offset:2px}
-.wrap{max-width:1100px;margin:0 auto;padding:0 16px 48px}
-header{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
-.transport{max-width:1100px;margin:0 auto;padding:10px 16px;display:flex;gap:12px;align-items:center;flex-wrap:wrap}
-h1{font-family:var(--display);font-weight:700;letter-spacing:.04em;text-transform:uppercase;font-size:22px;margin:0;margin-right:auto;text-wrap:balance}
-h1 small{display:block;font-family:var(--body);font-weight:400;text-transform:none;letter-spacing:0;font-size:12px;color:var(--muted)}
-.play{width:52px;height:52px;border-radius:50%;border:2px solid var(--brass);background:var(--panel);display:grid;place-items:center}
-.play.on{background:var(--brass);color:var(--bg)}
+a{color:var(--brass)}
+:focus-visible{outline:2px solid var(--hot);outline-offset:2px}
+.wrap{max-width:1120px;margin:0 auto;padding:0 16px 48px}
+header{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:2px solid var(--line);box-shadow:0 4px 0 #0c0a09}
+.transport{max-width:1120px;margin:0 auto;padding:10px 16px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+h1{font-family:var(--display);font-weight:400;letter-spacing:.04em;font-size:22px;margin:0;margin-right:auto;color:var(--brass);text-wrap:balance}
+h1 small{display:block;font-family:var(--body);font-size:11px;color:var(--muted);letter-spacing:0}
+.play{width:54px;height:54px;border-radius:50%;border:3px solid #111;background:var(--hot);color:#111;display:grid;place-items:center;box-shadow:0 3px 0 #000;transition:transform .06s}
+.play:active{transform:translateY(2px);box-shadow:0 1px 0 #000}
+.play.on{background:var(--brass)}
 .play svg{width:20px;height:20px;fill:currentColor}
-.bpm{display:flex;align-items:center;gap:4px;background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:4px}
-.bpm button{width:30px;height:32px;border:0;background:transparent;font-size:18px}
-.bpm input{width:62px;-moz-appearance:textfield;appearance:textfield;text-align:center;background:transparent;border:0;font-family:var(--mono);font-size:20px;font-variant-numeric:tabular-nums}
-.bpm span{font-size:11px;color:var(--muted);padding-right:6px}
-.pos{font-family:var(--mono);font-size:13px;color:var(--muted);min-width:96px;font-variant-numeric:tabular-nums}
-.chip{border:1px solid var(--line);background:var(--panel);border-radius:999px;padding:6px 12px;font-size:13px}
+.bpm{display:flex;align-items:center;gap:2px;background:var(--well);border:2px solid var(--line);border-radius:8px;padding:2px 4px}
+.bpm button{width:28px;height:32px;border:0;background:transparent;font-size:18px}
+.bpm input{width:58px;-moz-appearance:textfield;appearance:textfield;text-align:center;background:transparent;border:0;font-family:var(--mono);font-weight:700;font-size:22px;color:var(--hot);text-shadow:0 0 8px #ff6a3d88;font-variant-numeric:tabular-nums}
+.bpm span{font-size:10px;color:var(--muted);padding-right:4px}
+.pos{font-family:var(--mono);font-size:12px;color:var(--muted);min-width:96px;font-variant-numeric:tabular-nums}
+.chip{border:2px solid var(--line);background:var(--panel2);border-radius:999px;padding:6px 12px;font-size:12px}
 .chip.on{border-color:var(--brass);color:var(--brass)}
-nav{display:flex;gap:2px;overflow-x:auto;max-width:1100px;margin:0 auto;padding:0 16px}
-nav button{border:0;background:transparent;padding:10px 12px;font-family:var(--display);font-size:17px;letter-spacing:.05em;text-transform:uppercase;color:var(--muted);border-bottom:3px solid transparent;white-space:nowrap}
-nav button.on{color:var(--ink);border-bottom-color:var(--brass)}
+nav{display:flex;gap:4px;overflow-x:auto;max-width:1120px;margin:0 auto;padding:0 16px}
+nav button{border:2px solid var(--line);border-bottom:0;background:var(--panel2);padding:9px 14px 8px;font-family:var(--display);font-size:11px;letter-spacing:.06em;color:var(--muted);border-radius:8px 8px 0 0;white-space:nowrap}
+nav button.on{background:var(--brass);color:var(--bg);border-color:var(--brass)}
 section{display:none;padding-top:16px}
 section.on{display:block}
 .row{display:flex;gap:10px;flex-wrap:wrap;align-items:flex-end}
 .field{display:flex;flex-direction:column;gap:4px;min-width:120px}
-.field label{font-size:12px;color:var(--muted)}
-select,input[type=number]{background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:7px 8px}
-.btn{border:1px solid var(--line);background:var(--panel);border-radius:6px;padding:8px 12px}
-.btn.primary{background:var(--brass);color:var(--bg);border-color:var(--brass);font-weight:600}
+.field label,.lbl{font-size:12px;color:var(--muted)}
+.lbl{margin:12px 0 6px;display:block}
+select,input[type=number],input[type=text]{background:var(--well);border:2px solid var(--line);border-radius:8px;padding:7px 8px}
+.btn{border:2px solid var(--line);background:var(--panel2);border-radius:8px;padding:8px 12px;box-shadow:0 2px 0 #000}
+.btn:active{transform:translateY(1px);box-shadow:none}
+.btn.primary{background:var(--brass);color:var(--bg);border-color:#111;font-weight:700}
+.panel,.card{background:var(--panel);border:2px solid var(--line);border-radius:14px;padding:16px;box-shadow:0 4px 0 #0c0a09}
+.card{display:flex;flex-direction:column;gap:12px}
+.panel h3,.card h3{margin:0 0 4px;font-family:var(--display);font-weight:400;letter-spacing:.06em;font-size:14px;color:var(--brass)}
+.panel h3 small,.card h3 small{display:block;font-family:var(--body);font-size:11px;color:var(--muted);letter-spacing:0;margin-top:4px;line-height:1.4}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}
+.cols2{display:grid;grid-template-columns:1.1fr 1fr;gap:16px;margin-top:16px}
+@media (max-width:820px){.cols2{grid-template-columns:1fr}}
+.cols2>*,.kitwrap>*{min-width:0}
+select{max-width:100%}
+.note{font-size:12px;color:var(--muted);line-height:1.55;max-width:65ch}
+.status{font-family:var(--mono);font-size:12px;color:var(--brass);min-height:20px}
+.drop{border:2px dashed var(--line);border-radius:10px;padding:12px;text-align:center;color:var(--muted);font-size:12px}
+.drop.over{border-color:var(--brass);color:var(--brass)}
+/* interruptores */
+.toggle{display:flex;gap:10px;align-items:center;font-size:12px;cursor:pointer}
+.toggle input{appearance:none;-webkit-appearance:none;width:38px;height:22px;border-radius:999px;background:var(--well);border:2px solid var(--line);position:relative;flex:none;cursor:pointer;margin:0}
+.toggle input::after{content:"";position:absolute;top:2px;left:2px;width:14px;height:14px;border-radius:50%;background:var(--muted);transition:left .12s}
+.toggle input:checked{border-color:var(--brass)}
+.toggle input:checked::after{left:18px;background:var(--brass);box-shadow:0 0 8px var(--brass)}
+.bpm input::-webkit-outer-spin-button,.bpm input::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
+@media (max-width:560px){h1{font-size:18px;flex-basis:100%}h1 small{display:none}.transport{gap:8px;padding:8px 16px}.play{width:46px;height:46px;margin-left:auto}.pos{min-width:0;font-size:11px}}
+
+/* ---------- escolhas por palavras ---------- */
+.seg{display:flex;flex-wrap:wrap;gap:6px}
+.seg button{background:var(--panel2);border:2px solid var(--line);border-radius:8px;padding:6px 11px;font-size:13px}
+.seg button.on{background:var(--brass);color:var(--bg);border-color:var(--brass);font-weight:700}
+.seg button:hover:not(.on){border-color:var(--muted)}
+
+/* ---------- botões rotativos ---------- */
+.knobs{display:flex;gap:16px 18px;flex-wrap:wrap;align-items:flex-start}
+.knob{display:flex;flex-direction:column;align-items:center;gap:3px;width:68px;text-align:center;user-select:none}
+.knob .dial{--s:0deg;--e:0deg;--c:var(--brass);width:54px;height:54px;border-radius:50%;display:grid;place-items:center;cursor:ns-resize;touch-action:none;
+  background:conic-gradient(from -135deg,transparent 0 var(--s),var(--c) var(--s) var(--e),#ffffff14 var(--e) 270deg,transparent 270deg)}
+.knob .k{width:42px;height:42px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#5a5550,#151515 70%);border:2px solid #000;position:relative;box-shadow:0 2px 0 #000}
+.knob .k::after{content:"";position:absolute;left:50%;top:3px;width:3px;height:13px;margin-left:-1.5px;border-radius:2px;background:var(--c,var(--brass))}
+.knob .dial:focus-visible{outline:2px solid var(--hot);outline-offset:1px}
+.knob .kl{font-size:11px;line-height:1.2;color:var(--ink)}
+.knob .kv{font-size:10px;color:var(--brass);font-variant-numeric:tabular-nums;min-height:13px}
+.knob.sm{width:52px}.knob.sm .dial{width:40px;height:40px}.knob.sm .k{width:30px;height:30px}.knob.sm .k::after{height:9px;top:2px}
+.knob.lg{width:90px}.knob.lg .dial{width:76px;height:76px}.knob.lg .k{width:60px;height:60px}.knob.lg .k::after{height:18px}
+details.fine{margin-top:14px;border-top:2px dashed var(--line);padding-top:10px}
+details.fine summary{cursor:pointer;font-size:12px;color:var(--muted);list-style:none}
+details.fine summary::-webkit-details-marker{display:none}
+details.fine summary::before{content:"⋯ "}
+details.fine[open] summary{margin-bottom:12px}
+
+/* ---------- pad XY ---------- */
+.xy{position:relative;aspect-ratio:1.5;touch-action:none;user-select:none;overflow:hidden;cursor:crosshair;background:var(--well);border-radius:10px;border:2px solid var(--line);
+  background-image:linear-gradient(#ffffff0c 1px,transparent 1px),linear-gradient(90deg,#ffffff0c 1px,transparent 1px);background-size:20% 25%}
+.xy::before{content:"";position:absolute;left:44.4%;top:0;bottom:0;border-left:1px dashed #ffffff22}
+.xy .dot{position:absolute;width:26px;height:26px;margin:-13px 0 0 -13px;pointer-events:none;border-radius:50%;background:var(--hot);box-shadow:0 0 0 6px #ff6a3d33,0 0 22px var(--hot)}
+.xy .ax{position:absolute;font-size:11px;color:var(--muted);pointer-events:none}
+.xy .ax.l{left:8px;top:50%;transform:translateY(-50%)}
+.xy .ax.r{right:8px;top:50%;transform:translateY(-50%)}
+.xy .ax.t{top:6px;left:50%;transform:translateX(-50%)}
+.xy .ax.b{bottom:6px;left:50%;transform:translateX(-50%)}
+.xy .read{position:absolute;left:8px;bottom:6px;font-size:11px;color:var(--brass)}
+.dice{background:var(--ink);color:var(--bg);border:3px solid #111;border-radius:10px;padding:9px 14px;font-family:var(--display);font-size:11px;letter-spacing:.05em;box-shadow:0 3px 0 #000}
+.dice:active{transform:translateY(2px);box-shadow:0 1px 0 #000}
+.dice.roll{animation:roll .35s}
+@keyframes roll{40%{transform:rotate(-8deg) scale(1.06)}70%{transform:rotate(6deg)}}
+
+/* ---------- pedaleira ---------- */
+.board{background:#121010;border:2px solid #000;border-radius:14px;padding:16px;display:flex;gap:14px;flex-wrap:wrap;box-shadow:inset 0 2px 0 #ffffff0a;
+  background-image:repeating-linear-gradient(90deg,#ffffff05 0 2px,transparent 2px 10px)}
+.pedal{--pc:#3d6b8c;width:142px;border-radius:12px;padding:10px 8px 14px;display:flex;flex-direction:column;align-items:center;gap:8px;
+  background:linear-gradient(160deg,var(--pc),color-mix(in srgb,var(--pc) 70%,#000));border:3px solid #111;box-shadow:0 5px 0 #000,inset 0 2px 0 #ffffff30}
+.pedal .led{width:10px;height:10px;border-radius:50%;background:#3a0d0a;box-shadow:inset 0 0 2px #000}
+.pedal.on .led{background:#ff3b2f;box-shadow:0 0 10px #ff3b2f,0 0 2px #fff inset}
+.pedal .knobs{gap:4px;justify-content:center;flex-wrap:nowrap}
+.pedal .knob{width:62px}
+.pedal .knob .kl{color:#fff;opacity:.85}
+.pedal .knob .kv{color:#fff}
+.pedal .name{font-family:var(--display);font-size:11px;letter-spacing:.05em;text-align:center;color:#fff;text-shadow:0 1px 0 #0006}
+.pedal .foot{width:44px;height:44px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#eee,#888 60%,#444);border:3px solid #222;box-shadow:0 3px 0 #111}
+.pedal .foot:active{transform:translateY(2px);box-shadow:0 1px 0 #111}
+.pedal .plate{height:44px;display:grid;place-items:center;font-size:10px;color:#fff;opacity:.7}
+.pedal:not(.on) .knob .dial{--c:#ffffff55}
+.amp{width:auto;min-width:200px;--pc:#2a2622}
+@media (max-width:560px){.board{padding:10px;gap:10px}.pedal{width:calc(50% - 5px)}.amp{width:100%}.panel,.card{padding:12px}}
+.rooms{display:flex;gap:10px;flex-wrap:wrap}
+.room{background:none;border:0;padding:0;text-align:center;font-size:11px;color:var(--muted)}
+.room svg{display:block;width:96px;height:64px;border-radius:8px;border:2px solid var(--line);background:var(--well);color:var(--ink);margin-bottom:4px}
+.room.on{color:var(--brass)}
+.room.on svg{border-color:var(--brass);color:var(--brass)}
+
+/* ---------- kit: bateria clicável + faixa ---------- */
+.kitwrap{display:grid;grid-template-columns:1.05fr 1fr;gap:18px;align-items:start}
+@media (max-width:820px){.kitwrap{grid-template-columns:1fr}}
+#kitSvg{width:100%;max-width:460px;display:block;margin:auto}
+#kitSvg .pc{cursor:pointer;transform-box:fill-box;transform-origin:center;transition:transform .08s,opacity .2s}
+#kitSvg .pc:hover{filter:brightness(1.18)}
+#kitSvg .pc.sel .rimc{stroke:var(--hot);stroke-width:5}
+#kitSvg .pc.hit{transform:scale(1.07)}
+#kitSvg .pc.mute{opacity:.3}
+#kitSvg text{font-family:var(--mono);font-size:11px;fill:var(--muted);pointer-events:none;text-anchor:middle}
+.strip{background:var(--well);border:2px solid var(--line);border-radius:12px;padding:14px}
+.strip .head{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.strip .head b{font-family:var(--display);font-weight:400;color:var(--brass);font-size:14px;margin-right:auto}
+.strip select{width:100%}
+.lanechips{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px}
+.lanechips button{border:2px solid var(--line);background:var(--panel2);border-radius:999px;padding:4px 10px;font-size:11px}
+.lanechips button.on{border-color:var(--hot);color:var(--hot)}
+.lanechips button.mute{text-decoration:line-through;opacity:.55}
+
+/* ---------- grelha (igual à anterior, com a paleta nova) ---------- */
 .tools{display:flex;gap:6px;flex-wrap:wrap;margin:14px 0 8px}
-.tool{border:1px solid var(--line);background:var(--panel);border-radius:6px;padding:6px 10px;font-size:13px;display:flex;gap:6px;align-items:center}
-.tool.on{border-color:var(--brass);background:#2a2419}
+.tool{border:2px solid var(--line);background:var(--panel2);border-radius:8px;padding:6px 10px;font-size:12px;display:flex;gap:6px;align-items:center;box-shadow:0 2px 0 #000}
+.tool.on{border-color:var(--brass);background:#3a3020}
 .tool i{font-style:normal;font-family:var(--mono);width:18px;height:18px;border-radius:3px;display:grid;place-items:center;font-size:11px}
-.rud{display:none;background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:10px;margin-bottom:10px}
+.rud{display:none;background:var(--panel);border:2px solid var(--line);border-radius:10px;padding:10px;margin-bottom:10px}
 .rud.on{display:block}
 .rud p{margin:8px 0 0;font-size:12px;color:var(--muted)}
 .stick{font-family:var(--mono);color:var(--brass);letter-spacing:.15em}
-.gridbox{overflow-x:auto;border:1px solid var(--line);border-radius:8px;background:var(--panel);padding:8px 8px 8px 0}
+.gridbox{overflow-x:auto;border:2px solid var(--line);border-radius:12px;background:var(--panel);padding:8px 8px 8px 0;box-shadow:0 4px 0 #0c0a09}
 table.grid{border-collapse:separate;border-spacing:0}
-.grid th{position:sticky;left:0;background:var(--panel);z-index:1;text-align:left;font-weight:500;font-size:12px;padding:0 10px;white-space:nowrap;color:var(--muted);min-width:92px}
-.grid th b{color:var(--ink);font-weight:500}
+.grid th{position:sticky;left:0;background:var(--panel);z-index:1;text-align:left;font-weight:400;font-size:11px;padding:0 10px;white-space:nowrap;color:var(--muted);min-width:96px}
+.grid th b{color:var(--ink);font-weight:400}
 .grid td{padding:2px 1px}
 .grid td.beat{padding-left:7px}
 .grid td.bar{padding-left:14px}
-.cell{width:28px;height:28px;border-radius:4px;border:1px solid #2c2925;background:#24211e;font-family:var(--mono);font-size:11px;display:grid;place-items:center;padding:0;user-select:none;touch-action:manipulation}
-.cell.down{background:#2a2622}
-.cell[data-v="x"]{background:#b9b0a2;color:var(--bg);border-color:#b9b0a2}
+.cell{width:28px;height:28px;border-radius:5px;border:1px solid #352f29;background:#2c2722;font-family:var(--mono);font-size:11px;font-weight:700;display:grid;place-items:center;padding:0;user-select:none;touch-action:manipulation}
+.cell.down{background:#332d27}
+.cell[data-v="x"]{background:#d9d0c2;color:var(--bg);border-color:#d9d0c2}
 .cell[data-v="X"]{background:var(--head);color:var(--bg);border-color:var(--brass);box-shadow:inset 0 0 0 2px var(--brass)}
 .cell[data-v="g"]{background:transparent;border-color:var(--ghost);color:var(--muted)}
 .cell[data-v="f"]{background:var(--flam);color:var(--bg);border-color:var(--flam)}
-.cell[data-v="d"]{background:#b7743a;color:var(--bg);border-color:#b7743a}
-.cell[data-v="z"]{background:repeating-linear-gradient(90deg,#b9b0a2 0 3px,#24211e 3px 5px);color:var(--bg);border-color:#b9b0a2}
-.cell.ph{outline:2px solid var(--brass);outline-offset:-1px}
+.cell[data-v="d"]{background:#c27c3a;color:var(--bg);border-color:#c27c3a}
+.cell[data-v="z"]{background:repeating-linear-gradient(90deg,#d9d0c2 0 3px,#2c2722 3px 5px);color:var(--bg);border-color:#d9d0c2}
+.cell.ph{outline:2px solid var(--hot);outline-offset:-1px}
 .sticking td{font-family:var(--mono);font-size:11px;color:var(--brass);text-align:center;height:16px}
-.legend{font-size:12px;color:var(--muted);margin-top:8px}
-.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px}
-.card{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:14px;display:flex;flex-direction:column;gap:12px}
-.card h3{margin:0;font-family:var(--display);text-transform:uppercase;letter-spacing:.05em;font-size:17px;font-weight:700}
-.card h3 small{display:block;font-family:var(--body);text-transform:none;letter-spacing:0;font-weight:400;font-size:12px;color:var(--muted)}
-.slider{display:grid;grid-template-columns:1fr auto;gap:2px 8px;align-items:center}
-.slider label{font-size:13px}
-.slider output{font-family:var(--mono);font-size:12px;color:var(--brass);font-variant-numeric:tabular-nums}
-.slider input{grid-column:1/-1;width:100%;accent-color:var(--brass)}
-.mix{width:100%;border-collapse:collapse;font-size:13px}
-.mix th{font-weight:500;color:var(--muted);text-align:left;font-size:12px;padding:6px 4px}
-.mix td{padding:6px 4px;border-top:1px solid var(--line)}
-.mix input[type=range]{width:100%;min-width:60px;accent-color:var(--brass)}
-.mixbox{overflow-x:auto}
-.note{font-size:13px;color:var(--muted);line-height:1.5;max-width:65ch}
-.status{font-family:var(--mono);font-size:13px;color:var(--brass);min-height:20px}
-.drop{border:1px dashed var(--line);border-radius:8px;padding:14px;text-align:center;color:var(--muted);font-size:13px}
-.drop.over{border-color:var(--brass);color:var(--brass)}
-.toggle{display:flex;gap:8px;align-items:center;font-size:13px}
-.toggle input{accent-color:var(--brass);width:18px;height:18px}
-.bpm input::-webkit-outer-spin-button,.bpm input::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
-@media (max-width:560px){h1{font-size:19px;flex-basis:100%}h1 small{display:none}.transport{gap:8px;padding:8px 16px}.play{width:44px;height:44px;margin-left:auto}.pos{min-width:0;font-size:12px}}
-.stage{image-rendering:pixelated;image-rendering:crisp-edges;width:100%;max-width:432px;border-radius:6px;border:1px solid var(--line);display:block;background:#141224}
+.legend{font-size:11px;color:var(--muted);margin-top:8px}
+
+/* ---------- baterista ---------- */
+.stage{image-rendering:pixelated;image-rendering:crisp-edges;width:100%;max-width:432px;border-radius:8px;border:2px solid #000;display:block;background:#141224}
 .stage.mini{max-width:192px}
-.stagebox{display:flex;gap:14px;align-items:flex-start;flex-wrap:wrap}
+.stagebox{display:flex;gap:16px;align-items:flex-start;flex-wrap:wrap}
 .stageinfo{flex:1;min-width:200px;display:flex;flex-direction:column;gap:10px}
-.stageinfo b{font-family:var(--display);font-size:26px;text-transform:uppercase;letter-spacing:.04em}
-.chars{display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:8px}
-.charbtn{border:1px solid var(--line);background:var(--panel);border-radius:8px;padding:6px;display:flex;flex-direction:column;gap:4px;align-items:center;font-size:12px}
+.stageinfo b{font-family:var(--display);font-weight:400;font-size:24px;color:var(--brass)}
+.chars{display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:8px;margin-top:14px}
+.charbtn{border:2px solid var(--line);background:var(--panel2);border-radius:10px;padding:6px;display:flex;flex-direction:column;gap:4px;align-items:center;font-size:11px;box-shadow:0 2px 0 #000}
 .charbtn canvas{width:96px;image-rendering:pixelated;border-radius:4px}
-.charbtn.on{border-color:var(--brass);background:#2a2419}
-.charbtn small{color:var(--muted);font-size:11px}
-.setups{display:flex;gap:6px;flex-wrap:wrap;align-items:center;background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:8px 10px;margin-bottom:14px}
-.setups > span:first-child{font-family:var(--display);text-transform:uppercase;letter-spacing:.05em;font-size:15px;margin-right:4px}
+.charbtn.on{border-color:var(--brass);background:#3a3020}
+.charbtn small{color:var(--muted);font-size:10px}
+.charbtn:hover canvas{transform:translateY(-2px)}
+.setups{display:flex;justify-content:flex-end;margin-bottom:10px}
+.setups details{position:relative}
+.setups summary{list-style:none;cursor:pointer;border:2px solid var(--line);background:var(--panel2);border-radius:999px;padding:5px 12px;font-size:12px}
+.setups summary::-webkit-details-marker{display:none}
+.setups details[open] summary{border-color:var(--brass);color:var(--brass)}
+.setups .subar{position:absolute;right:0;top:calc(100% + 6px);z-index:4;display:flex;gap:6px;flex-wrap:wrap;align-items:center;background:var(--panel);border:2px solid var(--brass);border-radius:12px;padding:10px;width:min(560px,92vw);box-shadow:0 6px 0 #000}
 .setups select{min-width:150px;flex:1}
-.setups input{background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:7px 8px;width:140px}
-.setups .ok{font-size:12px;color:var(--brass)}
-@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+.setups input{width:140px}
+.setups .ok{font-size:11px;color:var(--brass);flex-basis:100%}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style>
 </head>
 <body>
 <header>
   <div class="transport">
-    <h1>Baterista<small>Esboça com rudimentos, ouve um baterista acústico</small></h1>
+    <h1>Baterista<small>esboça com rudimentos, ouve, exporta</small></h1>
     <span class="pos" id="pos">compasso –</span>
     <div class="bpm"><button id="bpmDown" aria-label="Baixar tempo">−</button><input id="bpm" type="number" min="40" max="240" value="96" aria-label="Tempo em BPM"><span>BPM</span><button id="bpmUp" aria-label="Subir tempo">+</button></div>
-    <select id="kitSel" aria-label="Kit de bateria" style="max-width:190px"></select>
+    <select id="kitSel" aria-label="Kit de bateria" style="max-width:200px"></select>
     <button class="chip" id="clickBtn" aria-pressed="false">Metrónomo</button>
     <button class="play" id="play" aria-label="Tocar"><svg viewBox="0 0 24 24" id="playIcon"><path d="M7 4v16l13-8z"/></svg></button>
   </div>
   <nav id="tabs">
     <button data-tab="padrao" class="on">Padrão</button>
     <button data-tab="baterista">Baterista</button>
-    <button data-tab="sono">Sonoplastia</button>
+    <button data-tab="sono">Pedaleira</button>
     <button data-tab="kit">Kit</button>
     <button data-tab="exportar">Exportar</button>
   </nav>
@@ -150,13 +249,13 @@ table.grid{border-collapse:separate;border-spacing:0}
   </div>
 
   <div class="tools" id="tools" role="toolbar" aria-label="Ferramenta de pintura">
-    <button class="tool on" data-tool="x"><i style="background:#b9b0a2;color:#141312">x</i>Normal</button>
-    <button class="tool" data-tool="X"><i style="background:#f3efe6;color:#141312;box-shadow:inset 0 0 0 2px #d9a441">&gt;</i>Acento</button>
-    <button class="tool" data-tool="g"><i style="border:1px solid #6d665c">g</i>Ghost</button>
-    <button class="tool" data-tool="f"><i style="background:#e2674b;color:#141312">F</i>Flam</button>
-    <button class="tool" data-tool="d"><i style="background:#b7743a;color:#141312">D</i>Drag</button>
-    <button class="tool" data-tool="z"><i style="background:repeating-linear-gradient(90deg,#b9b0a2 0 3px,#24211e 3px 5px)">z</i>Buzz</button>
-    <button class="tool" data-tool="R"><i style="color:#d9a441">RL</i>Rudimento</button>
+    <button class="tool on" data-tool="x"><i style="background:#d9d0c2;color:#191614">x</i>Normal</button>
+    <button class="tool" data-tool="X"><i style="background:#efe7da;color:#191614;box-shadow:inset 0 0 0 2px #f0c24a">&gt;</i>Acento</button>
+    <button class="tool" data-tool="g"><i style="border:1px solid #8a8072">g</i>Ghost</button>
+    <button class="tool" data-tool="f"><i style="background:#e2674b;color:#191614">F</i>Flam</button>
+    <button class="tool" data-tool="d"><i style="background:#c27c3a;color:#191614">D</i>Drag</button>
+    <button class="tool" data-tool="z"><i style="background:repeating-linear-gradient(90deg,#d9d0c2 0 3px,#2c2722 3px 5px)">z</i>Buzz</button>
+    <button class="tool" data-tool="R"><i style="color:#f0c24a">RL</i>Rudimento</button>
     <button class="tool" data-tool="-"><i>·</i>Apagar</button>
   </div>
 
@@ -184,83 +283,91 @@ table.grid{border-collapse:separate;border-spacing:0}
 <!-- BATERISTA -->
 <section id="baterista">
   <div class="setups" data-tab="baterista"></div>
-  <div class="card" style="margin-bottom:14px">
+  <div class="panel">
     <div class="stagebox">
       <canvas class="stage" width="432" height="360" aria-label="Baterista escolhido a tocar"></canvas>
       <div class="stageinfo">
         <b id="charName"></b>
         <span class="note" id="charStyle"></span>
-        <div class="row"><button class="btn" id="applyStyle">Repor o groove dele na grelha</button></div>
+        <div class="row"><button class="btn" id="applyStyle">Repor o groove na grelha</button><button class="btn" id="useKit" hidden></button></div>
         <span class="note">Escolher um baterista escreve logo o groove dele na grelha, com o tempo e o swing dele. Se mudares de ideias, Desfazer (no Padrão) volta à grelha anterior.</span>
       </div>
     </div>
     <div class="chars" id="chars" role="radiogroup" aria-label="Escolher baterista"></div>
   </div>
-  <div class="cols">
-    <div class="card">
-      <h3>Mão direita<small>Onde o baterista põe a mão do prato</small></h3>
-      <div class="field"><label for="hand">Mão direita</label>
-        <select id="hand"><option value="pattern">Como está na grelha</option><option value="hh">Tudo no hi-hat</option><option value="ride">Tudo no prato de condução</option><option value="open">Hi-hat meio aberto</option></select></div>
+  <div class="cols2">
+    <div class="panel">
+      <h3>Sente<small>Arrasta o ponto: para os lados, onde cai a caixa (adiantada ou atrasada); para cima, quanto balança.</small></h3>
+      <div class="xy" id="xy" tabindex="0" role="group" aria-label="Pad de groove: caixa adiantada ou atrasada e swing. Setas para mover.">
+        <span class="ax l">◀ adiantada</span><span class="ax r">atrasada ▶</span><span class="ax t">▲ swing</span><span class="ax b">direito ▼</span><span class="dot"></span><span class="read" id="xyRead"></span>
+      </div>
+      <span class="lbl">Swing em</span>
+      <div class="seg" data-sel="swingUnit"><button data-v="16">semicolcheias</button><button data-v="8">colcheias</button></div>
+      <div class="knobs" style="margin-top:14px"><div class="knob" data-b="P:hTime" data-label="humanizar tempo"></div><div class="knob" data-b="P:breath" data-label="tempo vivo"></div></div>
     </div>
-    <div class="card">
-      <h3>Groove<small>Como o baterista sente o tempo</small></h3>
-      <div class="slider"><label for="swing">Swing</label><output id="swingO"></output><input type="range" id="swing" min="50" max="75" value="50"></div>
-      <div class="field"><label for="swingUnit">Swing aplicado a</label><select id="swingUnit"><option value="16">Semicolcheias</option><option value="8">Colcheias</option></select></div>
-      <div class="slider"><label for="feel">Caixa: adiantada ↔ atrasada</label><output id="feelO"></output><input type="range" id="feel" min="-20" max="25" value="6"></div>
-      <div class="slider"><label for="hTime">Humanizar tempo</label><output id="hTimeO"></output><input type="range" id="hTime" min="0" max="25" value="6"></div>
-      <div class="slider"><label for="breath">Tempo vivo (respiração)</label><output id="breathO"></output><input type="range" id="breath" min="0" max="100" value="20"></div>
+    <div class="panel">
+      <h3>Toca<small>Palavras, não percentagens. Os valores exatos estão em "afinar".</small></h3>
+      <span class="lbl">Força</span>
+      <div class="seg" data-word="intensity"><button data-v="35">suave</button><button data-v="65">médio</button><button data-v="92">a doer</button></div>
+      <span class="lbl">Mãos</span>
+      <div class="seg" data-word="hVel"><button data-v="5">máquina</button><button data-v="35">humano</button><button data-v="75">com copos</button></div>
+      <span class="lbl">Ghost notes</span>
+      <div class="seg" data-word="ghosts"><button data-v="0">nenhuma</button><button data-v="25">poucas</button><button data-v="60">muitas</button></div>
+      <span class="lbl">Variação a cada compasso</span>
+      <div class="seg" data-word="vari"><button data-v="0">igual</button><button data-v="30">alguma</button><button data-v="70">muita</button></div>
+      <span class="lbl">Mão direita</span>
+      <div class="seg" data-sel="hand"><button data-v="pattern">como na grelha</button><button data-v="hh">hi-hat</button><button data-v="ride">condução</button><button data-v="open">hi-hat meio aberto</button></div>
+      <div class="row" style="margin-top:16px;align-items:center"><button class="dice" id="dice">🎲 Outro take</button><span class="note" id="takeLbl"></span></div>
+      <details class="fine"><summary>afinar ao pormenor</summary>
+        <div class="knobs"><div class="knob sm" data-b="P:intensity" data-label="força"></div><div class="knob sm" data-b="P:hVel" data-label="mãos"></div><div class="knob sm" data-b="P:ghosts" data-label="ghosts"></div><div class="knob sm" data-b="P:vari" data-label="variação"></div><div class="knob sm" data-b="P:seed" data-label="take"></div></div>
+      </details>
     </div>
-    <div class="card">
-      <h3>Interpretação<small>Dinâmica, ghosts e variação a cada compasso</small></h3>
-      <div class="slider"><label for="intensity">Intensidade</label><output id="intensityO"></output><input type="range" id="intensity" min="0" max="100" value="65"></div>
-      <div class="slider"><label for="hVel">Humanizar dinâmica</label><output id="hVelO"></output><input type="range" id="hVel" min="0" max="100" value="35"></div>
-      <div class="slider"><label for="ghosts">Ghost notes automáticas</label><output id="ghostsO"></output><input type="range" id="ghosts" min="0" max="100" value="25"></div>
-      <div class="slider"><label for="vari">Variação</label><output id="variO"></output><input type="range" id="vari" min="0" max="100" value="30"></div>
-      <div class="slider"><label for="seed">Take (semente)</label><output id="seedO"></output><input type="range" id="seed" min="1" max="99" value="7"></div>
-    </div>
-    <div class="card">
+  </div>
+  <div class="cols2">
+    <div class="panel">
       <h3>Rufos e viradas<small>Sequências de 3 ou mais notas seguidas nas mãos, buzz rolls, flams e drags. Cada repetição sai diferente.</small></h3>
-      <div class="slider"><label for="rollLoose">Soltura (sai da grelha)</label><output id="rollLooseO"></output><input type="range" id="rollLoose" min="0" max="100" value="40"></div>
-      <div class="slider"><label for="rollRush">Arrastar ↔ apressar</label><output id="rollRushO"></output><input type="range" id="rollRush" min="-100" max="100" value="20"></div>
-      <div class="slider"><label for="rollCresc">Decrescendo ↔ crescendo</label><output id="rollCrescO"></output><input type="range" id="rollCresc" min="-100" max="100" value="35"></div>
+      <div class="knobs" style="margin-top:10px"><div class="knob lg" data-b="P:rollLoose" data-label="soltura"></div><div class="knob lg" data-b="P:rollRush" data-label="arrasta ↔ apressa"></div><div class="knob lg" data-b="P:rollCresc" data-label="decresc. ↔ cresc."></div></div>
     </div>
-    <div class="card">
+    <div class="panel">
       <h3>Forma<small>Duração do take, viradas e pratos</small></h3>
-      <div class="field"><label for="songBars">Compassos do take</label><select id="songBars"><option>4</option><option selected>8</option><option>12</option><option>16</option><option>24</option><option>32</option><option>48</option><option>64</option></select></div>
-      <div class="field"><label for="fillEvery">Virada a cada</label><select id="fillEvery"><option value="0">Sem viradas</option><option value="2">2 compassos</option><option value="4" selected>4 compassos</option><option value="8">8 compassos</option></select></div>
-      <div class="slider"><label for="fillAmt">Tamanho da virada</label><output id="fillAmtO"></output><input type="range" id="fillAmt" min="0" max="100" value="45"></div>
-      <label class="toggle"><input type="checkbox" id="crash" checked>Prato de ataque no início de cada frase</label>
-      <label class="toggle"><input type="checkbox" id="ending" checked>Final com prato no fim do take</label>
-      <label class="toggle"><input type="checkbox" id="countIn">Contagem com baquetas antes do play</label>
+      <div class="row" style="align-items:flex-start;gap:18px">
+        <div class="field"><label for="songBars">Compassos do take</label><select id="songBars"><option>4</option><option selected>8</option><option>12</option><option>16</option><option>24</option><option>32</option><option>48</option><option>64</option></select></div>
+        <div class="knob" data-b="P:fillAmt" data-label="tamanho da virada"></div>
+      </div>
+      <span class="lbl">Virada a cada (compassos)</span>
+      <div class="seg" data-sel="fillEvery"><button data-v="0">nunca</button><button data-v="2">2</button><button data-v="4">4</button><button data-v="8">8</button></div>
+      <div style="display:flex;flex-direction:column;gap:10px;margin-top:14px">
+        <label class="toggle"><input type="checkbox" id="crash" checked>Prato de ataque no início de cada frase</label>
+        <label class="toggle"><input type="checkbox" id="ending" checked>Final com prato no fim do take</label>
+        <label class="toggle"><input type="checkbox" id="countIn">Contagem com baquetas antes do play</label>
+      </div>
     </div>
   </div>
 </section>
 
-<!-- SONOPLASTIA -->
+<!-- PEDALEIRA (sonoplastia) -->
 <section id="sono">
   <div class="setups" data-tab="sono"></div>
-  <div class="cols">
-    <div class="card">
-      <h3>Sala<small>Reverberação gerada, envia por peça (ver Kit)</small></h3>
-      <div class="field"><label for="room">Espaço</label>
-        <select id="room"><option value="booth">Cabine seca</option><option value="studio" selected>Estúdio de madeira</option><option value="garage">Garagem</option><option value="hall">Sala grande</option><option value="church">Igreja</option></select></div>
-      <div class="slider"><label for="roomAmt">Quantidade de sala</label><output id="roomAmtO"></output><input type="range" id="roomAmt" min="0" max="100" value="30"></div>
-      <div class="slider"><label for="crush">Microfone de sala esmagado</label><output id="crushO"></output><input type="range" id="crush" min="0" max="100" value="15"></div>
+  <div class="panel">
+    <h3>Efeitos<small>Cada efeito é um pedal: pisa no interruptor para o ligar ou desligar, roda os botões (arrasta para cima ou para baixo; duplo clique repõe).</small></h3>
+    <div class="board" style="margin-top:10px">
+      <div class="pedal" style="--pc:#3d6b8c" data-foot="roomAmt"><span class="led"></span><div class="knobs"><div class="knob sm" data-b="P:roomAmt" data-label="quanto"></div></div><span class="name">SALA</span><button class="foot" aria-label="Ligar ou desligar a sala"></button></div>
+      <div class="pedal" style="--pc:#a8322b" data-foot="crush"><span class="led"></span><div class="knobs"><div class="knob sm" data-b="P:crush" data-label="esmaga"></div></div><span class="name">MIC DE SALA</span><button class="foot" aria-label="Ligar ou desligar o microfone de sala esmagado"></button></div>
+      <div class="pedal" style="--pc:#3f7d4f" data-foot="comp"><span class="led"></span><div class="knobs"><div class="knob sm" data-b="P:comp" data-label="aperta"></div></div><span class="name">COMPRESSOR</span><button class="foot" aria-label="Ligar ou desligar o compressor"></button></div>
+      <div class="pedal" style="--pc:#b8862b" data-foot="tape"><span class="led"></span><div class="knobs"><div class="knob sm" data-b="P:tape" data-label="satura"></div></div><span class="name">FITA</span><button class="foot" aria-label="Ligar ou desligar a saturação de fita"></button></div>
+      <div class="pedal" style="--pc:#6c4a8a" data-foot="lofi"><span class="led"></span><div class="knobs"><div class="knob sm" data-b="P:lofi" data-label="vinil"></div></div><span class="name">LO-FI</span><button class="foot" aria-label="Ligar ou desligar o lo-fi"></button></div>
     </div>
-    <div class="card">
-      <h3>Peles, pratos e afinação<small>Com a vibração acumulada, cada pancada soma-se ao prato que ainda está a vibrar em vez de o cortar.</small></h3>
-      <div class="slider"><label for="tune">Afinação geral</label><output id="tuneO"></output><input type="range" id="tune" min="-7" max="7" value="0" step="0.5"></div>
-      <div class="slider"><label for="damp">Abafamento</label><output id="dampO"></output><input type="range" id="damp" min="0" max="100" value="20"></div>
-      <div class="slider"><label for="cymRes">Pratos: vibração acumulada</label><output id="cymResO"></output><input type="range" id="cymRes" min="0" max="100" value="55"></div>
-      <div class="slider"><label for="kickBody">Corpo do bombo (sub)</label><output id="kickBodyO"></output><input type="range" id="kickBody" min="0" max="100" value="45"></div>
-      <div class="field"><label for="persp">Perspetiva</label><select id="persp"><option value="1">Do baterista</option><option value="-1">Da plateia</option></select></div>
-    </div>
-    <div class="card">
-      <h3>Cor do take</h3>
-      <div class="slider"><label for="comp">Compressão</label><output id="compO"></output><input type="range" id="comp" min="0" max="100" value="30"></div>
-      <div class="slider"><label for="tape">Saturação de fita</label><output id="tapeO"></output><input type="range" id="tape" min="0" max="100" value="20"></div>
-      <div class="slider"><label for="lofi">Lo-fi / vinil</label><output id="lofiO"></output><input type="range" id="lofi" min="0" max="100" value="0"></div>
-      <div class="slider"><label for="master">Volume</label><output id="masterO"></output><input type="range" id="master" min="0" max="100" value="80"></div>
+    <span class="lbl" style="margin-top:16px">Onde se grava</span>
+    <div class="rooms" data-sel="room" role="radiogroup" aria-label="Espaço"></div>
+  </div>
+  <div class="panel" style="margin-top:16px">
+    <h3>A bateria<small>Peles, pratos e afinação. Com a vibração acumulada, cada pancada soma-se ao prato que ainda está a vibrar em vez de o cortar.</small></h3>
+    <div class="board" style="margin-top:10px">
+      <div class="pedal on" style="--pc:#8a5a2b"><span class="led"></span><div class="knobs"><div class="knob sm" data-b="P:tune" data-label="afina"></div><div class="knob sm" data-b="P:damp" data-label="abafa"></div></div><span class="name">PELES</span><span class="plate">sempre ligado</span></div>
+      <div class="pedal" style="--pc:#9a7d0a" data-foot="cymRes"><span class="led"></span><div class="knobs"><div class="knob sm" data-b="P:cymRes" data-label="vibra"></div></div><span class="name">PRATOS</span><button class="foot" aria-label="Ligar ou desligar a vibração acumulada dos pratos"></button></div>
+      <div class="pedal" style="--pc:#3a3f47" data-foot="kickBody"><span class="led"></span><div class="knobs"><div class="knob sm" data-b="P:kickBody" data-label="sub"></div></div><span class="name">BOMBO SUB</span><button class="foot" aria-label="Ligar ou desligar o corpo do bombo"></button></div>
+      <div class="pedal amp on"><span class="led"></span><div class="knobs"><div class="knob" data-b="P:master" data-label="volume"></div></div><span class="name">SAÍDA</span>
+        <div class="seg" data-sel="persp" style="justify-content:center"><button data-v="1">do baterista</button><button data-v="-1">da plateia</button></div></div>
     </div>
   </div>
 </section>
@@ -268,16 +375,24 @@ table.grid{border-collapse:separate;border-spacing:0}
 <!-- KIT -->
 <section id="kit">
   <div class="setups" data-tab="kit"></div>
-  <div class="card" style="margin-bottom:14px">
-    <h3>Amostras<small id="kitName"></small></h3>
-    <div class="field"><label for="kitSel2">Kit</label><select id="kitSel2"></select></div>
-    <p class="note" id="kitDesc"></p>
-    <div class="drop" id="drop">Larga aqui WAVs de um kit (ou <label style="color:var(--brass);text-decoration:underline;cursor:pointer">escolhe ficheiros<input type="file" id="kitFiles" accept="audio/*,.wav,.aif,.aiff,.flac,.mp3,.ogg" multiple hidden></label>). São distribuídos pelas peças pelo nome: kick/bd/bombo, snare/sd/caixa, rim/stick, hh/hat, open, pedal, ride, bell, crash, tom hi/mid/floor. Vários ficheiros da mesma peça viram camadas de velocidade.</div>
-    <div class="row"><button class="btn" id="resetKit">Repor o kit escolhido</button><span class="status" id="kitStatus"></span></div>
+  <div class="cols2" style="margin-top:0">
+    <div class="panel">
+      <h3>Kit<small id="kitName"></small></h3>
+      <div class="field" style="margin-top:8px"><label for="kitSel2">Escolher kit</label><select id="kitSel2"></select></div>
+      <p class="note" id="kitDesc"></p>
+      <div class="row" style="align-items:center"><button class="btn" id="resetKit">Repor o kit escolhido</button><span class="status" id="kitStatus"></span></div>
+    </div>
+    <div class="panel">
+      <h3>As tuas amostras</h3>
+      <div class="drop" id="drop" style="margin-top:8px">Larga aqui WAVs de um kit (ou <label style="color:var(--brass);text-decoration:underline;cursor:pointer">escolhe ficheiros<input type="file" id="kitFiles" accept="audio/*,.wav,.aif,.aiff,.flac,.mp3,.ogg" multiple hidden></label>). São distribuídos pelas peças pelo nome: kick/bd/bombo, snare/sd/caixa, rim/stick, hh/hat, open, pedal, ride, bell, crash, tom hi/mid/floor. Vários ficheiros da mesma peça viram camadas de velocidade.</div>
+    </div>
   </div>
-  <div class="card">
-    <h3>Mesa<small>Em "Som" trocas qualquer peça por outra da biblioteca ou de outro kit (ex.: o bombo do Zeppelin num kit de jazz). "Carregar ficheiro" usa uma amostra tua. As trocas ficam guardadas nos setups do Kit.</small></h3>
-    <div class="mixbox"><table class="mix" id="mix"></table></div>
+  <div class="panel" style="margin-top:16px">
+    <h3>Mesa<small>Clica numa peça para a ouvir e a afinar. Em "Som" trocas a peça por outra da biblioteca ou de outro kit (ex.: o bombo do Zeppelin num kit de jazz). As trocas ficam guardadas nos setups do Kit.</small></h3>
+    <div class="kitwrap" style="margin-top:10px">
+      <div><svg id="kitSvg" viewBox="0 0 440 320" role="group" aria-label="Bateria vista de cima"></svg><div class="lanechips" id="laneChips" role="toolbar" aria-label="Peças"></div></div>
+      <div class="strip" id="mix"></div>
+    </div>
   </div>
 </section>
 
@@ -287,8 +402,8 @@ table.grid{border-collapse:separate;border-spacing:0}
   <div class="cols">
     <div class="card">
       <h3>Exportar o take</h3>
-      <p class="note">Renderiza o take completo (os compassos definidos em Baterista, com viradas, humanização e sonoplastia) exatamente como o ouves, com a mesma semente. Recebes um .zip com o <b>WAV 44,1 kHz/24-bit estéreo</b>, um <b>MIDI</b> com o mapa GM de bateria (para trocar de kit no teu DAW) e o projeto em JSON.</p>
-      <div class="field"><label for="expName">Nome do ficheiro</label><input id="expName" type="text" value="bateria" style="background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:7px 8px"></div>
+      <p class="note">Renderiza o take completo (os compassos definidos em Baterista, com viradas, humanização e pedais) exatamente como o ouves, com a mesma semente. Recebes um .zip com o <b>WAV 44,1 kHz/24-bit estéreo</b>, um <b>MIDI</b> com o mapa GM de bateria (para trocar de kit no teu DAW) e o projeto em JSON.</p>
+      <div class="field"><label for="expName">Nome do ficheiro</label><input id="expName" type="text" value="bateria"></div>
       <label class="toggle"><input type="checkbox" id="expTail" checked>Deixar a cauda da sala a soar no fim (3 s)</label>
       <div class="row"><button class="btn primary" id="export">Renderizar e exportar</button></div>
       <div class="status" id="expStatus"></div>
@@ -300,8 +415,39 @@ table.grid{border-collapse:separate;border-spacing:0}
     </div>
   </div>
 </section>
-</div>
 
+<!-- controlos originais: fonte da verdade, escondidos; os botões rotativos escrevem aqui -->
+<div id="raw" hidden>
+  <input type="range" id="swing" min="50" max="75" value="50"><output id="swingO"></output>
+  <input type="range" id="feel" min="-20" max="25" value="6"><output id="feelO"></output>
+  <input type="range" id="hTime" min="0" max="25" value="6"><output id="hTimeO"></output>
+  <input type="range" id="breath" min="0" max="100" value="20"><output id="breathO"></output>
+  <input type="range" id="intensity" min="0" max="100" value="65"><output id="intensityO"></output>
+  <input type="range" id="hVel" min="0" max="100" value="35"><output id="hVelO"></output>
+  <input type="range" id="ghosts" min="0" max="100" value="25"><output id="ghostsO"></output>
+  <input type="range" id="vari" min="0" max="100" value="30"><output id="variO"></output>
+  <input type="range" id="seed" min="1" max="99" value="7"><output id="seedO"></output>
+  <input type="range" id="rollLoose" min="0" max="100" value="40"><output id="rollLooseO"></output>
+  <input type="range" id="rollRush" min="-100" max="100" value="20"><output id="rollRushO"></output>
+  <input type="range" id="rollCresc" min="-100" max="100" value="35"><output id="rollCrescO"></output>
+  <input type="range" id="fillAmt" min="0" max="100" value="45"><output id="fillAmtO"></output>
+  <input type="range" id="roomAmt" min="0" max="100" value="30"><output id="roomAmtO"></output>
+  <input type="range" id="crush" min="0" max="100" value="15"><output id="crushO"></output>
+  <input type="range" id="tune" min="-7" max="7" value="0" step="0.5"><output id="tuneO"></output>
+  <input type="range" id="damp" min="0" max="100" value="20"><output id="dampO"></output>
+  <input type="range" id="cymRes" min="0" max="100" value="55"><output id="cymResO"></output>
+  <input type="range" id="kickBody" min="0" max="100" value="45"><output id="kickBodyO"></output>
+  <input type="range" id="comp" min="0" max="100" value="30"><output id="compO"></output>
+  <input type="range" id="tape" min="0" max="100" value="20"><output id="tapeO"></output>
+  <input type="range" id="lofi" min="0" max="100" value="0"><output id="lofiO"></output>
+  <input type="range" id="master" min="0" max="100" value="80"><output id="masterO"></output>
+  <select id="hand"><option value="pattern">pattern</option><option value="hh">hh</option><option value="ride">ride</option><option value="open">open</option></select>
+  <select id="swingUnit"><option value="16">16</option><option value="8">8</option></select>
+  <select id="fillEvery"><option value="0">0</option><option value="2">2</option><option value="4" selected>4</option><option value="8">8</option></select>
+  <select id="room"><option value="booth">booth</option><option value="studio" selected>studio</option><option value="garage">garage</option><option value="hall">hall</option><option value="church">church</option></select>
+  <select id="persp"><option value="1">1</option><option value="-1">-1</option></select>
+</div>
+</div>
 <script>
 // ---------- constantes ----------
 const LANES = [
@@ -321,7 +467,7 @@ const LANES = [
 const LANE = Object.fromEntries(LANES.map((l,i)=>[l.id,{...l,i}]));
 let KITS=[]; let kitInfo=null; // vem de kits/kits.json
 const KIT_HINTS={orquestral:{kickBody:45}};
-const KIT_CAT=[['Bateria acústica',['clube','clube-lofi','rusty','escovas','pearl','zeppelin','orquestral']],['Percussão',['maos','mundo']],['Eletrónica',['analogica','house','chip']],['Abstrato',['sucata','circuito']]];
+const KIT_CAT=[['Bateria acústica',['clube','clube-lofi','rusty','escovas','pearl','zeppelin','orquestral']],['Indie',['motorik','garagem','pospunk','shoegaze','quarto']],['Percussão',['maos','mundo']],['Eletrónica',['analogica','house','chip']],['Abstrato',['sucata','circuito']]];
 function labelOf(id){ const src=mix[id]&&mix[id].src; if(src==='user') return LANE[id].name+' (tua)'; if(src&&SOUNDS[src]) return SOUNDS[src].short; return (kitInfo&&kitInfo.labels&&kitInfo.labels[id])||LANE[id].name; }
 
 const RUDIMENTS = [
@@ -369,6 +515,14 @@ const STYLES = {
     hhc:'x-x-x-x-x-x-x-x-x-x-x-x-x-x-x-x-', kick:'x-----x---x-----x--x------x-----', snare:'--------X---------------X-----g-'}},
   sixeight:{n:'6/8 balada', bpm:70, swing:50, unit:16, beats:2, sub:3, p:{
     hhc:'xxxxxxxxxxxx', kick:'x-----x--x--', snare:'---X-----X--'}},
+  motorik:{n:'Motorik', bpm:132, swing:50, unit:16, beats:4, sub:4, kit:'motorik', p:{
+    hhc:'x-x-x-x-x-x-x-x-x-x-x-x-x-x-x-x-', kick:'x-----x-x-------x-----x-x-------', snare:'----X-------X-------X-------X---'}},
+  garage:{n:'Garage rock', bpm:152, swing:50, unit:16, beats:4, sub:4, kit:'garagem', p:{
+    crash:'X-------------------------------', hho:'--X---X---X---X-X---X---X---X---', kick:'x-------x-x-----x-------x-x---x-', snare:'----X-------X-------X-------X-XX'}},
+  postpunk:{n:'Pós-punk', bpm:144, swing:50, unit:16, beats:4, sub:4, kit:'pospunk', p:{
+    tomf:'x-x-x-x-x-x-x-x-x-x-x-x-x-x-x-x-', kick:'x-------x-------x-------x---x---', snare:'----X-------X-------X-------X---', hhc:'--x---x---x---x---x---x---x---x-'}},
+  shoegaze:{n:'Shoegaze', bpm:96, swing:50, unit:16, beats:4, sub:4, kit:'shoegaze', p:{
+    crash:'X-------------------------------', ride:'x-x-x-x-x-x-x-x-x-x-x-x-x-x-x-x-', kick:'x-----x---x-----x-----x---x--x--', snare:'--------X---------------X-----g-'}},
 };
 
 // ---------- estado ----------
@@ -445,7 +599,7 @@ async function selectKit(id, applyHints){
   const my=++kitLoading; $('kitStatus').textContent='A carregar '+k.name+'…';
   try{ const m=await fetchKit(k); if(my!==kitLoading) return; kitMap=JSON.parse(JSON.stringify(m)); await applyOverrides(); if(my!==kitLoading) return; renderGrid(); renderMix();
     if(applyHints){ P.kickBody=(KIT_HINTS[k.id]||{}).kickBody??0; syncControls(); if(G) G.update(); }
-    $('kitStatus').textContent=k.name+' pronto.'; save(); rebuild();
+    $('kitStatus').textContent=k.name+' pronto.'; updateCharInfo(); save(); rebuild();
   }catch(e){ $('kitStatus').textContent='Não consegui carregar o kit ('+(e.message||e)+'). Abre a página a partir de um servidor, não como ficheiro local.'; }
 }
 function syncKitUI(){
@@ -758,10 +912,15 @@ const CHARS={
   onedrop: {name:'Ras Bombo',   skin:'#5a3620', hair:{t:'dreads',c:'#2a1a0e'}, hat:{t:'tam',c:'#c0392b',c2:'#f1c40f',c3:'#27ae60'}, shirt:'#ecf0f1', shirt2:'#27ae60', pat:'plain', acc:null, sticks:'sticks'},
   motown:  {name:'Sr. Soul',    skin:'#7b4b2a', hair:{t:'pomp',c:'#111'},      hat:null, shirt:'#7b1f2a', shirt2:'#ecf0f1', pat:'suit', acc:'bowtie', accC:'#111', sticks:'sticks'},
   halftime:{name:'Nina Grave',  skin:'#f3d1b5', hair:{t:'short',c:'#5b2c6f'},  hat:{t:'beanie',c:'#1a1a1a',c2:'#444'}, shirt:'#148f77', shirt2:'#0b5345', pat:'hood', acc:'glasses', sticks:'sticks'},
+  motorik: {name:'Tino Motor',  skin:'#f2d0b0', hair:{t:'long',c:'#c9a24a'}, hat:null, shirt:'#d9d2c0', shirt2:'#8a7a5a', pat:'stripe', acc:null, sticks:'sticks'},
+  garage:  {name:'Gina Garagem',skin:'#e8b894', hair:{t:'short',c:'#111'},   hat:null, shirt:'#111', shirt2:'#c0392b', pat:'zig', acc:'glasses', sticks:'sticks'},
+  postpunk:{name:'Vera Fria',   skin:'#f4e1d2', hair:{t:'pomp',c:'#0b0b0b'},  hat:null, shirt:'#1b1b1b', shirt2:'#ecf0f1', pat:'suit', acc:null, sticks:'sticks'},
+  shoegaze:{name:'Lua Ruído',   skin:'#e9c3a3', hair:{t:'long',c:'#8e6b9e'},  hat:{t:'beanie',c:'#4a3f6b',c2:'#6c5f93'}, shirt:'#7d6b9e', shirt2:'#b9a8d8', pat:'dots', acc:'scarf', accC:'#d98fa3', sticks:'sticks'},
   sixeight:{name:'Ana Balada',  skin:'#f5cfa8', hair:{t:'ponytail',c:'#b03a2e'}, hat:null, shirt:'#2e86c1', shirt2:'#f5b041', pat:'plain', acc:'scarf', accC:'#f5b041', sticks:'brushes'},
 };
 const SHELL={clube:'#2d4d7a','clube-lofi':'#2d4d7a',rusty:'#8a5a2b',escovas:'#8a5a2b',pearl:'#151515',zeppelin:'#6f7c85',orquestral:'#3b5f3b',
-  maos:'#a0692f',mundo:'#a0692f',sucata:'#5d6d7e',analogica:'#2b2b2b',house:'#2b2b2b',chip:'#3a7d44',circuito:'#4a235a'};
+  maos:'#a0692f',mundo:'#a0692f',sucata:'#5d6d7e',analogica:'#2b2b2b',house:'#2b2b2b',chip:'#3a7d44',circuito:'#4a235a',
+  motorik:'#c0b283',garagem:'#a8322b',pospunk:'#1c1c1c',shoegaze:'#7d6b9e',quarto:'#5d7a6b'};
 const PW=48, PH=40;
 const VIS={last:{}, queue:[], hands:{R:{tx:36,ty:19,t:-9},L:{tx:30,ty:23,t:-9}}, beat:-9};
 const TARGET={hhc:[36,19,'R'],hho:[36,18,'R'],hhp:[36,20,'R'],ride:[9,17,'R'],bell:[10,16,'R'],crash:[37,10,'R'],
@@ -983,10 +1142,14 @@ function renderChars(){
   document.querySelectorAll('.charbtn').forEach(b=>drawDrummer(b.querySelector('canvas'),CHARS[b.dataset.style],0.5,P.kit));
   updateCharInfo();
 }
-function updateCharInfo(){ const st=STYLES[P.style]||STYLES.rock; $('charName').textContent=CHARS[P.style].name; $('charStyle').textContent=`${st.n} · ${st.bpm} BPM · ${st.beats} tempos em ${st.sub===3?'tercinas':'semicolcheias'}${st.swing>50?' · swing '+st.swing+'%':''}`; }
+function updateCharInfo(){ const st=STYLES[P.style]||STYLES.rock; $('charName').textContent=CHARS[P.style].name; $('charStyle').textContent=`${st.n} · ${st.bpm} BPM · ${st.beats} tempos em ${st.sub===3?'tercinas':'semicolcheias'}${st.swing>50?' · swing '+st.swing+'%':''}`;
+  const k=st.kit&&KITS.find(x=>x.id===st.kit); const b=$('useKit'); b.hidden=!k||P.kit===st.kit; if(k) b.textContent='🥁 Usar o kit dele: '+k.name.replace(/^Indie · /,''); }
+$('useKit').addEventListener('click',()=>{ const st=STYLES[P.style]; if(st&&st.kit) selectKit(st.kit,true).then(updateCharInfo); });
 $('chars').addEventListener('click',e=>{ const b=e.target.closest('.charbtn'); if(!b) return; P.style=b.dataset.style; document.querySelectorAll('.charbtn').forEach(x=>{ x.classList.toggle('on',x===b); x.setAttribute('aria-checked',x===b); }); updateCharInfo(); applyStyle(P.style); });
 $('applyStyle').addEventListener('click',()=>applyStyle(P.style));
-function stageLoop(){ const now=ctx.currentTime; visTick(now); const ch=CHARS[P.style]||CHARS.rock; document.querySelectorAll('canvas.stage').forEach(cv=>{ if(cv.offsetParent) drawDrummer(cv,ch,now,P.kit); }); requestAnimationFrame(stageLoop); }
+function stageLoop(){ const now=ctx.currentTime; visTick(now); const ch=CHARS[P.style]||CHARS.rock; document.querySelectorAll('canvas.stage').forEach(cv=>{ if(cv.offsetParent) drawDrummer(cv,ch,now,P.kit); });
+  const ks=$('kitSvg'); if(ks.offsetParent) ks.querySelectorAll('[data-pl]').forEach(g=>g.classList.toggle('hit',now-(VIS.last[g.dataset.pl]??-9)<0.09));
+  requestAnimationFrame(stageLoop); }
 
 // ---------- UI: parâmetros ----------
 const FMT={swing:v=>v+'%',feel:v=>(v>0?'+':'')+v+' ms',hTime:v=>'±'+v+' ms',breath:v=>v+'%',intensity:v=>v+'%',hVel:v=>v+'%',ghosts:v=>v+'%',vari:v=>v+'%',seed:v=>'#'+v,rollLoose:v=>v+'%',rollRush:v=>(v>0?'apressa ':v<0?'arrasta ':'')+Math.abs(v)+'%',rollCresc:v=>(v>0?'crescendo ':v<0?'decrescendo ':'plano ')+Math.abs(v)+'%',fillAmt:v=>v+'%',
@@ -999,6 +1162,7 @@ function syncControls(){
   SELECTS.forEach(k=>$(k).value=P[k]); CHECKS.forEach(k=>$(k).checked=P[k]);
   ['beats','sub','gbars','bpm'].forEach(k=>$(k).value=P[k]);
   $('clickBtn').classList.toggle('on',P.click); $('clickBtn').setAttribute('aria-pressed',P.click);
+  syncFancy();
 }
 SLIDERS.forEach(k=>$(k).addEventListener('input',()=>{ P[k]=+$(k).value; $(k+'O').textContent=FMT[k](P[k]); if(G) G.update(); save(); debRebuild(); }));
 SELECTS.forEach(k=>$(k).addEventListener('change',()=>{ const v=$(k).value; P[k]= isNaN(+v)?v:+v; if(G) G.update(); save(); rebuild(); }));
@@ -1025,19 +1189,50 @@ function soundSelect(lane){
     <optgroup label="${TYPE_NAME[typ]} dos outros kits">${fromKits.map(opt).join('')}</optgroup>
     <optgroup label="Outros sons (troca livre)">${other.map(opt).join('')}</optgroup></select>`;
 }
-function renderMix(){
-  let h='<tr><th>Peça</th><th>Som</th><th>Vol</th><th>Pan</th><th>Afinação</th><th>Decai</th><th>Sala</th><th></th><th></th></tr>';
-  LANES.forEach(l=>{ const m=mix[l.id];
-    h+=`<tr><td style="white-space:nowrap">${LANE[l.id].name}</td><td>${soundSelect(l.id)}</td>
-    <td><input type="range" min="0" max="100" value="${m.vol}" data-l="${l.id}" data-k="vol" aria-label="Volume ${l.name}"></td>
-    <td><input type="range" min="-100" max="100" value="${m.pan}" data-l="${l.id}" data-k="pan" aria-label="Pan ${l.name}"></td>
-    <td><input type="range" min="-12" max="12" step="0.5" value="${m.tune}" data-l="${l.id}" data-k="tune" aria-label="Afinação ${l.name}"></td>
-    <td><input type="range" min="10" max="100" value="${m.decay}" data-l="${l.id}" data-k="decay" aria-label="Decaimento ${l.name}"></td>
-    <td><input type="range" min="0" max="100" value="${m.room}" data-l="${l.id}" data-k="room" aria-label="Envio sala ${l.name}"></td>
-    <td><button class="chip${m.mute?' on':''}" data-mute="${l.id}">${m.mute?'Mudo':'Som'}</button></td>
-    <td><label class="chip" style="cursor:pointer;white-space:nowrap">Carregar ficheiro<input type="file" accept="audio/*,.wav,.aif,.aiff,.flac" multiple hidden data-load="${l.id}"></label></td></tr>`; });
-  $('mix').innerHTML=h;
+// bateria vista de cima: [lane, forma, x, y, r] — o baterista está em baixo
+const KIT_SVG=[
+  ['kick','drum',238,214,58],['tomf','drum',352,214,48],['hhp','pedal',62,262,0],
+  ['crash','cym',92,62,52],['ride','cym',352,70,58],['hhc','cym',70,170,40],
+  ['tomh','drum',178,112,34],['toml','drum',272,104,37],['snare','drum',148,210,40],
+];
+let selLane='snare';
+function kitSvg(){
+  const sh=SHELL[P.kit]||'#8e2b2b';
+  const lab=l=>labelOf(l).replace(/ \(.*\)$/,'');
+  let h=`<defs><radialGradient id="cymG" cx="40%" cy="35%"><stop offset="0" stop-color="#f7dc7a"/><stop offset=".55" stop-color="#d4ac0d"/><stop offset="1" stop-color="#8a6d0a"/></radialGradient>
+    <radialGradient id="headG" cx="40%" cy="35%"><stop offset="0" stop-color="#fffdf6"/><stop offset="1" stop-color="#d8d1c2"/></radialGradient></defs>
+    `;
+  KIT_SVG.forEach(([l,t,x,y,r])=>{
+    const cls=`pc${l===selLane||(l==='ride'&&selLane==='bell')||(l==='snare'&&selLane==='rim')||(l==='hhc'&&selLane==='hho')?' sel':''}${mix[l].mute?' mute':''}`;
+    if(t==='pedal'){ h+=`<g class="${cls}" data-pl="hhp" tabindex="0" role="button" aria-label="${LANE.hhp.name}"><rect class="rimc" x="${x-14}" y="${y-28}" width="28" height="50" rx="6" fill="#2c2722" stroke="#000" stroke-width="3"/><rect x="${x-9}" y="${y-22}" width="18" height="30" rx="3" fill="#555"/></g><text x="${x}" y="${y+36}">${lab('hhp')}</text>`; return; }
+    if(t==='cym'){ h+=`<g class="${cls}" data-pl="${l}" tabindex="0" role="button" aria-label="${LANE[l].name}"><circle class="rimc" cx="${x}" cy="${y}" r="${r}" fill="url(#cymG)" stroke="#000" stroke-width="3"/>
+        ${[.75,.5].map(k=>`<circle cx="${x}" cy="${y}" r="${r*k}" fill="none" stroke="#8a6d0a" stroke-width="1" opacity=".6"/>`).join('')}</g>`;
+      if(l==='ride') h+=`<g class="pc${selLane==='bell'?' sel':''}${mix.bell.mute?' mute':''}" data-pl="bell" tabindex="0" role="button" aria-label="${LANE.bell.name}"><circle class="rimc" cx="${x}" cy="${y}" r="15" fill="#f7dc7a" stroke="#000" stroke-width="2"/></g>`;
+      else h+=`<circle cx="${x}" cy="${y}" r="7" fill="#8a6d0a" pointer-events="none"/>`;
+      h+=`<text x="${x}" y="${y+r+15}">${lab(l)}${l==='ride'?' · '+lab('bell'):''}</text>`; return; }
+    h+=`<g class="${cls}" data-pl="${l}" tabindex="0" role="button" aria-label="${LANE[l].name}"><circle class="rimc" cx="${x}" cy="${y}" r="${r}" fill="${sh}" stroke="#000" stroke-width="3"/><circle cx="${x}" cy="${y}" r="${r-6}" fill="url(#headG)" stroke="#9a9384" stroke-width="1.5"/></g>`;
+    if(l==='snare') h+=`<g class="pc${selLane==='rim'?' sel':''}${mix.rim.mute?' mute':''}" data-pl="rim" tabindex="0" role="button" aria-label="${LANE.rim.name}"><circle class="rimc" cx="${x}" cy="${y}" r="${r-3}" fill="none" stroke="#bdc3c7" stroke-width="6"/></g>`;
+    h+=`<text x="${x}" y="${y+r+15}">${lab(l)}</text>`;
+  });
+  return h;
 }
+const MIXK=[['vol','volume',0,100,1],['pan','pan',-100,100,1],['tune','afinar',-12,12,0.5],['decay','cauda',10,100,1],['room','sala',0,100,1]];
+function renderMix(){
+  if(!LANE[selLane]) selLane='snare';
+  const l=selLane, m=mix[l];
+  $('kitSvg').innerHTML=kitSvg();
+  $('laneChips').innerHTML=LANES.map(x=>`<button class="${x.id===l?'on':''}${mix[x.id].mute?' mute':''}" data-pl="${x.id}">${labelOf(x.id)}</button>`).join('');
+  $('mix').innerHTML=`<div class="head"><b>${labelOf(l)}</b><button class="chip${m.mute?' on':''}" data-mute="${l}">${m.mute?'🔇 Mudo':'🔊 Som'}</button></div>
+    <span class="lbl">Som</span>${soundSelect(l)}
+    <div class="row" style="margin-top:8px"><label class="chip" style="cursor:pointer;white-space:nowrap">📂 Carregar ficheiro<input type="file" accept="audio/*,.wav,.aif,.aiff,.flac" multiple hidden data-load="${l}"></label></div>
+    <span class="lbl">Mistura</span>
+    <div class="knobs">${MIXK.map(([k,lab,mn,mx,st])=>`<div class="knob" data-b="M:${l}:${k}" data-label="${lab}" data-min="${mn}" data-max="${mx}" data-step="${st}"></div>`).join('')}</div>
+    <p class="note" style="margin-top:12px">Duplo clique num botão repõe o valor. Clica nas peças do desenho para passar de uma para outra.</p>`;
+  initKnobs($('mix'));
+}
+function pickLane(l,hear){ selLane=l; renderMix(); if(hear) audition(l,'X'); }
+document.addEventListener('click',e=>{ const g=e.target.closest('[data-pl]'); if(!g) return; pickLane(g.dataset.pl,true); });
+document.addEventListener('keydown',e=>{ const g=e.target.closest&&e.target.closest('#kitSvg [data-pl]'); if(!g||(e.key!=='Enter'&&e.key!==' ')) return; e.preventDefault(); pickLane(g.dataset.pl,true); });
 $('mix').addEventListener('input',e=>{ const i=e.target; if(!i.dataset.k) return; mix[i.dataset.l][i.dataset.k]=+i.value; if(G) G.update(); save(); });
 $('mix').addEventListener('change',async e=>{ const i=e.target;
   if(i.dataset.load && i.files.length) loadFilesToLane(i.dataset.load,[...i.files]);
@@ -1130,7 +1325,7 @@ $('importJson').addEventListener('change',async e=>{ const f=e.target.files[0]; 
 const TAB_KEYS={
   padrao:{p:['beats','sub','gbars'],grid:true,label:'Padrão'},
   baterista:{p:['style','hand','swing','swingUnit','feel','hTime','breath','intensity','hVel','ghosts','vari','seed','rollLoose','rollRush','rollCresc','songBars','fillEvery','fillAmt','crash','ending','countIn','bpm'],label:'Baterista'},
-  sono:{p:['room','roomAmt','crush','tune','damp','cymRes','kickBody','persp','comp','tape','lofi','master'],label:'Sonoplastia'},
+  sono:{p:['room','roomAmt','crush','tune','damp','cymRes','kickBody','persp','comp','tape','lofi','master','byp'],label:'Pedaleira'},
   kit:{p:['kit'],mix:true,label:'Kit'},
   exportar:{all:true,label:'Sessão'},
 };
@@ -1157,20 +1352,112 @@ async function applySnapshot(tab,o){
 function renderSetups(){
   document.querySelectorAll('.setups').forEach(box=>{
     const tab=box.dataset.tab, k=TAB_KEYS[tab], list=SETUPS[tab]||[];
-    const id='su_'+tab;
-    box.innerHTML=`<span>Setups · ${k.label}</span>
+    const id='su_'+tab, open=box.querySelector('details[open]')?' open':'';
+    box.innerHTML=`<details${open}><summary>💾 Setups · ${k.label}${list.length?' ('+list.length+')':''}</summary><div class="subar">
       <select id="${id}" aria-label="Setups guardados de ${k.label}"><option value="">${list.length?'Escolhe um para o carregar…':'Ainda sem setups guardados'}</option>${list.map((x,i)=>`<option value="${i}">${x.name}</option>`).join('')}</select>
       <input id="${id}_n" type="text" placeholder="${k.label} ${list.length+1}" aria-label="Nome do setup">
       <button class="btn" data-act="save">Guardar</button>
       <button class="btn" data-act="del" ${list.length?'':'disabled'}>Apagar</button>
-      <span class="ok" id="${id}_ok"></span>`;
+      <span class="ok" id="${id}_ok"></span></div></details>`;
   });
 }
+document.addEventListener('click',e=>{ document.querySelectorAll('.setups details[open]').forEach(d=>{ if(!d.contains(e.target)) d.open=false; }); });
 document.addEventListener('change',e=>{ const box=e.target.closest('.setups'); if(!box||e.target.tagName!=='SELECT') return; const tab=box.dataset.tab, i=e.target.value; if(i==='') return; const it=(SETUPS[tab]||[])[+i]; if(!it) return; applySnapshot(tab,it.data); $('su_'+tab+'_ok').textContent='“'+it.name+'” carregado'; });
 document.addEventListener('click',e=>{ const b=e.target.closest('.setups button'); if(!b) return; const box=b.closest('.setups'), tab=box.dataset.tab, id='su_'+tab; const list=SETUPS[tab]=SETUPS[tab]||[];
   if(b.dataset.act==='save'){ const name=($(id+'_n').value||'').trim()||(TAB_KEYS[tab].label+' '+(list.length+1)); const ix=list.findIndex(x=>x.name===name); const it={name,data:snapshot(tab),ts:Date.now()}; if(ix>=0) list[ix]=it; else list.push(it); saveSetups(); renderSetups(); $(id).value=String(ix>=0?ix:list.length-1); $(id+'_ok').textContent='“'+name+'” guardado'; }
   if(b.dataset.act==='del'){ const i=$(id).value; if(i===''){ $(id+'_ok').textContent='Escolhe primeiro o setup a apagar'; return; } const [it]=list.splice(+i,1); saveSetups(); renderSetups(); $(id+'_ok').textContent='“'+it.name+'” apagado'; }
 });
+
+// ---------- controlos da pedaleira: botões rotativos, palavras, pad XY, pedais ----------
+// "P:chave" escreve no controlo original escondido (#raw) e dispara 'input', como antes;
+// "M:peça:chave" escreve na mesa.
+const MIXFMT={vol:v=>v+'%',pan:v=>v===0?'centro':(v<0?'E ':'D ')+Math.abs(v),tune:v=>(v>0?'+':'')+v+' st',decay:v=>v+'%',room:v=>v+'%'};
+function bInfo(b){ const [t,a,c]=b.split(':');
+  if(t==='P'){ const el=$(a); return {get:()=>+P[a], set:v=>{ el.value=v; el.dispatchEvent(new Event('input',{bubbles:true})); }, min:+el.min, max:+el.max, step:+(el.step||1), def:P_DEFAULT[a], fmt:FMT[a]}; }
+  return {get:()=>+mix[a][c], set:v=>{ mix[a][c]=v; if(G) G.update(); save(); }, def:defaultMix()[a][c], fmt:MIXFMT[c]};
+}
+function initKnobs(root){
+  root.querySelectorAll('.knob[data-b]').forEach(k=>{
+    if(k.firstChild) return;
+    const I=bInfo(k.dataset.b); const min=k.dataset.min??I.min, max=k.dataset.max??I.max;
+    k.dataset.min=min; k.dataset.max=max; k.dataset.step=k.dataset.step||I.step||1;
+    k.innerHTML=`<div class="dial" tabindex="0" role="slider" aria-label="${k.dataset.label}" aria-valuemin="${min}" aria-valuemax="${max}"><div class="k"></div></div><span class="kl">${k.dataset.label}</span><output class="kv"></output>`;
+    drawKnob(k);
+  });
+}
+function drawKnob(k){
+  const I=bInfo(k.dataset.b), v=I.get(), min=+k.dataset.min, max=+k.dataset.max;
+  const f=(v-min)/(max-min||1), a=f*270, z=min<0?(-min)/(max-min)*270:0;
+  const d=k.querySelector('.dial'); if(!d) return;
+  d.style.setProperty('--s',Math.min(a,z)+'deg'); d.style.setProperty('--e',Math.max(a,z)+'deg');
+  d.querySelector('.k').style.transform=`rotate(${-135+a}deg)`;
+  d.setAttribute('aria-valuenow',v); const txt=I.fmt?I.fmt(v):v; d.setAttribute('aria-valuetext',txt);
+  k.querySelector('.kv').textContent=txt;
+}
+function knobSet(k,v){
+  const I=bInfo(k.dataset.b), min=+k.dataset.min, max=+k.dataset.max, st=+k.dataset.step;
+  v=Math.max(min,Math.min(max,Math.round(v/st)*st)); if(v===I.get()) return;
+  I.set(v); drawKnob(k); syncFancy(k);
+}
+document.addEventListener('pointerdown',e=>{
+  const d=e.target.closest('.knob .dial'); if(!d) return; e.preventDefault();
+  const k=d.parentElement, range=+k.dataset.max-+k.dataset.min; let v=bInfo(k.dataset.b).get(), y=e.clientY, x=e.clientX;
+  d.setPointerCapture(e.pointerId); d.focus();
+  d.onpointermove=ev=>{ const sp=ev.shiftKey?800:220; v+=((y-ev.clientY)+(ev.clientX-x))/sp*range; y=ev.clientY; x=ev.clientX; knobSet(k,v); };
+  d.onpointerup=d.onpointercancel=()=>{ d.onpointermove=null; };
+});
+document.addEventListener('dblclick',e=>{ const d=e.target.closest('.knob .dial'); if(!d) return; const k=d.parentElement; const def=bInfo(k.dataset.b).def; if(def!=null) knobSet(k,def); });
+document.addEventListener('keydown',e=>{
+  const d=e.target.closest&&e.target.closest('.knob .dial'); if(!d) return;
+  const k=d.parentElement, st=+k.dataset.step, v=bInfo(k.dataset.b).get(), big=Math.max(st,(+k.dataset.max-+k.dataset.min)/10);
+  const m={ArrowUp:st,ArrowRight:st,ArrowDown:-st,ArrowLeft:-st,PageUp:big,PageDown:-big}[e.key];
+  if(m!=null){ e.preventDefault(); knobSet(k,v+(e.shiftKey?m*10:m)); }
+  if(e.key==='Home'){ e.preventDefault(); knobSet(k,+k.dataset.min); } if(e.key==='End'){ e.preventDefault(); knobSet(k,+k.dataset.max); }
+});
+// escolhas: data-sel liga a um <select> escondido; data-word a um valor numérico (a palavra mais próxima acende)
+document.addEventListener('click',e=>{
+  const b=e.target.closest('.seg button, .rooms .room'); if(!b) return; const seg=b.parentElement;
+  if(seg.dataset.sel){ const el=$(seg.dataset.sel); el.value=b.dataset.v; el.dispatchEvent(new Event('change',{bubbles:true})); }
+  else if(seg.dataset.word){ const el=$(seg.dataset.word); el.value=b.dataset.v; el.dispatchEvent(new Event('input',{bubbles:true})); }
+  else return;
+  syncFancy();
+});
+const ROOMS=[['booth','cabine seca','<rect x="30" y="12" width="36" height="42" fill="none" stroke="currentColor" stroke-width="3"/><path d="M36 20h24M36 28h24M36 36h24M36 44h24" stroke="currentColor" opacity=".45"/>'],
+  ['studio','estúdio de madeira','<rect x="10" y="12" width="76" height="44" fill="none" stroke="currentColor" stroke-width="3"/><path d="M16 18h10v32H16zM70 18h10v32H70z" fill="currentColor" opacity=".45"/><circle cx="48" cy="34" r="8" fill="none" stroke="currentColor" stroke-width="3"/>'],
+  ['garage','garagem','<path d="M10 56V26L48 8l38 18v30" fill="none" stroke="currentColor" stroke-width="3"/><path d="M24 56V32h48v24" fill="none" stroke="currentColor" stroke-width="3"/><path d="M24 39h48M24 46h48M24 52h48" stroke="currentColor"/>'],
+  ['hall','sala grande','<path d="M8 56V18h80v38" fill="none" stroke="currentColor" stroke-width="3"/><path d="M14 46h68M18 40h60M22 34h52" stroke="currentColor" opacity=".6"/><rect x="34" y="22" width="28" height="6" fill="currentColor"/>'],
+  ['church','igreja','<path d="M28 58V26l20-16 20 16v32" fill="none" stroke="currentColor" stroke-width="3"/><path d="M48 0v14M42 6h12" stroke="currentColor" stroke-width="3"/><path d="M42 58V40a6 6 0 0 1 12 0v18" fill="none" stroke="currentColor" stroke-width="3"/>']];
+document.querySelector('.rooms[data-sel="room"]').innerHTML=ROOMS.map(([v,n,a])=>`<button class="room" data-v="${v}" role="radio"><svg viewBox="0 0 96 64" aria-hidden="true">${a}</svg>${n}</button>`).join('');
+// pad XY: x = caixa adiantada/atrasada (feel), y = swing
+const xy=$('xy');
+function xySet(fx,fy){ fx=Math.max(0,Math.min(1,fx)); fy=Math.max(0,Math.min(1,fy));
+  const f=$('feel'), w=$('swing'); const nf=Math.round(+f.min+fx*(+f.max-+f.min)), nw=Math.round(+w.max-fy*(+w.max-+w.min));
+  if(nf!==P.feel){ f.value=nf; f.dispatchEvent(new Event('input')); } if(nw!==P.swing){ w.value=nw; w.dispatchEvent(new Event('input')); } syncFancy(); }
+xy.addEventListener('pointerdown',e=>{ xy.setPointerCapture(e.pointerId); const mv=ev=>{ const r=xy.getBoundingClientRect(); xySet((ev.clientX-r.left)/r.width,(ev.clientY-r.top)/r.height); }; mv(e); xy.onpointermove=mv; });
+xy.addEventListener('pointerup',()=>xy.onpointermove=null); xy.addEventListener('pointercancel',()=>xy.onpointermove=null);
+xy.addEventListener('keydown',e=>{ const f=$('feel'), w=$('swing'); const fx=(P.feel-+f.min)/(+f.max-+f.min), fy=(+w.max-P.swing)/(+w.max-+w.min);
+  const d={ArrowLeft:[-1,0],ArrowRight:[1,0],ArrowUp:[0,-1],ArrowDown:[0,1]}[e.key]; if(!d) return; e.preventDefault();
+  xySet(fx+d[0]/(+f.max-+f.min), fy+d[1]/(+w.max-+w.min)); });
+// dado: outro take (outra semente)
+$('dice').addEventListener('click',()=>{ const el=$('seed'); let v; do{ v=1+Math.floor(Math.random()*99); }while(v===P.seed); el.value=v; el.dispatchEvent(new Event('input')); syncFancy();
+  const d=$('dice'); d.classList.remove('roll'); void d.offsetWidth; d.classList.add('roll'); });
+// pedais: o interruptor guarda o valor e põe a zero; ao religar repõe-o
+document.addEventListener('click',e=>{ const f=e.target.closest('.pedal .foot'); if(!f) return; const p=f.closest('.pedal'), k=p.dataset.foot, el=$(k);
+  P.byp={...(P.byp||{})};
+  if(P[k]>0){ P.byp[k]=P[k]; el.value=0; } else { el.value=P.byp[k]||P_DEFAULT[k]||30; }
+  el.dispatchEvent(new Event('input')); syncFancy(); });
+function syncFancy(skip){
+  document.querySelectorAll('.knob[data-b]').forEach(k=>{ if(k!==skip&&k.firstChild) drawKnob(k); });
+  document.querySelectorAll('[data-sel]').forEach(seg=>{ const v=$(seg.dataset.sel).value; seg.querySelectorAll('button').forEach(b=>{ const on=b.dataset.v===v; b.classList.toggle('on',on); b.setAttribute('aria-pressed',on); }); });
+  document.querySelectorAll('[data-word]').forEach(seg=>{ const v=P[seg.dataset.word]; let best=null,bd=1e9; seg.querySelectorAll('button').forEach(b=>{ const d=Math.abs(+b.dataset.v-v); if(d<bd){bd=d;best=b;} });
+    seg.querySelectorAll('button').forEach(b=>{ const on=b===best&&bd<=8; b.classList.toggle('on',on); b.setAttribute('aria-pressed',on); }); });
+  document.querySelectorAll('.pedal[data-foot]').forEach(p=>p.classList.toggle('on',P[p.dataset.foot]>0));
+  const f=$('feel'), w=$('swing'), dot=xy.querySelector('.dot');
+  dot.style.left=((P.feel-+f.min)/(+f.max-+f.min)*100)+'%'; dot.style.top=((+w.max-P.swing)/(+w.max-+w.min)*100)+'%';
+  $('xyRead').textContent=`caixa ${FMT.feel(P.feel)} · swing ${P.swing}%`;
+  $('takeLbl').textContent='take #'+P.seed;
+}
+initKnobs(document);
 
 // ---------- guardar ----------
 function save(){ try{ localStorage.setItem('baterista.v2',JSON.stringify({P,grid,sticking,mix})); }catch(e){} }
