@@ -25,9 +25,9 @@ button,select,input{font:inherit;color:inherit}
 button{cursor:pointer}
 a{color:var(--brass)}
 :focus-visible{outline:2px solid var(--hot);outline-offset:2px}
-.wrap{max-width:1120px;margin:0 auto;padding:0 16px 48px}
+.wrap{max-width:1440px;margin:0 auto;padding:0 16px 48px}
 header{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:2px solid var(--line);box-shadow:0 4px 0 #0c0a09}
-.transport{max-width:1120px;margin:0 auto;padding:10px 16px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.transport{max-width:1440px;margin:0 auto;padding:10px 16px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
 h1{font-family:var(--display);font-weight:400;letter-spacing:.04em;font-size:22px;margin:0;margin-right:auto;color:var(--brass);text-wrap:balance}
 h1 small{display:block;font-family:var(--body);font-size:11px;color:var(--muted);letter-spacing:0}
 .play{width:54px;height:54px;border-radius:50%;border:3px solid #111;background:var(--hot);color:#111;display:grid;place-items:center;box-shadow:0 3px 0 #000;transition:transform .06s}
@@ -41,7 +41,7 @@ h1 small{display:block;font-family:var(--body);font-size:11px;color:var(--muted)
 .pos{font-family:var(--mono);font-size:12px;color:var(--muted);min-width:96px;font-variant-numeric:tabular-nums}
 .chip{border:2px solid var(--line);background:var(--panel2);border-radius:999px;padding:6px 12px;font-size:12px}
 .chip.on{border-color:var(--brass);color:var(--brass)}
-nav{display:flex;gap:4px;overflow-x:auto;max-width:1120px;margin:0 auto;padding:0 16px}
+nav{display:flex;gap:4px;overflow-x:auto;max-width:1440px;margin:0 auto;padding:0 16px}
 nav button{border:2px solid var(--line);border-bottom:0;background:var(--panel2);padding:9px 14px 8px;font-family:var(--display);font-size:11px;letter-spacing:.06em;color:var(--muted);border-radius:8px 8px 0 0;white-space:nowrap}
 nav button.on{background:var(--brass);color:var(--bg);border-color:var(--brass)}
 section{display:none;padding-top:16px}
@@ -169,13 +169,15 @@ details.fine[open] summary{margin-bottom:12px}
 .rud p{margin:8px 0 0;font-size:12px;color:var(--muted)}
 .stick{font-family:var(--mono);color:var(--brass);letter-spacing:.15em}
 .gridbox{overflow-x:auto;border:2px solid var(--line);border-radius:12px;background:var(--panel);padding:8px 8px 8px 0;box-shadow:0 4px 0 #0c0a09}
+#grid{--cs:28px;--ch:28px;display:flex;flex-direction:column;gap:14px}
+#grid table.grid+table.grid{border-top:2px dashed var(--line);padding-top:10px}
 table.grid{border-collapse:separate;border-spacing:0}
-.grid th{position:sticky;left:0;background:var(--panel);z-index:1;text-align:left;font-weight:400;font-size:11px;padding:0 10px;white-space:nowrap;color:var(--muted);min-width:96px}
+.grid th{position:sticky;left:0;background:var(--panel);z-index:1;text-align:left;font-weight:400;font-size:11px;padding:0 8px 0 10px;white-space:nowrap;color:var(--muted);width:var(--th,106px);min-width:var(--th,106px);max-width:var(--th,106px);overflow:hidden;text-overflow:ellipsis}
 .grid th b{color:var(--ink);font-weight:400}
 .grid td{padding:2px 1px}
 .grid td.beat{padding-left:7px}
 .grid td.bar{padding-left:14px}
-.cell{width:28px;height:28px;border-radius:5px;border:1px solid #352f29;background:#2c2722;font-family:var(--mono);font-size:11px;font-weight:700;display:grid;place-items:center;padding:0;user-select:none;touch-action:manipulation}
+.cell{width:var(--cs);height:var(--ch);border-radius:5px;border:1px solid #352f29;background:#2c2722;font-family:var(--mono);font-size:11px;font-weight:700;display:grid;place-items:center;padding:0;user-select:none;touch-action:manipulation}
 .cell.down{background:#332d27}
 .cell[data-v="x"]{background:#d9d0c2;color:var(--bg);border-color:#d9d0c2}
 .cell[data-v="X"]{background:var(--head);color:var(--bg);border-color:var(--brass);box-shadow:inset 0 0 0 2px var(--brass)}
@@ -276,7 +278,7 @@ table.grid{border-collapse:separate;border-spacing:0}
     <p>Mãos: <span class="stick" id="rudStick"></span>. Toca numa célula de qualquer linha para carimbar a partir desse passo.</p>
   </div>
 
-  <div class="gridbox"><table class="grid" id="grid"></table></div>
+  <div class="gridbox"><div id="grid"></div></div>
   <p class="legend">x normal · &gt; acento · g ghost note · F flam · D drag (ruff) · z buzz roll (nas escovas e no Clube de jazz usa a amostra real: varrimento ou buzz). Tocar de novo com a mesma ferramenta apaga.</p>
 </section>
 
@@ -1064,22 +1066,51 @@ function draw(){
 // ---------- UI: grelha ----------
 const $=id=>document.getElementById(id);
 function pushHist(){ history.push(JSON.stringify({grid,sticking,beats:P.beats,sub:P.sub,gbars:P.gbars})); if(history.length>40) history.shift(); }
-function renderGrid(){
-  const n=steps(), spb=stepsPerBar();
-  let h='<tr class="sticking"><th>Mãos</th>';
-  for(let s=0;s<n;s++){ const cls= s%spb===0&&s?'bar':(s%P.sub===0&&s?'beat':''); h+=`<td class="${cls}">${sticking[s]||''}</td>`; }
-  h+='</tr>';
-  LANES.forEach(l=>{
-    h+=`<tr><th><b>${labelOf(l.id)}</b></th>`;
-    for(let s=0;s<n;s++){
-      const cls= s%spb===0&&s?'bar':(s%P.sub===0&&s?'beat':'');
-      const v=grid[l.id][s]; const lab={x:'',X:'>',g:'g',f:'F',d:'D',z:''}[v]??'';
-      h+=`<td class="${cls}"><button class="cell${s%P.sub===0?' down':''}" data-l="${l.id}" data-s="${s}" data-v="${v}" aria-label="${l.name} passo ${s+1}">${lab}</button></td>`;
-    }
-    h+='</tr>';
-  });
-  $('grid').innerHTML=h;
+// a grelha nunca faz scroll para o lado: parte em linhas, por compassos (ou por tempos, se um compasso não couber)
+function gridLayout(){
+  const W=(document.querySelector('.wrap').clientWidth||1100)-36, TH=W<520?84:106;
+  const MIN=W<520?20:22, MAX=40, avail=W-TH;
+  const need=(beats,bars)=>beats*P.sub*(MIN+2)+Math.max(0,beats-bars)*7+Math.max(0,bars-1)*14;
+  const segs=[]; // linhas: [passo inicial, passo final)
+  let k=0; for(const c of [P.gbars,2,1]){ if(c<=P.gbars && P.gbars%c===0 && need(c*P.beats,c)<=avail){ k=c; break; } }
+  if(k){ const n=k*P.beats*P.sub; for(let a=0;a<steps();a+=n) segs.push([a,a+n]); }
+  else { // um compasso não cabe: parte-o em grupos de tempos equilibrados (7 → 4+3)
+    let fit=1; for(let d=P.beats;d>=1;d--){ if(need(d,1)<=avail){ fit=d; break; } }
+    const parts=Math.ceil(P.beats/fit), sizes=Array.from({length:parts},(_,i)=>Math.floor(P.beats/parts)+(i<P.beats%parts?1:0));
+    for(let bar=0;bar<P.gbars;bar++){ let a=bar*P.beats*P.sub; sizes.forEach(z=>{ segs.push([a,a+z*P.sub]); a+=z*P.sub; }); }
+  }
+  const widest=Math.max(...segs.map(([a,b])=>b-a)), beatsW=widest/P.sub, barsW=Math.max(1,Math.ceil(beatsW/P.beats));
+  const gaps=Math.max(0,beatsW-barsW)*7+(barsW-1)*14;
+  const cs=Math.max(MIN,Math.min(MAX,Math.floor((avail-gaps)/widest)-2));
+  return {segs, cs, ch:Math.max(22,Math.min(cs,30)), th:TH, sig:segs.length+'/'+cs};
 }
+const SHORT={crash:'Ataque',ride:'Condução',bell:'Cúpula',hho:'HH aberto',hhc:'Hi-hat',hhp:'HH pé',tomh:'Tom 1',toml:'Tom 2',tomf:'Tom chão',rim:'Aro',snare:'Caixa',kick:'Bombo'};
+let gridSig='';
+function renderGrid(){
+  const spb=stepsPerBar(), L=gridLayout(), G=$('grid');
+  G.style.setProperty('--cs',L.cs+'px'); G.style.setProperty('--ch',L.ch+'px'); G.style.setProperty('--th',L.th+'px');
+  gridSig=L.sig; let out='';
+  L.segs.forEach(([a,b])=>{
+    const cls=s=> s===a?'':(s%spb===0?'bar':(s%P.sub===0?'beat':''));
+    const narrow=L.th<100, bar=Math.floor(a/spb)+1, beat=Math.floor((a%spb)/P.sub)+1;
+    const where= L.segs.length<2 ? 'Mãos' : narrow ? `c.${bar}${a%spb?' t.'+beat:''}` : `c. ${bar}${a%spb?' · '+beat+'.º tempo':''}`;
+    const name=id=>{ const n=labelOf(id); return narrow&&n===LANE[id].name?SHORT[id]:n; };
+    let h=`<tr class="sticking"><th>${where}</th>`;
+    for(let s=a;s<b;s++) h+=`<td class="${cls(s)}">${sticking[s]||''}</td>`;
+    h+='</tr>';
+    LANES.forEach(l=>{
+      h+=`<tr><th title="${labelOf(l.id)}"><b>${name(l.id)}</b></th>`;
+      for(let s=a;s<b;s++){
+        const v=grid[l.id][s]; const lab={x:'',X:'>',g:'g',f:'F',d:'D',z:''}[v]??'';
+        h+=`<td class="${cls(s)}"><button class="cell${s%P.sub===0?' down':''}" data-l="${l.id}" data-s="${s}" data-v="${v}" aria-label="${l.name} passo ${s+1}">${lab}</button></td>`;
+      }
+      h+='</tr>';
+    });
+    out+=`<table class="grid">${h}</table>`;
+  });
+  G.innerHTML=out; lastPh=-1;
+}
+let rgT=0; addEventListener('resize',()=>{ clearTimeout(rgT); rgT=setTimeout(()=>{ if(gridLayout().sig!==gridSig) renderGrid(); },120); });
 function stamp(startStep){
   const rd=RUDIMENTS[+$('rudSel').value]; const toks=rd.s.split(' ');
   const rep=+$('rudRep').value; const spb=stepsPerBar();
