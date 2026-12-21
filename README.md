@@ -10,6 +10,9 @@ Baterista virtual no navegador para esboçar partes de bateria com rudimentos e 
 - **Kit**: 19 kits + biblioteca de bombos e tarolas. A mesa é uma bateria vista de cima: clicas numa peça, ouves e afinas só essa; cada peça pode ser trocada por outro som ou por uma amostra própria.
 - **Setups** guardados por separador (no navegador, e dentro do JSON exportado).
 - **Exportar**: .zip com WAV 44,1 kHz/24-bit, MIDI (mapa GM) e o projeto em JSON.
+- **Loop perfeito**: opção no cartão "Exportar o take" que tira o prato final, renderiza o take mais 3 s de cauda e dobra essa cauda para o início, devolvendo um WAV com exatamente a duração do take (`sg.dur`) e o sufixo `_loop` no nome. O MIDI mantém a mesma duração (o end-of-track fica em `sg.dur`).
+- **Magenta**: por predefinição o zip inclui `_magenta.mid` (um golpe por passo e peça, na grelha e sem apoiaturas) e `_notesequence.json` (NoteSequence de bateria com tempos, compassos e quantização; em compassos compostos, `sub=3`, usa `qpm = bpm × 1.5` e `stepsPerQuarter = 2`).
+- **Humanizar com GrooVAE**: cartão em Exportar com botões para humanizar/desligar e um slider de intensidade (70% por defeito). Só funciona em 4/4 com semicolcheias; aplica o micro-tempo e a dinâmica do modelo aos eventos já existentes, sem trocar notas e mantendo flams, rufos e prato final. O Magenta.js e o checkpoint do GrooVAE são carregados da internet apenas quando se pede a humanização (o resto da app continua sem dependências).
 
 ## Correr localmente
 
@@ -27,7 +30,7 @@ Settings → Pages → Deploy from a branch → `main` / root. O ficheiro `.noje
 ## Estrutura
 
 ```
-index.html        app completa (HTML + CSS + JS, sem dependências)
+index.html        app completa (HTML + CSS + JS, sem dependências; o GrooVAE carrega Magenta.js + modelo do CDN/GCS só a pedido)
 kits/kits.json    lista dos kits (mapa de peças, camadas de velocidade, créditos)
 kits/<id>.json    amostras de cada kit (mp3 mono 32 kHz em base64)
 kits/library.json biblioteca de sons avulsos (bombos e tarolas)

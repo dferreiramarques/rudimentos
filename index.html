@@ -65,6 +65,8 @@ select,input[type=number],input[type=text]{background:var(--well);border:2px sol
 select{max-width:100%}
 .note{font-size:12px;color:var(--muted);line-height:1.55;max-width:65ch}
 .status{font-family:var(--mono);font-size:12px;color:var(--brass);min-height:20px}
+#humMix{width:100%;accent-color:var(--brass)}
+#humMixO{font-family:var(--mono);font-size:12px;color:var(--brass)}
 .drop{border:2px dashed var(--line);border-radius:10px;padding:12px;text-align:center;color:var(--muted);font-size:12px}
 .drop.over{border-color:var(--brass);color:var(--brass)}
 /* interruptores */
@@ -407,8 +409,17 @@ table.grid{border-collapse:separate;border-spacing:0}
       <p class="note">Renderiza o take completo (os compassos definidos em Baterista, com viradas, humanização e pedais) exatamente como o ouves, com a mesma semente. Recebes um .zip com o <b>WAV 44,1 kHz/24-bit estéreo</b>, um <b>MIDI</b> com o mapa GM de bateria (para trocar de kit no teu DAW) e o projeto em JSON.</p>
       <div class="field"><label for="expName">Nome do ficheiro</label><input id="expName" type="text" value="bateria"></div>
       <label class="toggle"><input type="checkbox" id="expTail" checked>Deixar a cauda da sala a soar no fim (3 s)</label>
+      <label class="toggle"><input type="checkbox" id="expLoop">Loop perfeito: cortar em sg.dur e dobrar a cauda para o início</label>
+      <label class="toggle"><input type="checkbox" id="expMagenta" checked>Incluir ficheiros para o Magenta (MIDI + NoteSequence)</label>
       <div class="row"><button class="btn primary" id="export">Renderizar e exportar</button></div>
       <div class="status" id="expStatus"></div>
+    </div>
+    <div class="card">
+      <h3>Humanizar com o GrooVAE<small>O Magenta.js e o modelo são carregados da internet só quando pedes. Só funciona em 4/4 com semicolcheias.</small></h3>
+      <p class="note">O GrooVAE ouve o take e devolve micro-tempo e dinâmica de baterista. Não troca as notas: aplica o desvio e a força aos eventos que já tens, mantendo flams, rufos e prato final intactos.</p>
+      <div class="row"><button class="btn" id="humanize">Humanizar o take</button><button class="btn" id="humanizeOff">Desligar</button></div>
+      <div class="field"><label for="humMix">Quantidade de humanização</label><input type="range" id="humMix" min="0" max="100" value="70"><output id="humMixO">70%</output></div>
+      <div class="status" id="humStatus"></div>
     </div>
     <div class="card">
       <h3>Projeto</h3>
@@ -467,7 +478,10 @@ const LANES = [
   {id:'kick',  name:'Bombo',        midi:36, pan:0,   room:.2},
 ];
 const LANE = Object.fromEntries(LANES.map((l,i)=>[l.id,{...l,i}]));
+// classes de bateria do GrooVAE (pitch MIDI -> classe)
+const HUM_CLASS={35:0,36:0,37:1,38:1,42:2,44:2,46:3,41:4,45:4,48:5,50:6,49:7,51:8,53:8};
 let KITS=[]; let kitInfo=null; // vem de kits/kits.json
+let HUM=null; let humMix=70;   // humanização do GrooVAE: {key, map}
 const KIT_HINTS={orquestral:{kickBody:45}};
 const KIT_CAT=[['Bateria acústica',['clube','clube-lofi','rusty','escovas','pearl','zeppelin','orquestral']],['Indie',['motorik','garagem','pospunk','shoegaze','quarto']],['Percussão',['maos','mundo']],['Eletrónica',['analogica','house','chip']],['Abstrato',['sucata','circuito']]];
 function labelOf(id){ const src=mix[id]&&mix[id].src; if(src==='user') return LANE[id].name+' (tua)'; if(src&&SOUNDS[src]) return SOUNDS[src].short; return (kitInfo&&kitInfo.labels&&kitInfo.labels[id])||LANE[id].name; }
@@ -821,7 +835,7 @@ function makeFill(bar, r, spb){
   }
 }
 
-function buildSong(){
+function buildSong(raw){
   const r=rng(P.seed*7919+13);
   const spb=stepsPerBar(); const gsteps=steps();
   const events=[]; const marks=[];
@@ -899,7 +913,39 @@ function buildSong(){
   }
   if(P.ending){ events.push({t:barStart,lane:'crash',v:1}); events.push({t:barStart,lane:'kick',v:0.95}); }
   events.sort((a,b)=>a.t-b.t);
-  return {events,marks,dur:barStart,endHit:P.ending};
+  const sg={events,marks,dur:barStart,endHit:P.ending};
+  if(!raw) applyHum(sg);
+  return sg;
+}
+
+// marca mais próxima de um tempo (pesquisa binária); o índice da marca é o passo global
+function nearestMark(marks,t){
+  if(!marks.length) return -1;
+  let lo=0, hi=marks.length-1;
+  while(lo<hi){ const m=(lo+hi)>>1; if(marks[m].t<t) lo=m+1; else hi=m; }
+  if(lo>0 && Math.abs(marks[lo-1].t-t)<=Math.abs(marks[lo].t-t)) return lo-1;
+  return lo;
+}
+// parâmetros que mudam a canção (e por isso invalidam a humanização)
+function humKey(){
+  return JSON.stringify({grid,sticking,p:{beats:P.beats,sub:P.sub,gbars:P.gbars,songBars:P.songBars,bpm:P.bpm,seed:P.seed,
+    style:P.style,hand:P.hand,swing:P.swing,swingUnit:P.swingUnit,feel:P.feel,hTime:P.hTime,breath:P.breath,intensity:P.intensity,
+    hVel:P.hVel,ghosts:P.ghosts,vari:P.vari,rollLoose:P.rollLoose,rollRush:P.rollRush,rollCresc:P.rollCresc,
+    fillEvery:P.fillEvery,fillAmt:P.fillAmt,crash:P.crash,ending:P.ending}});
+}
+// aplica o micro-tempo e a dinâmica do GrooVAE aos eventos originais, sem os substituir
+function applyHum(sg){
+  if(!HUM || HUM.key!==humKey()) return;
+  const mix=humMix/100; if(mix<=0) return;
+  sg.events.forEach(e=>{
+    if(e.grace||e.art||e.t>=sg.dur-1e-9) return;
+    const n=nearestMark(sg.marks,e.t); if(n<0) return;
+    const cl=HUM_CLASS[LANE[e.lane].midi]; if(cl==null) return;
+    const h=HUM.map.get(n+'|'+cl); if(!h) return;
+    e.t=Math.max(0, e.t + mix*((sg.marks[n].t + (h.dt||0)) - e.t));
+    e.v=Math.max(0, Math.min(1, e.v*(1 + mix*((h.ratio||1)-1))));
+  });
+  sg.events.sort((a,b)=>a.t-b.t);
 }
 
 // ---------- baterista em pixel art (estilo consola de 8 bits) ----------
@@ -1303,15 +1349,17 @@ function wav24(ab){ const ch=ab.numberOfChannels, sr=ab.sampleRate, n=ab.length;
   const chans=[...Array(ch)].map((_,i)=>ab.getChannelData(i)); let o=44;
   for(let i=0;i<n;i++) for(let c=0;c<ch;c++){ let s=Math.max(-1,Math.min(1,chans[c][i])); let x=Math.round(s*8388607); if(x<0)x+=16777216; v.setUint8(o,x&255); v.setUint8(o+1,(x>>8)&255); v.setUint8(o+2,(x>>16)&255); o+=3; }
   return new Uint8Array(buf); }
-function midiFile(sg){
+function midiFile(sg, lenSec){
   const ppq=480, tempo=Math.round(60000000/P.bpm); const secToTick=t=>Math.round(t*P.bpm/60*ppq);
-  const ev=[]; sg.events.forEach(e=>{ const tk=secToTick(e.t); const note=LANE[e.lane].midi; const vel=Math.max(1,Math.min(127,Math.round(e.v*127))); ev.push([tk,0x99,note,vel]); ev.push([tk+60,0x89,note,0]); });
+  const endTick=lenSec!=null?secToTick(lenSec):null;
+  const ev=[]; sg.events.forEach(e=>{ const tk=secToTick(e.t); const note=LANE[e.lane].midi; const vel=Math.max(1,Math.min(127,Math.round(e.v*127))); let off=tk+60; if(endTick!=null) off=Math.min(off,endTick); ev.push([tk,0x99,note,vel]); ev.push([off,0x89,note,0]); });
   ev.sort((a,b)=>a[0]-b[0]||(a[1]===0x89?-1:1));
   const bytes=[]; const vlq=n=>{ const b=[n&127]; while(n>>=7) b.unshift((n&127)|128); return b; };
   bytes.push(0,0xFF,0x51,3,(tempo>>16)&255,(tempo>>8)&255,tempo&255);
   bytes.push(0,0xFF,0x58,4,P.beats*(P.sub===3?3:1),P.sub===3?3:2,24,8);
   let last=0; ev.forEach(e=>{ bytes.push(...vlq(e[0]-last),e[1],e[2],e[3]); last=e[0]; });
-  bytes.push(0,0xFF,0x2F,0);
+  if(endTick!=null) bytes.push(...vlq(Math.max(0,endTick-last)),0xFF,0x2F,0);
+  else bytes.push(0,0xFF,0x2F,0);
   const hdr=[0x4d,0x54,0x68,0x64,0,0,0,6,0,0,0,1,(ppq>>8)&255,ppq&255];
   const L=bytes.length; const trk=[0x4d,0x54,0x72,0x6b,(L>>>24)&255,(L>>16)&255,(L>>8)&255,L&255];
   return new Uint8Array([...hdr,...trk,...bytes]);
@@ -1327,22 +1375,131 @@ function zip(files){ const enc=new TextEncoder(); const parts=[]; const central=
   const cs=central.reduce((a,b)=>a+b.length,0); const e=new DataView(new ArrayBuffer(22)); e.setUint32(0,0x06054b50,true); e.setUint16(8,files.length,true); e.setUint16(10,files.length,true); e.setUint32(12,cs,true); e.setUint32(16,off,true);
   return new Blob([...parts,...central,new Uint8Array(e.buffer)],{type:'application/zip'}); }
 
+// loop perfeito: corta em dur e soma a cauda às primeiras amostras
+function foldLoop(ab,dur,sr){
+  const n=Math.max(1,Math.round(dur*sr)); const out=new AudioBuffer({length:n,sampleRate:sr,numberOfChannels:ab.numberOfChannels});
+  for(let c=0;c<ab.numberOfChannels;c++){ const src=ab.getChannelData(c), d=out.getChannelData(c);
+    d.set(src.subarray(0,Math.min(n,src.length)));
+    for(let i=n;i<src.length;i++) d[i%n]+=src[i];
+  }
+  return out;
+}
+// ficheiros para o Magenta: MIDI na grelha + NoteSequence
+function magentaData(sg){
+  const spb=stepsPerBar(), total=P.songBars*spb, stepSec=60/P.bpm/P.sub;
+  const hits=new Map();
+  sg.events.forEach(e=>{
+    if(e.grace||e.art||e.t>=sg.dur-1e-9) return;
+    const i=nearestMark(sg.marks,e.t); if(i<0||i>=total) return;
+    const key=i+'|'+e.lane, prev=hits.get(key);
+    if(!prev||e.v>prev.v) hits.set(key,{step:i,lane:e.lane,v:e.v});
+  });
+  const list=[...hits.values()].sort((a,b)=>a.step-b.step||a.lane.localeCompare(b.lane));
+  const mgSong={events:list.map(h=>({t:h.step*stepSec,lane:h.lane,v:h.v})),marks:sg.marks,dur:total*stepSec,endHit:false};
+  const qpm=P.sub===3?P.bpm*1.5:P.bpm, spq=P.sub===3?2:P.sub;
+  const ns={notes:list.map(h=>({pitch:LANE[h.lane].midi,velocity:Math.max(1,Math.min(127,Math.round(h.v*127))),
+      startTime:h.step*stepSec,endTime:(h.step+1)*stepSec,quantizedStartStep:h.step,quantizedEndStep:h.step+1,isDrum:true})),
+    tempos:[{time:0,qpm}],timeSignatures:[{time:0,numerator:P.beats*(P.sub===3?3:1),denominator:P.sub===3?8:4}],
+    quantizationInfo:{stepsPerQuarter:spq},totalQuantizedSteps:total,totalTime:total*stepSec};
+  return {mid:midiFile(mgSong,total*stepSec),json:new TextEncoder().encode(JSON.stringify(ns,null,1))};
+}
+
+// GrooVAE: Magenta.js carregado a pedido
+const MAGENTA_URL='https://cdn.jsdelivr.net/npm/@magenta/music@1.23.1/dist/magentamusic.js';
+const GROOVAE_CKPT='https://storage.googleapis.com/magentadata/js/checkpoints/music_vae/groovae_2bar_humanize';
+let mmLoad=null;
+function loadMagenta(){
+  if(window.mm) return Promise.resolve(window.mm);
+  if(mmLoad) return mmLoad;
+  mmLoad=new Promise((res,rej)=>{
+    const s=document.createElement('script'); s.src=MAGENTA_URL; s.async=true;
+    s.onload=()=>window.mm?res(window.mm):rej(new Error('window.mm não apareceu'));
+    s.onerror=()=>{ mmLoad=null; rej(new Error('Magenta.js')); };
+    document.head.appendChild(s);
+  });
+  return mmLoad;
+}
+function humBlockNS(sg,off,stepSec){
+  const notes=new Map();
+  sg.events.forEach(e=>{
+    if(e.grace||e.art||e.t>=sg.dur-1e-9) return;
+    const i=nearestMark(sg.marks,e.t); if(i<off||i>=off+32) return;
+    const cl=HUM_CLASS[LANE[e.lane].midi]; if(cl==null) return;
+    const key=i+'|'+cl, prev=notes.get(key);
+    if(!prev||e.v>prev.v) notes.set(key,{i,lane:e.lane,v:e.v});
+  });
+  return {notes:[...notes.values()].map(x=>({pitch:LANE[x.lane].midi,velocity:Math.max(1,Math.min(127,Math.round(x.v*127))),
+      startTime:(x.i-off)*stepSec,endTime:(x.i-off+1)*stepSec,quantizedStartStep:x.i-off,quantizedEndStep:x.i-off+1,isDrum:true})),
+    tempos:[{time:0,qpm:P.bpm}],timeSignatures:[{time:0,numerator:4,denominator:4}],
+    quantizationInfo:{stepsPerQuarter:4},totalTime:32*stepSec,totalQuantizedSteps:32};
+}
+async function humanize(){
+  const st=$('humStatus'), btn=$('humanize');
+  if(P.beats!==4||P.sub!==4){ st.textContent='O GrooVAE só humaniza 4/4 com semicolcheias (4 tempos, subdivisão 4). Muda a métrica ou usa o resto.'; return; }
+  btn.disabled=true; let vae=null;
+  try{
+    st.textContent='A carregar o Magenta.js…';
+    const mm=await loadMagenta();
+    st.textContent='A carregar o GrooVAE…';
+    vae=new mm.MusicVAE(GROOVAE_CKPT); await vae.initialize();
+    const sg=buildSong(true), spb=stepsPerBar(), total=P.songBars*spb, stepSec=60/P.bpm/P.sub;
+    const map=new Map(), blocks=Math.ceil(total/32);
+    for(let off=0;off<total;off+=32){
+      st.textContent=`GrooVAE: bloco ${Math.floor(off/32)+1}/${blocks}…`;
+      const ns=humBlockNS(sg,off,stepSec);
+      const q=mm.sequences.quantizeNoteSequence(ns,4);
+      const z=await vae.encode([q]);
+      let out;
+      try{ out=await vae.decode(z,0.5,undefined,4,P.bpm); }
+      finally{ z.dispose(); }
+      if(!out||!out.notes) continue;
+      const avg={};
+      out.notes.forEach(n=>{ const cl=HUM_CLASS[n.pitch]; if(cl==null||!isFinite(n.velocity)) return; (avg[cl]=avg[cl]||[]).push(n.velocity); });
+      Object.keys(avg).forEach(k=>{ const a=avg[k]; avg[k]=a.reduce((x,y)=>x+y,0)/a.length||1; });
+      out.notes.forEach(n=>{
+        const cl=HUM_CLASS[n.pitch]; if(cl==null||!isFinite(n.startTime)) return;
+        const local=Math.round(n.startTime/stepSec), g=off+local;
+        if(g<0||g>=total) return;
+        const dt=n.startTime-local*stepSec, ratio=(n.velocity||0)/(avg[cl]||1);
+        map.set(g+'|'+cl,{dt,ratio:isFinite(ratio)&&ratio>0?ratio:1});
+      });
+    }
+    HUM={key:humKey(),map};
+    st.textContent=`GrooVAE: ${blocks} bloco(s), ${map.size} golpe(s) humanizado(s) a ${humMix}%.`;
+    rebuild();
+  }catch(e){
+    HUM=null;
+    st.textContent='Não consegui humanizar: '+((e&&(e.message||e))||'erro')+'. O Magenta.js e o modelo precisam de internet.';
+  }finally{
+    if(vae){ try{ vae.dispose(); }catch(e){} }
+    btn.disabled=false;
+  }
+}
+
 let downloads=null;
 try{ window.claude && window.claude.use && window.claude.use('downloads').then(d=>downloads=d).catch(()=>{}); }catch(e){}
+$('humanize').addEventListener('click',humanize);
+$('humanizeOff').addEventListener('click',()=>{ HUM=null; $('humStatus').textContent='Humanização desligada.'; rebuild(); });
+$('humMix').addEventListener('input',()=>{ humMix=+$('humMix').value; $('humMixO').textContent=humMix+'%'; debRebuild(); });
 $('export').addEventListener('click',async()=>{
   const st=$('expStatus'); const btn=$('export'); btn.disabled=true;
   try{
     st.textContent='A tocar o take em estúdio…';
-    const sg=buildSong(); const sr=44100; const tail=$('expTail').checked?3:0.3;
-    const off=new OfflineAudioContext(2,Math.ceil((sg.dur+tail+(sg.endHit?1.5:0))*sr),sr);
+    const loop=$('expLoop').checked;
+    const sg=buildSong(); const sr=44100; const tail=loop?3:($('expTail').checked?3:0.3);
+    const sgo=loop?{...sg,events:sg.events.filter(e=>e.t<sg.dur-1e-9),endHit:false}:sg;
+    const off=new OfflineAudioContext(2,Math.ceil((sg.dur+tail+(loop?0:(sg.endHit?1.5:0)))*sr),sr);
     const OG=buildGraph(off); const r=rng(P.seed*31+5);
-    sg.events.forEach(e=>playHit(OG,e,r));
+    sgo.events.forEach(e=>playHit(OG,e,r));
     const ab=await off.startRendering();
     st.textContent='A empacotar WAV + MIDI…';
-    const base=($('expName').value||'bateria').replace(/[^\w\-]+/g,'_')+`_${P.kit}_${P.bpm}bpm`;
-    const w=wav24(ab); const mid=midiFile(sg); const proj=new TextEncoder().encode(JSON.stringify({P,grid,sticking,mix,setups:SETUPS},null,1));
-    const z=zip([{name:base+'.wav',data:w},{name:base+'.mid',data:mid},{name:base+'_projeto.json',data:proj}]);
-    const secs=(ab.length/sr).toFixed(1);
+    const base=($('expName').value||'bateria').replace(/[^\w\-]+/g,'_')+`_${P.kit}_${P.bpm}bpm`+(loop?'_loop':'');
+    const wavAb=loop?foldLoop(ab,sg.dur,sr):ab;
+    const w=wav24(wavAb); const mid=midiFile(sgo,loop?sg.dur:null); const proj=new TextEncoder().encode(JSON.stringify({P,grid,sticking,mix,setups:SETUPS},null,1));
+    const files=[{name:base+'.wav',data:w},{name:base+'.mid',data:mid},{name:base+'_projeto.json',data:proj}];
+    if($('expMagenta').checked){ const mg=magentaData(sg); files.push({name:base+'_magenta.mid',data:mg.mid},{name:base+'_notesequence.json',data:mg.json}); }
+    const z=zip(files);
+    const secs=(wavAb.length/sr).toFixed(1);
     if(downloads){ await downloads.save({filename:base+'.zip',data:z}); st.textContent=`Pronto: ${secs} s de áudio em ${base}.zip`; }
     else { const a=document.createElement('a'); a.href=URL.createObjectURL(new Blob([w],{type:'audio/wav'})); a.download=base+'.wav'; document.body.appendChild(a); a.click(); a.remove();
       const a2=document.createElement('a'); a2.href=URL.createObjectURL(z); a2.download=base+'.zip'; document.body.appendChild(a2); a2.click(); a2.remove(); st.textContent=`Pronto: ${secs} s. Se nada descarregou, abre esta página fora da pré-visualização.`; }
