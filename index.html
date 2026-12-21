@@ -435,8 +435,8 @@ table.grid{border-collapse:separate;border-spacing:0}
     </div>
     <div class="card">
       <h3>Projeto</h3>
-      <p class="note">O padrão e os parâmetros ficam guardados neste navegador. Para levar para outro sítio, importa o JSON que vem no zip.</p>
-      <div class="row"><label class="btn">Importar projeto (.json)<input type="file" id="importJson" accept=".json,application/json" hidden></label></div>
+      <p class="note">O padrão e os parâmetros ficam guardados neste navegador. Para levar para outro sítio, exporta o projeto em JSON (ou usa o que vem dentro do zip) e importa-o onde quiseres.</p>
+      <div class="row"><button class="btn" id="saveJson">Exportar projeto (.json)</button><label class="btn">Importar projeto (.json)<input type="file" id="importJson" accept=".json,application/json" hidden></label></div>
     </div>
   </div>
 </section>
@@ -1488,6 +1488,7 @@ async function humanize(){
   }
 }
 
+function projBytes(){ return new TextEncoder().encode(JSON.stringify({P,grid,sticking,mix,setups:SETUPS},null,1)); }
 let downloads=null;
 try{ window.claude && window.claude.use && window.claude.use('downloads').then(d=>downloads=d).catch(()=>{}); }catch(e){}
 $('humanize').addEventListener('click',humanize);
@@ -1507,7 +1508,7 @@ $('export').addEventListener('click',async()=>{
     st.textContent='A empacotar WAV + MIDI…';
     const base=($('expName').value||'bateria').replace(/[^\w\-]+/g,'_')+`_${P.kit}_${P.bpm}bpm`+(loop?'_loop':'');
     const wavAb=loop?foldLoop(ab,sg.dur,sr):ab;
-    const w=wav24(wavAb); const mid=midiFile(sgo,loop?sg.dur:null); const proj=new TextEncoder().encode(JSON.stringify({P,grid,sticking,mix,setups:SETUPS},null,1));
+    const w=wav24(wavAb); const mid=midiFile(sgo,loop?sg.dur:null); const proj=projBytes();
     const files=[{name:base+'.wav',data:w},{name:base+'.mid',data:mid},{name:base+'_projeto.json',data:proj}];
     if($('expMagenta').checked){ const mg=magentaData(sg); files.push({name:base+'_magenta.mid',data:mg.mid},{name:base+'_notesequence.json',data:mg.json}); }
     const z=zip(files);
@@ -1517,6 +1518,15 @@ $('export').addEventListener('click',async()=>{
       const a2=document.createElement('a'); a2.href=URL.createObjectURL(z); a2.download=base+'.zip'; document.body.appendChild(a2); a2.click(); a2.remove(); st.textContent=`Pronto: ${secs} s. Se nada descarregou, abre esta página fora da pré-visualização.`; }
   }catch(err){ st.textContent= err&&err.code==='declined'?'Exportação cancelada.':'Falhou a exportação: '+(err&&(err.message||err.code)||err); }
   btn.disabled=false;
+});
+$('saveJson').addEventListener('click',async()=>{
+  const st=$('expStatus');
+  try{
+    const base=($('expName').value||'bateria').replace(/[^\w\-]+/g,'_')+`_${P.kit}_${P.bpm}bpm_projeto.json`;
+    const blob=new Blob([projBytes()],{type:'application/json'});
+    if(downloads){ await downloads.save({filename:base,data:blob}); st.textContent=`Projeto guardado em ${base}.`; }
+    else { const a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download=base; document.body.appendChild(a); a.click(); a.remove(); st.textContent=`Projeto guardado em ${base}.`; }
+  }catch(err){ st.textContent= err&&err.code==='declined'?'Exportação cancelada.':'Falhou ao guardar o projeto: '+(err&&(err.message||err.code)||err); }
 });
 $('importJson').addEventListener('change',async e=>{ const f=e.target.files[0]; if(!f) return; try{ const o=JSON.parse(await f.text()); P={...P_DEFAULT,...o.P}; grid=o.grid; sticking=o.sticking||[]; mix={...defaultMix(),...o.mix}; if(o.setups){ Object.entries(o.setups).forEach(([t,l])=>{ SETUPS[t]=SETUPS[t]||[]; l.forEach(it=>{ if(!SETUPS[t].some(x=>x.name===it.name)) SETUPS[t].push(it); }); }); saveSetups(); renderSetups(); } syncControls(); renderGrid(); renderMix(); renderChars(); await selectKit(P.kit,false); save(); rebuild(); $('expStatus').textContent='Projeto importado (com setups).'; }catch(err){ $('expStatus').textContent='Esse ficheiro não é um projeto do Rudimentos.'; } });
 
