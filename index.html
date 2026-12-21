@@ -228,6 +228,7 @@ table.grid{border-collapse:separate;border-spacing:0}
   <nav id="tabs">
     <button data-tab="padrao" class="on">Padrão</button>
     <button data-tab="baterista">Baterista</button>
+    <button data-tab="humanizar">Humanizar</button>
     <button data-tab="sono">Pedaleira</button>
     <button data-tab="kit">Kit</button>
     <button data-tab="exportar">Exportar</button>
@@ -349,6 +350,24 @@ table.grid{border-collapse:separate;border-spacing:0}
   </div>
 </section>
 
+<!-- HUMANIZAR -->
+<section id="humanizar">
+  <div class="cols">
+    <div class="card">
+      <h3>Humanizar com o GrooVAE<small>O Magenta.js e o modelo são carregados da internet só quando pedes. Só funciona em 4/4 com semicolcheias.</small></h3>
+      <p class="note">O GrooVAE ouve o take e devolve micro-tempo e dinâmica de baterista. Não troca as notas: aplica o desvio e a força aos eventos que já tens, mantendo flams, rufos e prato final intactos. O take humanizado é o que ouves e o que sai no Exportar.</p>
+      <div class="row"><button class="btn primary" id="humanize">Humanizar o take</button><button class="btn" id="humanizeOff">Desligar</button></div>
+      <div class="field"><label for="humMix">Quantidade de humanização</label><input type="range" id="humMix" min="0" max="100" value="70"><output id="humMixO">70%</output></div>
+      <div class="status" id="humStatus"></div>
+    </div>
+    <div class="card">
+      <h3>O que muda<small>O modelo não inventa golpes.</small></h3>
+      <p class="note">Cada bloco de 32 passos é quantizado a semicolcheias e passa pelo checkpoint <b>groovae_2bar_humanize</b>. O resultado dá um desvio de tempo e uma dinâmica por peça e passo, que são misturados com o take original segundo o slider.</p>
+      <p class="note">Mudar o padrão, o tempo, o swing, a semente ou a forma invalida a humanização — basta voltar a pedir. Desligar repõe o take tal como está na grelha. A exportação continua a funcionar sem internet.</p>
+    </div>
+  </div>
+</section>
+
 <!-- PEDALEIRA (sonoplastia) -->
 <section id="sono">
   <div class="setups" data-tab="sono"></div>
@@ -406,20 +425,13 @@ table.grid{border-collapse:separate;border-spacing:0}
   <div class="cols">
     <div class="card">
       <h3>Exportar o take</h3>
-      <p class="note">Renderiza o take completo (os compassos definidos em Baterista, com viradas, humanização e pedais) exatamente como o ouves, com a mesma semente. Recebes um .zip com o <b>WAV 44,1 kHz/24-bit estéreo</b>, um <b>MIDI</b> com o mapa GM de bateria (para trocar de kit no teu DAW) e o projeto em JSON.</p>
+      <p class="note">Renderiza o take completo (os compassos definidos em Baterista, com viradas, humanização e pedais) exatamente como o ouves, com a mesma semente. Se ligaste o GrooVAE no separador Humanizar, é esse take que sai. Recebes um .zip com o <b>WAV 44,1 kHz/24-bit estéreo</b>, um <b>MIDI</b> com o mapa GM de bateria (para trocar de kit no teu DAW) e o projeto em JSON.</p>
       <div class="field"><label for="expName">Nome do ficheiro</label><input id="expName" type="text" value="bateria"></div>
       <label class="toggle"><input type="checkbox" id="expTail" checked>Deixar a cauda da sala a soar no fim (3 s)</label>
       <label class="toggle"><input type="checkbox" id="expLoop">Loop perfeito: cortar em sg.dur e dobrar a cauda para o início</label>
       <label class="toggle"><input type="checkbox" id="expMagenta" checked>Incluir ficheiros para o Magenta (MIDI + NoteSequence)</label>
       <div class="row"><button class="btn primary" id="export">Renderizar e exportar</button></div>
       <div class="status" id="expStatus"></div>
-    </div>
-    <div class="card">
-      <h3>Humanizar com o GrooVAE<small>O Magenta.js e o modelo são carregados da internet só quando pedes. Só funciona em 4/4 com semicolcheias.</small></h3>
-      <p class="note">O GrooVAE ouve o take e devolve micro-tempo e dinâmica de baterista. Não troca as notas: aplica o desvio e a força aos eventos que já tens, mantendo flams, rufos e prato final intactos.</p>
-      <div class="row"><button class="btn" id="humanize">Humanizar o take</button><button class="btn" id="humanizeOff">Desligar</button></div>
-      <div class="field"><label for="humMix">Quantidade de humanização</label><input type="range" id="humMix" min="0" max="100" value="70"><output id="humMixO">70%</output></div>
-      <div class="status" id="humStatus"></div>
     </div>
     <div class="card">
       <h3>Projeto</h3>
