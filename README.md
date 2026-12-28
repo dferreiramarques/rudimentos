@@ -5,6 +5,7 @@ Baterista virtual no navegador para esboçar partes de bateria com rudimentos e 
 ## O que faz
 
 - **Padrão**: grelha de 12 peças com notas normais, acentos, ghost notes, flams, drags e buzz rolls; carimbo de 16 rudimentos com orquestração pelo kit.
+- **Euclidiano**: portefólio de formas típicas (tresillo, cinquillo, bossa nova, sétima em 16, cinco em 4, 6/8, 7/8, aksak, 11/8, sino da África Ocidental, Columbia) geradas por E(k,n), agrupadas por compasso. Cada forma mostra a sequência de intervalos, permite rodar o padrão, escolher a peça e aplicar à grelha (com opção de manter o resto da grelha); o compasso e a subdivisão são ajustados automaticamente e o Desfazer funciona.
 - **Baterista**: 15 personagens em pixel art (um por estilo, incluindo motorik, garage rock, pós-punk e shoegaze) que escrevem o seu groove na grelha. Pad XY para o groove (caixa adiantada/atrasada × swing), escolhas por palavras para força, mãos, ghost notes e variação, 🎲 para outro take, botões rotativos para rufos e viradas.
 - **Pedaleira**: cada efeito é um pedal com interruptor e botões (sala, microfone de sala esmagado, compressor, fita, lo-fi); salas geradas escolhidas em cartões; peles, pratos, sub do bombo e saída.
 - **Kit**: 19 kits + biblioteca de bombos e tarolas. A mesa é uma bateria vista de cima: clicas numa peça, ouves e afinas só essa; cada peça pode ser trocada por outro som ou por uma amostra própria.

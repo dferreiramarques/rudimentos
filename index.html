@@ -191,6 +191,31 @@ table.grid{border-collapse:separate;border-spacing:0}
 .sticking td{font-family:var(--mono);font-size:11px;color:var(--brass);text-align:center;height:16px}
 .legend{font-size:11px;color:var(--muted);margin-top:8px}
 
+/* ---------- euclidiano ---------- */
+.eucgrp+.eucgrp{margin-top:16px}
+.eucgrp>.lbl{margin:0 0 6px}
+.eucgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(176px,1fr));gap:8px}
+.eucbtn{border:2px solid var(--line);background:var(--panel2);border-radius:10px;padding:8px;text-align:left;display:flex;flex-direction:column;gap:4px;box-shadow:0 2px 0 #000;min-width:0}
+.eucbtn:hover{border-color:var(--muted)}
+.eucbtn.on{border-color:var(--brass);background:#3a3020}
+.eucname{display:flex;align-items:baseline;justify-content:space-between;gap:6px}
+.eucname b{font-weight:700;font-size:12px}
+.eucname em{font-style:normal;font-family:var(--mono);font-size:10px;color:var(--brass);white-space:nowrap}
+.eucbtn small{color:var(--muted);font-size:10px;line-height:1.3}
+.eucspark{display:flex;gap:2px;margin-top:2px}
+.eucspark i{height:7px;flex:1;border-radius:2px;background:var(--well);border:1px solid var(--line);min-width:2px}
+.eucspark i.on{background:var(--brass);border-color:var(--brass)}
+.eucstrip{display:flex;gap:3px;align-items:center;overflow-x:auto;background:var(--well);border:2px solid var(--line);border-radius:10px;padding:12px 10px;min-height:54px}
+.eucstep{flex:0 0 18px;height:28px;border-radius:4px;border:1px solid #352f29;background:var(--panel2);display:grid;place-items:center;font-family:var(--mono);font-size:11px;color:var(--bg);font-weight:700}
+.eucstep.on{background:var(--brass);border-color:var(--brass)}
+.eucstep.beat{margin-left:4px}
+.eucstep.beat:first-child{margin-left:0}
+#eucMeta{font-family:var(--mono);font-size:11px;color:var(--muted);line-height:1.5;margin-top:8px}
+#eucRot{width:100%;accent-color:var(--brass)}
+#eucRotO{font-family:var(--mono);font-size:12px;color:var(--brass)}
+.eucrow{display:flex;gap:10px;flex-wrap:wrap;align-items:flex-end;margin-top:8px}
+.eucrow .field{min-width:150px}
+
 /* ---------- baterista ---------- */
 .stage{image-rendering:pixelated;image-rendering:crisp-edges;width:100%;max-width:432px;border-radius:8px;border:2px solid #000;display:block;background:#141224}
 .stage.mini{max-width:192px}
@@ -227,6 +252,7 @@ table.grid{border-collapse:separate;border-spacing:0}
   </div>
   <nav id="tabs">
     <button data-tab="padrao" class="on">Padrão</button>
+    <button data-tab="euclidiano">Euclidiano</button>
     <button data-tab="baterista">Baterista</button>
     <button data-tab="humanizar">Humanizar</button>
     <button data-tab="sono">Pedaleira</button>
@@ -242,7 +268,7 @@ table.grid{border-collapse:separate;border-spacing:0}
   <div class="row" style="justify-content:space-between;align-items:flex-start">
   <div class="row">
     <div class="field"><label for="beats">Tempos por compasso</label>
-      <select id="beats"><option>2</option><option>3</option><option selected>4</option><option>5</option><option>6</option><option>7</option></select></div>
+      <select id="beats"><option>2</option><option>3</option><option selected>4</option><option>5</option><option>6</option><option>7</option><option>8</option><option>9</option><option>10</option><option>11</option><option>12</option></select></div>
     <div class="field"><label for="sub">Subdivisão</label>
       <select id="sub"><option value="4" selected>Semicolcheias (4)</option><option value="3">Tercinas (3)</option><option value="2">Colcheias (2)</option></select></div>
     <div class="field"><label for="gbars">Compassos no padrão</label>
@@ -283,6 +309,28 @@ table.grid{border-collapse:separate;border-spacing:0}
 
   <div class="gridbox"><div id="grid"></div></div>
   <p class="legend">x normal · &gt; acento · g ghost note · F flam · D drag (ruff) · z buzz roll (nas escovas e no Clube de jazz usa a amostra real: varrimento ou buzz). Tocar de novo com a mesma ferramenta apaga.</p>
+</section>
+
+<!-- EUCLIDIANO -->
+<section id="euclidiano">
+  <div class="cols2" style="margin-top:0">
+    <div class="panel">
+      <h3>Formas típicas<small>Ritmos euclidianos E(k,n) que aparecem em tradições de todo o mundo. Escolhe uma forma; podes rodar o padrão e aplicá-lo à grelha na peça que quiseres.</small></h3>
+      <div id="eucList"></div>
+    </div>
+    <div class="panel">
+      <h3 id="eucTitle">…</h3>
+      <p class="note">Um ritmo euclidiano distribui k golpes o mais uniformemente possível por n passos. Cada forma define o compasso e o número de passos; depois podes editar tudo em Padrão.</p>
+      <div class="eucstrip" id="eucPreview" aria-hidden="true"></div>
+      <div id="eucMeta"></div>
+      <div class="field" style="margin-top:12px"><label for="eucRot">Rodar o padrão <output id="eucRotO"></output></label><input type="range" id="eucRot" min="0" max="7" value="0"></div>
+      <div class="eucrow">
+        <div class="field"><label for="eucLane">Peça</label><select id="eucLane"></select></div>
+        <label class="toggle" style="padding-bottom:8px"><input type="checkbox" id="eucKeep">Manter o resto da grelha</label>
+      </div>
+      <div class="row" style="margin-top:12px"><button class="btn primary" id="eucApply">Aplicar à grelha</button><span class="status" id="eucStatus"></span></div>
+    </div>
+  </div>
 </section>
 
 <!-- BATERISTA -->
@@ -552,6 +600,22 @@ const STYLES = {
   shoegaze:{n:'Shoegaze', bpm:96, swing:50, unit:16, beats:4, sub:4, kit:'shoegaze', p:{
     crash:'X-------------------------------', ride:'x-x-x-x-x-x-x-x-x-x-x-x-x-x-x-x-', kick:'x-----x---x-----x-----x---x--x--', snare:'--------X---------------X-----g-'}},
 };
+
+// ritmos euclidianos: compasso e forma típica; unit = passos da grelha por pulso
+const EUCLID=[
+  {meter:'4/4', name:'Tresillo', origin:'Cuba · habanera', beats:4, sub:2, gbars:1, k:3, n:8, unit:1, rot:0, lane:'kick'},
+  {meter:'4/4', name:'Cinquillo', origin:'Cuba · salsa', beats:4, sub:2, gbars:1, k:5, n:8, unit:1, rot:0, lane:'rim'},
+  {meter:'4/4', name:'Bossa nova', origin:'Brasil', beats:4, sub:4, gbars:1, k:5, n:16, unit:1, rot:6, lane:'rim'},
+  {meter:'4/4', name:'Sétima em 16', origin:'Brasil · Balcãs · África Ocidental', beats:4, sub:4, gbars:1, k:7, n:16, unit:1, rot:0, lane:'hhc'},
+  {meter:'5/4', name:'Cinco (3+2)', origin:'Jazz · Balcãs', beats:5, sub:2, gbars:1, k:2, n:5, unit:2, rot:2, lane:'kick'},
+  {meter:'6/8', name:'Dois em seis', origin:'Compasso composto', beats:2, sub:3, gbars:1, k:2, n:6, unit:1, rot:0, lane:'kick'},
+  {meter:'7/8', name:'Balkã (3+2+2)', origin:'Roménia · Balcãs', beats:7, sub:2, gbars:1, k:3, n:7, unit:2, rot:4, lane:'kick'},
+  {meter:'9/8', name:'Aksak', origin:'Turquia · Grécia', beats:3, sub:3, gbars:1, k:4, n:9, unit:1, rot:0, lane:'kick'},
+  {meter:'11/8', name:'Aksak turco', origin:'Turquia', beats:11, sub:2, gbars:1, k:5, n:11, unit:2, rot:0, lane:'kick'},
+  {meter:'12/8', name:'Sino da África Ocidental', origin:'Ashanti / Ewe', beats:4, sub:3, gbars:1, k:7, n:12, unit:1, rot:0, lane:'hhc'},
+  {meter:'12/8', name:'Columbia', origin:'Cuba · África Ocidental', beats:4, sub:3, gbars:1, k:5, n:12, unit:1, rot:3, lane:'rim'},
+];
+let eucSel=0, eucRot=0;
 
 // ---------- estado ----------
 const P_DEFAULT = {bpm:96, beats:4, sub:4, gbars:2, style:'rock', hand:'pattern', swing:50, swingUnit:16, feel:6, hTime:6, breath:20,
@@ -1226,6 +1290,58 @@ function applyStyle(key){
   Object.entries(st.p).forEach(([lane,str])=>{ for(let s=0;s<n;s++){ const ch=str[s%str.length]; grid[lane][s]= ch||'-'; } });
   syncControls(); renderGrid(); save(); rebuild();
 }
+// ---------- euclidiano: E(k,n) e portfolio de formas típicas ----------
+function eucPat(k,n,rot){
+  if(k<=0) return Array(n).fill(0);
+  if(k>=n) return Array(n).fill(1);
+  let a=Array.from({length:k},()=>[1]), b=Array.from({length:n-k},()=>[0]);
+  while(b.length>1){ const m=Math.min(a.length,b.length), na=[]; for(let i=0;i<m;i++) na.push(a[i].concat(b[i])); b=a.length>m?a.slice(m):b.slice(m); a=na; }
+  const p=a.concat(b).flat(), r=((rot%n)+n)%n;
+  return p.slice(r).concat(p.slice(0,r));
+}
+function eucGaps(pat){
+  const on=[]; pat.forEach((v,i)=>{ if(v) on.push(i); });
+  if(!on.length) return '—'; if(on.length===1) return String(pat.length);
+  return on.map((v,i)=>((on[(i+1)%on.length]-v+pat.length)%pat.length)||pat.length).join('+');
+}
+function eucGridPat(pr,rot){
+  const pat=eucPat(pr.k,pr.n,rot), spb=pr.beats*pr.sub, out=Array(spb).fill(false);
+  for(let p=0;p<pr.n;p++) if(pat[p]) out[p*pr.unit]=true;
+  return out;
+}
+function renderEucList(){
+  const gs=[]; EUCLID.forEach((pr,i)=>{ let g=gs.find(x=>x.meter===pr.meter); if(!g){ g={meter:pr.meter,items:[]}; gs.push(g); } g.items.push([pr,i]); });
+  $('eucList').innerHTML=gs.map(g=>`<div class="eucgrp"><span class="lbl">${g.meter}</span><div class="eucgrid">${g.items.map(([pr,i])=>{
+    const pat=eucPat(pr.k,pr.n,pr.rot);
+    return `<button class="eucbtn${i===eucSel?' on':''}" data-i="${i}" aria-pressed="${i===eucSel}"><span class="eucname"><b>${pr.name}</b><em>E(${pr.k},${pr.n})</em></span><small>${pr.origin} · ${eucGaps(pat)}</small><span class="eucspark">${pat.map(v=>`<i${v?' class="on"':''}></i>`).join('')}</span></button>`; }).join('')}</div></div>`).join('');
+}
+function renderEuc(){
+  const pr=EUCLID[eucSel], pat=eucPat(pr.k,pr.n,eucRot), spb=pr.beats*pr.sub;
+  $('eucTitle').innerHTML=`${pr.name}<small>${pr.origin} · ${pr.meter}</small>`;
+  $('eucRot').max=pr.n-1; $('eucRot').value=eucRot; $('eucRotO').textContent=eucRot+'/'+pr.n;
+  $('eucMeta').textContent=`E(${pr.k},${pr.n}) · ${eucGaps(pat)} · ${pr.beats} tempos × ${pr.sub} = ${spb} passos`;
+  $('eucPreview').innerHTML=eucGridPat(pr,eucRot).map((on,s)=>`<span class="eucstep${on?' on':''}${s%pr.sub===0?' beat':''}">${on?'x':''}</span>`).join('');
+}
+function eucSelect(i){
+  eucSel=Math.max(0,Math.min(EUCLID.length-1,i)); const pr=EUCLID[eucSel];
+  eucRot=pr.rot; $('eucLane').value=pr.lane||'kick'; $('eucStatus').textContent='';
+  renderEucList(); renderEuc();
+}
+const EUC_LANES=['kick','snare','rim','hhc','ride','hho','hhp','bell','crash','tomh','toml','tomf'];
+function eucInit(){ $('eucLane').innerHTML=EUC_LANES.map(l=>`<option value="${l}">${LANE[l].name}</option>`).join(''); eucSelect(0); }
+$('eucList').addEventListener('click',e=>{ const b=e.target.closest('.eucbtn'); if(b) eucSelect(+b.dataset.i); });
+$('eucRot').addEventListener('input',()=>{ eucRot=+$('eucRot').value; $('eucStatus').textContent=''; renderEuc(); });
+$('eucApply').addEventListener('click',()=>{
+  const pr=EUCLID[eucSel], lane=$('eucLane').value, keep=$('eucKeep').checked;
+  pushHist();
+  P.beats=pr.beats; P.sub=pr.sub; P.gbars=pr.gbars||1;
+  if(keep) resizeGrid(); else { grid=emptyGrid(); sticking=[]; }
+  const pat=eucPat(pr.k,pr.n,eucRot), spb=stepsPerBar(), total=steps();
+  grid[lane]=Array(total).fill('-');
+  for(let b=0;b<P.gbars;b++) for(let p=0;p<pr.n;p++) if(pat[p]) grid[lane][b*spb+p*pr.unit]='x';
+  syncControls(); renderGrid(); save(); rebuild();
+  $('eucStatus').textContent=`Aplicado: ${pr.name} em ${LANE[lane].name} · ${pr.meter} · ${total} passos.`;
+});
 function renderChars(){
   $('chars').innerHTML=Object.entries(STYLES).map(([k,st])=>`<button class="charbtn${P.style===k?' on':''}" role="radio" aria-checked="${P.style===k}" data-style="${k}"><canvas width="96" height="80"></canvas>${CHARS[k].name}<small>${st.n} · ${st.bpm} BPM</small></button>`).join('');
   document.querySelectorAll('.charbtn').forEach(b=>drawDrummer(b.querySelector('canvas'),CHARS[b.dataset.style],0.5,P.kit));
@@ -1676,7 +1792,7 @@ function load(){ try{ const o=JSON.parse(localStorage.getItem('baterista.v2')); 
 // ---------- arranque ----------
 mix=defaultMix();
 if(!load()){ grid=emptyGrid(); applyStyle('funk'); history=[]; }
-syncControls(); renderGrid(); renderMix(); updateRudStick();
+syncControls(); renderGrid(); renderMix(); updateRudStick(); eucInit();
 ['kitSel','kitSel2'].forEach(id=>$(id).addEventListener('change',()=>selectKit($(id).value,true)));
 loadSetups(); renderSetups(); renderChars(); requestAnimationFrame(stageLoop);
 initKits();
