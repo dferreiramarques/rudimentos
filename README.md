@@ -15,12 +15,14 @@ O fluxo está organizado em quatro passos — **Ritmo**, **Tocar**, **Som** e **
 - **Som**: **Kit** (19 kits + biblioteca de bombos e tarolas), **Mesa** (bateria vista de cima: clicas numa peça, ouves e afinas só essa; cada peça pode ser trocada por outro som ou por uma amostra própria) e **Pedaleira** (cada efeito é um pedal com interruptor e botões — sala, microfone de sala esmagado, compressor, fita, lo-fi — salas em cartões, peles, pratos, sub do bombo e saída) num só separador.
 - **Exportar**: resumo do take com avisos (grelha vazia, humanização desatualizada ou a 0%, ou tudo coerente), exportação `.zip` com WAV 44,1 kHz/24-bit, MIDI (mapa GM), projeto em JSON e ficheiros Magenta, e o cartão **Projeto** para exportar/importar o JSON à parte. A **Biblioteca** unifica os presets com quatro âmbitos: **Projeto** (tudo), **Ritmo** (métrica, compassos do padrão, grelha, stickings e gerador), **Tocar** (personagem, interpretação, forma, tempo e humanização, incluindo a calculada) e **Som** (kit, mesa e pedaleira).
 - **Loop perfeito**: opção no cartão "Exportar o take" que tira o prato final, renderiza o take mais 3 s de cauda e dobra essa cauda para o início, devolvendo um WAV com exatamente a duração do take (`sg.dur`) e o sufixo `_loop` no nome. O MIDI mantém a mesma duração (o end-of-track fica em `sg.dur`).
+- **MIDI por USB (Web MIDI)**: no cabeçalho, ao lado do metrónomo, o seletor de porta e o botão **MIDI** ligam um clock MIDI contínuo (24 pulsos por tempo, `F8`) no BPM atual, que acompanha o tempo em direto. Ao ligar, pede acesso ao Web MIDI e escolhe sozinho a porta cujo nome contém `volca` (ou a primeira saída); a porta escolhida fica guardada. O transporte envia Song Position Pointer 0 + Start (`FA`) alinhado com o início do take (depois da contagem, se estiver ligada) e Stop (`FC`) ao parar. Desligar o MIDI limpa os pulsos em fila e envia Stop. Sem Web MIDI, sem portas ou com permissão negada, o botão explica o que fazer no próprio cabeçalho.
 - **Magenta**: por predefinição o zip inclui `_magenta.mid` (um golpe por passo e peça, na grelha e sem apoiaturas) e `_notesequence.json` (NoteSequence de bateria com tempos, compassos e quantização; em compassos compostos, `sub=3`, usa `qpm = bpm × 1.5` e `stepsPerQuarter = 2`).
 
 ## Dados guardados e compatibilidade
 
 - `baterista.v2` (navegador): parâmetros, grelha, stickings, mesa e `humMix`. O modo de escuta e o gerador euclidiano viajam dentro de `P`. A humanização calculada não é guardada aqui.
 - `baterista.biblioteca` (navegador): biblioteca unificada com os âmbitos `projeto`, `ritmo`, `tocar` e `som`. Na primeira utilização da versão nova, os antigos `baterista.setups` são migrados para os âmbitos equivalentes sem alterar a chave antiga.
+- `baterista.midi` (navegador): id da porta de saída MIDI escolhida. O estado ligado/desligado do clock não é guardado (o Web MIDI precisa de um clique para ligar).
 - **Projeto JSON (versão 2)**: `{P, grid, sticking, mix, humMix, hum, setups, version: 2}`, onde `setups` é a biblioteca completa e `hum` é a humanização serializada. Ficheiros de projeto antigos continuam a abrir; a biblioteca é fundida por nome, ignorando duplicados, e os projetos sem `hum`/`humMix` ficam com os valores por defeito.
 - A versão anterior a este redesenho do fluxo está no tag `v1.0` (`git checkout v1.0` para voltar atrás).
 
@@ -32,6 +34,17 @@ Os kits são carregados por `fetch`, por isso a página precisa de um servidor (
 python3 -m http.server 8000
 # abrir http://localhost:8000
 ```
+
+## Sincronizar o volca sample 2 por USB
+
+O Web MIDI só existe no **Chrome** e no **Edge**, em `https` ou `localhost` (serve a página por `http://localhost:8000`, não por IP na rede local).
+
+1. Liga o volca sample 2 por USB e abre Rudimentos no Chrome/Edge. No Windows pode ser preciso o KORG USB-MIDI Driver; confirma que o volca aparece como dispositivo MIDI no sistema.
+2. No volca: desliga e volta a ligar com `FUNC` premido para entrar nas definições globais. **Passo 6** (`MIDI Clock Src`) = `Auto` (`CL.At`) e **passo 7** (`MIDI RX ShortMessage`) = `On` (`St.on`); guarda com `REC`.
+3. Em Rudimentos, clica em **MIDI** no cabeçalho. O seletor deve mostrar `volca sample 2` (podes trocar de porta à mão). O clock começa logo e o botão acende; o BPM do cabeçalho passa a mandar no tempo do volca.
+4. Ao premir Tocar em Rudimentos, o volca recebe Start e arranca do início do padrão; ao parar, recebe Stop. O clock continua a correr enquanto o MIDI estiver ligado, para o volca manter o tempo mesmo sem o transporte do Rudimentos.
+
+O clock é agendado com `timestamp` no `MIDIOutput.send` (150 ms de antecedência, renovado a cada 25 ms), por isso não sofre o jitter do temporizador da página. Se o separador ficar escondido muito tempo, o navegador pode atrasar os temporizadores e o clock ressincroniza quando voltares à página.
 
 ## GitHub Pages
 

@@ -41,6 +41,11 @@ h1 small{display:block;font-family:var(--body);font-size:11px;color:var(--muted)
 .pos{font-family:var(--mono);font-size:12px;color:var(--muted);min-width:96px;font-variant-numeric:tabular-nums}
 .chip{border:2px solid var(--line);background:var(--panel2);border-radius:999px;padding:6px 12px;font-size:12px}
 .chip.on{border-color:var(--brass);color:var(--brass)}
+.midi{display:flex;align-items:center;gap:4px;min-width:0}
+.midi select{max-width:170px;padding:5px 6px;font-size:11px}
+.midi .chip{padding:5px 10px;white-space:nowrap}
+.midistat{font-family:var(--mono);font-size:11px;color:var(--hot)}
+.midistat:empty{display:none}
 nav{display:flex;gap:4px;overflow-x:auto;max-width:1440px;margin:0 auto;padding:0 16px}
 nav button{border:2px solid var(--line);border-bottom:0;background:var(--panel2);padding:9px 14px 8px;font-family:var(--display);font-size:11px;letter-spacing:.06em;color:var(--muted);border-radius:8px 8px 0 0;white-space:nowrap}
 nav button.on{background:var(--brass);color:var(--bg);border-color:var(--brass)}
@@ -76,7 +81,7 @@ select{max-width:100%}
 .toggle input:checked{border-color:var(--brass)}
 .toggle input:checked::after{left:18px;background:var(--brass);box-shadow:0 0 8px var(--brass)}
 .bpm input::-webkit-outer-spin-button,.bpm input::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
-@media (max-width:560px){h1{font-size:18px;flex-basis:100%}h1 small{display:none}.transport{gap:8px;padding:8px 16px}.play{width:46px;height:46px;margin-left:auto}.pos{min-width:0;font-size:11px}}
+@media (max-width:560px){h1{font-size:18px;flex-basis:100%}h1 small{display:none}.transport{gap:8px;padding:8px 16px}.play{width:46px;height:46px;margin-left:auto}.pos{min-width:0;font-size:11px}.midi select{max-width:132px}}
 
 /* ---------- escolhas por palavras ---------- */
 .seg{display:flex;flex-wrap:wrap;gap:6px}
@@ -337,6 +342,11 @@ table.grid{border-collapse:separate;border-spacing:0}
       <button id="listenTake" type="button" data-listen="take" aria-pressed="true" title="Modo Take: ouve o take completo definido em Tocar — com interpretação, viradas, pratos e humanização. É o que sai em Exportar.">Take</button>
     </div>
     <button class="chip" id="clickBtn" aria-pressed="false">Metrónomo</button>
+    <div class="midi" role="group" aria-label="Clock MIDI por USB">
+      <select id="midiOut" aria-label="Porta de saída MIDI" title="Porta de saída MIDI (USB). Clica em MIDI para ligar o clock e listar as portas."><option value="">Porta MIDI</option></select>
+      <button class="chip" id="midiBtn" type="button" aria-pressed="false" title="Ligar o clock MIDI (24 pulsos por tempo) para sincronizar aparelhos como o volca sample 2. O transporte envia Start e Stop.">MIDI</button>
+      <span class="midistat" id="midiStat" role="status" aria-live="polite"></span>
+    </div>
     <button class="play" id="play" aria-label="Tocar"><svg viewBox="0 0 24 24" id="playIcon"><path d="M7 4v16l13-8z"/></svg></button>
   </div>
   <nav id="tabs" aria-label="Etapas">
@@ -1339,11 +1349,12 @@ async function start(){
   let t0=ctx.currentTime+0.12;
   if(P.countIn){ const bd=60/P.bpm; for(let i=0;i<P.beats;i++){ playHit(G,{t:t0+i*bd,lane:'rim',v:i===0?0.9:0.7},liveR); visHit(t0+i*bd,'rim'); } t0+=P.beats*bd; }
   startT=t0; clickNext=startT; playing=true;
+  if(MIDI.on) midiStartAt(Math.max(0,(t0-ctx.currentTime)*1000)+4);
   timer=setInterval(schedule,25); schedule();
   $('play').classList.add('on'); $('play').setAttribute('aria-label','Parar'); $('playIcon').innerHTML='<path d="M6 6h12v12H6z"/>';
   draw();
 }
-function stop(){ playing=false; clearInterval(timer); cancelAnimationFrame(raf); if(G){ Object.values(G.wash).forEach(w=>{try{w.src.stop();}catch(e){}}); try{G.ns.stop();}catch(e){} G.out.disconnect(); G=null; }
+function stop(){ playing=false; if(MIDI.on) midiStopMsg(); clearInterval(timer); cancelAnimationFrame(raf); if(G){ Object.values(G.wash).forEach(w=>{try{w.src.stop();}catch(e){}}); try{G.ns.stop();}catch(e){} G.out.disconnect(); G=null; }
   $('play').classList.remove('on'); $('play').setAttribute('aria-label','Tocar'); $('playIcon').innerHTML='<path d="M7 4v16l13-8z"/>';
   document.querySelectorAll('.cell.ph').forEach(c=>c.classList.remove('ph')); document.querySelectorAll('.tlbar.now').forEach(c=>c.classList.remove('now')); lastPh=-1; $('pos').textContent='compasso –'; }
 function draw(){
@@ -1359,6 +1370,138 @@ function draw(){
     }
   }
   raf=requestAnimationFrame(draw);
+}
+
+// ---------- MIDI por USB: clock, start e stop (volca sample 2 e afins) ----------
+// Web MIDI: Chrome/Edge, em https ou localhost. Clock = 24 pulsos por tempo (F8),
+// agendados com timestamp para o relógio do sistema; Start (FA) e Stop (FC) seguem o transporte.
+const MIDI_KEY='baterista.midi';
+const MIDI={access:null, out:null, on:false, timer:null, next:0, busy:false, id:'', err:''};
+try{ const s=JSON.parse(localStorage.getItem(MIDI_KEY)||'{}'); if(s&&typeof s.port==='string') MIDI.id=s.port; }catch(e){}
+function midiSave(){ try{ localStorage.setItem(MIDI_KEY,JSON.stringify({port:MIDI.id})); }catch(e){} }
+function midiMsg(t){ const el=$('midiStat'); if(el) el.textContent=t||''; }
+function midiOuts(){ return MIDI.access?[...MIDI.access.outputs.values()].filter(p=>p.state!=='disconnected'):[]; }
+function midiPort(){ return midiOuts().find(p=>p.id===MIDI.id)||null; }
+function midiPorts(){
+  const sel=$('midiOut'); if(!sel) return;
+  const outs=midiOuts(); sel.innerHTML='';
+  const add=(v,txt)=>{ const o=document.createElement('option'); o.value=v; o.textContent=txt; sel.appendChild(o); };
+  if(!MIDI.access){ add('','Porta MIDI'); sel.title='Porta de saída MIDI (USB). Clica em MIDI para ligar o clock e listar as portas.'; return; }
+  if(!outs.length){ add('','Sem saída MIDI'); sel.value=''; sel.title='Nenhuma saída MIDI encontrada. Liga o aparelho por USB e confirma que aparece como dispositivo MIDI no sistema.'; return; }
+  let pick=outs.find(p=>p.id===MIDI.id);
+  if(!pick && !MIDI.id){ pick=outs.find(p=>/volca/i.test(p.name||''))||outs[0]; MIDI.id=pick.id; midiSave(); }
+  add('', pick?'Porta MIDI':'Sem saída MIDI');
+  outs.slice().sort((a,b)=>(/volca/i.test(b.name||'')?1:0)-(/volca/i.test(a.name||'')?1:0)).forEach(p=>add(p.id,p.name||p.id));
+  sel.value=pick?pick.id:'';
+  sel.title='Porta de saída MIDI (USB). O volca sample 2 aparece como "volca sample".';
+}
+function midiTick(){
+  const out=MIDI.out; if(!MIDI.on||!out) return;
+  const now=performance.now(), ahead=now+150, iv=60000/(P.bpm*24);
+  if(MIDI.next<now-60) MIDI.next=now+2;   // ficou para trás (separador escondido): retoma sem rajada
+  try{ while(MIDI.next<ahead){ out.send([0xF8],MIDI.next); MIDI.next+=iv; } }
+  catch(e){ midiFail(e); }
+}
+function midiStartAt(delayMs){
+  if(!MIDI.on||!MIDI.out) return;
+  const ts=performance.now()+Math.max(0,delayMs||0);
+  try{ MIDI.out.send([0xF2,0,0],ts); MIDI.out.send([0xFA],ts); }catch(e){ midiFail(e); }
+}
+function midiStopMsg(){ if(!MIDI.on||!MIDI.out) return; try{ MIDI.out.send([0xFC]); }catch(e){ midiFail(e); } }
+function midiFail(e){
+  clearInterval(MIDI.timer); MIDI.timer=null;
+  const out=MIDI.out; MIDI.on=false; MIDI.out=null;
+  try{ if(out&&out.clear) out.clear(); }catch(_){}
+  MIDI.err='Falha ao enviar para a porta MIDI'+((e&&e.message)?': '+e.message:'')+'. Confirma o cabo USB e volta a ligar o MIDI.';
+  midiMsg('erro MIDI');
+  syncMidiBtn();
+}
+function syncMidiBtn(){
+  const b=$('midiBtn'); if(!b) return;
+  b.classList.toggle('on',MIDI.on); b.setAttribute('aria-pressed',MIDI.on?'true':'false');
+  if(!navigator.requestMIDIAccess) return;
+  if(MIDI.err){ b.title=MIDI.err; return; }
+  const name=MIDI.out?(MIDI.out.name||MIDI.id):'';
+  b.title=MIDI.on
+    ? `Clock MIDI ligado${name?' para '+name:''} (24 pulsos por tempo). Clica para desligar.`
+    : `Ligar o clock MIDI (24 pulsos por tempo) para sincronizar aparelhos como o volca sample 2. O transporte envia Start e Stop.`;
+}
+function midiUnsupported(){
+  const b=$('midiBtn'), sel=$('midiOut');
+  const t='Este navegador não tem Web MIDI. Usa o Chrome ou o Edge, em https ou localhost.';
+  if(b){ b.disabled=true; b.title=t; }
+  if(sel){ sel.innerHTML='<option value="">Sem Web MIDI</option>'; sel.disabled=true; sel.title=t; }
+}
+async function midiInit(){
+  if(MIDI.access){ midiPorts(); return true; }
+  if(!navigator.requestMIDIAccess){ midiUnsupported(); return false; }
+  if(MIDI.busy) return false;
+  MIDI.busy=true; midiMsg('a ligar MIDI…');
+  try{
+    MIDI.access=await navigator.requestMIDIAccess({sysex:false});
+    MIDI.access.onstatechange=midiState; MIDI.err='';
+    midiMsg(''); midiPorts(); return true;
+  }catch(e){
+    midiMsg('MIDI bloqueado');
+    const b=$('midiBtn'); if(b) b.title='O navegador bloqueou o MIDI. Permite o acesso a dispositivos MIDI nas definições do site e tenta outra vez.';
+    return false;
+  }finally{ MIDI.busy=false; }
+}
+function midiOn(){
+  return midiInit().then(ok=>{
+    if(!ok) return;
+    let out=midiPort();
+    if(!out){ const pick=midiOuts().find(p=>/volca/i.test(p.name||''))||midiOuts()[0]; if(pick){ MIDI.id=pick.id; midiSave(); midiPorts(); out=pick; } }
+    if(!out){ midiMsg('sem saída MIDI'); syncMidiBtn(); return; }
+    MIDI.err=''; MIDI.out=out; MIDI.on=true; MIDI.next=performance.now()+4;
+    clearInterval(MIDI.timer); midiTick(); MIDI.timer=setInterval(midiTick,25);
+    midiMsg(''); syncMidiBtn();
+    if(playing) midiStartAt(Math.max(0,(startT-ctx.currentTime)*1000));
+  });
+}
+function midiOff(quiet){
+  clearInterval(MIDI.timer); MIDI.timer=null;
+  const out=MIDI.out, was=MIDI.on; MIDI.on=false; MIDI.out=null;
+  if(out){ try{ if(out.clear) out.clear(); if(!quiet) out.send([0xFC]); }catch(e){} }
+  if(was){ midiMsg(''); syncMidiBtn(); }
+  return was;
+}
+function midiSwitch(){
+  const old=MIDI.out;
+  if(old){ try{ if(old.clear) old.clear(); old.send([0xFC]); }catch(e){} }
+  const out=midiPort();
+  if(!out){ midiOff(); midiMsg('sem saída MIDI'); syncMidiBtn(); return; }
+  MIDI.err=''; MIDI.out=out; MIDI.next=performance.now()+4; midiTick();
+  if(playing) midiStartAt(Math.max(0,(startT-ctx.currentTime)*1000));
+}
+function midiState(){
+  if(!MIDI.access) return;
+  midiPorts();
+  const n=midiOuts().length;
+  if(MIDI.on){
+    const out=midiPort();
+    if(out){ MIDI.out=out; midiMsg(''); }
+    else { clearInterval(MIDI.timer); MIDI.timer=null; const old=MIDI.out; MIDI.on=false; MIDI.out=null; try{ if(old&&old.clear) old.clear(); }catch(e){} midiMsg('porta MIDI desligada'); }
+  } else {
+    if(!n) midiMsg('sem saída MIDI');
+    else if(['sem saída MIDI','porta MIDI desligada'].includes($('midiStat').textContent)) midiMsg('');
+  }
+  syncMidiBtn();
+}
+function initMidi(){
+  const b=$('midiBtn'), sel=$('midiOut'); if(!b||!sel) return;
+  if(!navigator.requestMIDIAccess){ midiUnsupported(); return; }
+  b.addEventListener('click',()=>{ MIDI.on?midiOff():midiOn(); });
+  sel.addEventListener('change',()=>{
+    MIDI.id=sel.value||''; midiSave();
+    if(!MIDI.on) return;
+    if(!MIDI.id){ midiOff(); midiMsg('sem porta MIDI'); syncMidiBtn(); return; }
+    midiSwitch(); syncMidiBtn();
+  });
+  const list=()=>{ if(!MIDI.access) midiInit(); };
+  sel.addEventListener('pointerdown',list); sel.addEventListener('focus',list);
+  addEventListener('pagehide',()=>{ if(MIDI.on&&MIDI.out){ try{ if(MIDI.out.clear) MIDI.out.clear(); MIDI.out.send([0xFC]); }catch(e){} } });
+  syncMidiBtn();
 }
 
 // ---------- UI: grelha ----------
@@ -2312,6 +2455,7 @@ syncControls(); renderGrid(); renderMix(); updateRudStick(); eucInit();
 renderGrooves(); renderChars(); renderBib(); showTab(currentTab());
 requestAnimationFrame(stageLoop);
 refreshUI();
+initMidi();
 initKits();
 </script>
 <p style="margin:24px auto;padding:0 16px;text-align:center;font-size:13px;opacity:.75"><a href="privacy.html" data-privacy-link style="color:inherit">Privacidade</a></p>
