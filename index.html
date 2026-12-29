@@ -57,7 +57,7 @@ select,input[type=number],input[type=text]{background:var(--well);border:2px sol
 .panel,.card{background:var(--panel);border:2px solid var(--line);border-radius:14px;padding:16px;box-shadow:0 4px 0 #0c0a09}
 .card{display:flex;flex-direction:column;gap:12px}
 .panel h3,.card h3{margin:0 0 4px;font-family:var(--display);font-weight:400;letter-spacing:.06em;font-size:14px;color:var(--brass)}
-.panel h3 small,.card h3 small{display:block;font-family:var(--body);font-size:11px;color:var(--muted);letter-spacing:0;margin-top:4px;line-height:1.4}
+.panel h3 small,.card h3 small,.drawer h3 small{display:block;font-family:var(--body);font-size:11px;color:var(--muted);letter-spacing:0;margin-top:4px;line-height:1.4}
 .cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}
 .cols2{display:grid;grid-template-columns:1.1fr 1fr;gap:16px;margin-top:16px}
 @media (max-width:820px){.cols2{grid-template-columns:1fr}}
@@ -228,122 +228,239 @@ table.grid{border-collapse:separate;border-spacing:0}
 .charbtn.on{border-color:var(--brass);background:#3a3020}
 .charbtn small{color:var(--muted);font-size:10px}
 .charbtn:hover canvas{transform:translateY(-2px)}
-.setups{display:flex;justify-content:flex-end;margin-bottom:10px}
-.setups details{position:relative}
-.setups summary{list-style:none;cursor:pointer;border:2px solid var(--line);background:var(--panel2);border-radius:999px;padding:5px 12px;font-size:12px}
-.setups summary::-webkit-details-marker{display:none}
-.setups details[open] summary{border-color:var(--brass);color:var(--brass)}
-.setups .subar{position:absolute;right:0;top:calc(100% + 6px);z-index:4;display:flex;gap:6px;flex-wrap:wrap;align-items:center;background:var(--panel);border:2px solid var(--brass);border-radius:12px;padding:10px;width:min(560px,92vw);box-shadow:0 6px 0 #000}
-.setups select{min-width:150px;flex:1}
-.setups input{width:140px}
-.setups .ok{font-size:11px;color:var(--brass);flex-basis:100%}
+/* ---------- transporte: ouvir padrão / take ---------- */
+.listen{display:flex;align-items:center;gap:3px;background:var(--well);border:2px solid var(--line);border-radius:8px;padding:2px 4px}
+.listen .lb{font-size:10px;color:var(--muted);padding:0 3px}
+.listen button{border:2px solid transparent;background:transparent;border-radius:6px;padding:4px 8px;font-size:11px;color:var(--muted);white-space:nowrap}
+.listen button.on{background:var(--brass);color:var(--bg);border-color:var(--brass);font-weight:700}
+.listen button:hover:not(.on){border-color:var(--line);color:var(--ink)}
+
+/* ---------- barra de estado global ---------- */
+.statusbar{max-width:1440px;margin:0 auto;padding:6px 16px 8px;display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+.statusbar .hist{display:flex;gap:4px}
+.sbtn{border:2px solid var(--line);background:var(--panel2);border-radius:8px;padding:4px 9px;font-size:11px;box-shadow:0 2px 0 #000;white-space:nowrap}
+.sbtn:active{transform:translateY(1px);box-shadow:none}
+.sbtn:disabled{opacity:.35;box-shadow:none;cursor:default;transform:none}
+.schip{border:2px solid var(--line);background:var(--well);border-radius:999px;padding:4px 10px;font-size:11px;color:var(--muted);white-space:nowrap;font-family:var(--mono)}
+.schip b{color:var(--ink);font-weight:700}
+.schip:hover{border-color:var(--muted)}
+.schip.on{border-color:var(--brass);color:var(--brass)}
+.schip.on b{color:var(--brass)}
+.schip.warn{border-color:var(--hot);color:var(--hot)}
+.schip.warn b{color:var(--hot)}
+
+/* ---------- cabeçalho de etapa e drawers ---------- */
+.stagehead{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin:0 0 12px}
+.stagehead h2{font-family:var(--display);font-weight:400;font-size:18px;letter-spacing:.05em;margin:0;color:var(--brass)}
+.stagehead span{font-size:12px;color:var(--muted)}
+.drawer{background:var(--panel);border:2px solid var(--line);border-radius:14px;box-shadow:0 4px 0 #0c0a09;padding:0 14px 14px}
+.drawer>summary{cursor:pointer;list-style:none;padding:12px 0;font-family:var(--display);font-size:13px;letter-spacing:.05em;color:var(--brass);display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
+.drawer>summary::-webkit-details-marker{display:none}
+.drawer>summary::before{content:"▸";color:var(--muted);font-family:var(--body)}
+.drawer[open]>summary::before{content:"▾"}
+.drawer>summary small{font-family:var(--body);font-size:11px;color:var(--muted);letter-spacing:0;font-weight:400}
+.drawer+.drawer{margin-top:12px}
+.ritmo-main{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(320px,1fr);gap:16px;align-items:start;margin-top:12px}
+@media (max-width:1050px){.ritmo-main{grid-template-columns:1fr}}
+.ritmo-editor,.ritmo-src{min-width:0}
+.ritmo-src .eucgrid{grid-template-columns:repeat(auto-fill,minmax(146px,1fr))}
+.eucsel{margin-top:12px;padding-top:12px;border-top:2px dashed var(--line)}
+.grovgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(146px,1fr));gap:8px}
+.grovbtn{border:2px solid var(--line);background:var(--panel2);border-radius:10px;padding:8px;text-align:left;display:flex;flex-direction:column;gap:4px;box-shadow:0 2px 0 #000;min-width:0}
+.grovbtn:hover{border-color:var(--muted)}
+.grovbtn small{color:var(--muted);font-size:10px;line-height:1.3}
+
+/* ---------- chip do gerador euclidiano ---------- */
+.genchip{display:inline-flex;align-items:center;gap:8px;flex-wrap:wrap;background:#2b2415;border:2px solid var(--brass);border-radius:999px;padding:4px 10px;font-size:12px;color:var(--brass);margin-top:10px}
+.genchip .dot{width:8px;height:8px;border-radius:50%;background:var(--brass);box-shadow:0 0 8px var(--brass)}
+.genchip button{border:1px solid var(--line);background:var(--panel2);border-radius:6px;padding:1px 7px;font-size:12px;color:var(--ink);box-shadow:none}
+.genchip output{font-family:var(--mono);font-size:11px}
+.genchip .x{border-radius:50%;width:22px;height:22px;padding:0;line-height:1}
+
+/* ---------- pré-visualização euclidiana sobre a grelha ---------- */
+.cell.pvhit{outline:2px dashed var(--hot);outline-offset:-2px}
+.cell.pvhit[data-v="-"]::after{content:"";width:6px;height:6px;border-radius:50%;background:var(--hot);box-shadow:0 0 6px var(--hot)}
+
+/* ---------- resumo, linha do tempo e avisos ---------- */
+.sumchips{display:flex;flex-wrap:wrap;gap:8px}
+.sumitem{background:var(--well);border:2px solid var(--line);border-radius:10px;padding:6px 10px;display:flex;flex-direction:column;gap:2px;min-width:92px}
+.sumitem small{font-size:10px;color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
+.sumitem b{font-size:12px;color:var(--ink);font-weight:700}
+.sumitem.hot{border-color:var(--brass)}
+.sumitem.hot b{color:var(--brass)}
+.timeline{display:flex;gap:3px;overflow-x:auto;padding:6px 2px;background:var(--well);border:2px solid var(--line);border-radius:10px;min-height:44px}
+.tlbar{flex:1 0 12px;min-width:12px;height:26px;border-radius:4px;border:1px solid var(--line);background:var(--panel2);font-size:9px;font-family:var(--mono);color:var(--muted);display:grid;place-items:center;padding:0 2px}
+.tlbar.start{background:#3b342c;color:var(--ink)}
+.tlbar.fill{background:#4a2a20;border-color:var(--hot);color:var(--hot)}
+.tlbar.end{background:var(--brass);color:var(--bg);border-color:var(--brass)}
+.tlbar.now{outline:2px solid var(--hot);outline-offset:1px}
+.warnbox{display:flex;flex-direction:column;gap:4px;font-size:12px;line-height:1.45}
+.warnbox .okitem{color:var(--muted)}
+.warnbox .warnitem{color:var(--hot)}
+
+/* ---------- humanização contextual ---------- */
+.humElig{font-size:12px;font-weight:700}
+.humElig.ok{color:var(--brass)}
+.humElig.bad{color:var(--hot)}
+#humState{font-size:12px;color:var(--muted);line-height:1.45}
+#humCard.ineligible{border-style:dashed}
+#humanizeOff:disabled{opacity:.4;cursor:default}
+
+/* ---------- biblioteca unificada ---------- */
+.bibgrid{display:flex;flex-direction:column;gap:12px;margin-top:10px}
+.bibrow{display:flex;gap:8px;flex-wrap:wrap;align-items:flex-end}
+.bibrow .field{flex:1;min-width:180px}
+.bibrow select{width:100%}
+.bibrow input[type=text]{width:100%}
+#bibContents{min-height:34px}
+#bibName{width:100%}
+@media (max-width:560px){
+  .statusbar{flex-wrap:nowrap;overflow-x:auto;padding:6px 12px 8px;scrollbar-width:none}
+  .statusbar::-webkit-scrollbar{display:none}
+  .listen .lb{display:none}
+  .listen button{padding:4px 6px}
+  .sumitem{min-width:78px}
+}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style>
 </head>
 <body>
 <header>
   <div class="transport">
-    <h1>Rudimentos<small>esboça uma bateria, ouve um baterista, exporta</small></h1>
+    <h1>Rudimentos<small>esboça um ritmo, ouve um take, exporta</small></h1>
     <span class="pos" id="pos">compasso –</span>
     <div class="bpm"><button id="bpmDown" aria-label="Baixar tempo">−</button><input id="bpm" type="number" min="40" max="240" value="96" aria-label="Tempo em BPM"><span>BPM</span><button id="bpmUp" aria-label="Subir tempo">+</button></div>
     <select id="kitSel" aria-label="Kit de bateria" style="max-width:200px"></select>
+    <div class="listen" role="group" aria-label="O que ouvir no transporte">
+      <span class="lb" title="Escolhe o que o transporte ouve: só a grelha escrita (Padrão) ou o take completo (Take)">Ouvir</span>
+      <button id="listenPat" type="button" data-listen="padrao" aria-pressed="false" title="Modo Padrão: ouve só a grelha escrita de Ritmo, em loop e em passos direitos — sem viradas, pratos, variação nem humanização. Não altera a exportação.">Padrão</button>
+      <button id="listenTake" type="button" data-listen="take" aria-pressed="true" title="Modo Take: ouve o take completo definido em Tocar — com interpretação, viradas, pratos e humanização. É o que sai em Exportar.">Take</button>
+    </div>
     <button class="chip" id="clickBtn" aria-pressed="false">Metrónomo</button>
     <button class="play" id="play" aria-label="Tocar"><svg viewBox="0 0 24 24" id="playIcon"><path d="M7 4v16l13-8z"/></svg></button>
   </div>
-  <nav id="tabs">
-    <button data-tab="padrao" class="on">Padrão</button>
-    <button data-tab="euclidiano">Euclidiano</button>
-    <button data-tab="baterista">Baterista</button>
-    <button data-tab="humanizar">Humanizar</button>
-    <button data-tab="sono">Pedaleira</button>
-    <button data-tab="kit">Kit</button>
+  <nav id="tabs" aria-label="Etapas">
+    <button data-tab="ritmo" class="on">Ritmo</button>
+    <button data-tab="tocar">Tocar</button>
+    <button data-tab="som">Som</button>
     <button data-tab="exportar">Exportar</button>
   </nav>
+  <div class="statusbar" id="statusbar" aria-label="Estado do projeto">
+    <div class="hist">
+      <button class="sbtn" id="undo" type="button" title="Desfazer (Ctrl+Z)" disabled>↶ Desfazer</button>
+      <button class="sbtn" id="redo" type="button" title="Refazer (Ctrl+Shift+Z)" disabled>↷ Refazer</button>
+    </div>
+    <button class="schip" data-goto="ritmo" id="chipRitmo" type="button">Ritmo</button>
+    <button class="schip" data-goto="tocar" id="chipTocar" type="button">Tocar</button>
+    <button class="schip" data-goto="tocar" id="chipHum" type="button">Humanização</button>
+    <button class="schip" data-goto="som" id="chipSom" type="button">Som</button>
+    <button class="schip" data-goto="exportar" id="chipTake" type="button">Take</button>
+  </div>
 </header>
 
 <div class="wrap">
-<!-- PADRÃO -->
-<section id="padrao" class="on">
-  <div class="setups" data-tab="padrao"></div>
-  <div class="row" style="justify-content:space-between;align-items:flex-start">
-  <div class="row">
-    <div class="field"><label for="beats">Tempos por compasso</label>
-      <select id="beats"><option>2</option><option>3</option><option selected>4</option><option>5</option><option>6</option><option>7</option><option>8</option><option>9</option><option>10</option><option>11</option><option>12</option></select></div>
-    <div class="field"><label for="sub">Subdivisão</label>
-      <select id="sub"><option value="4" selected>Semicolcheias (4)</option><option value="3">Tercinas (3)</option><option value="2">Colcheias (2)</option></select></div>
-    <div class="field"><label for="gbars">Compassos no padrão</label>
-      <select id="gbars"><option>1</option><option selected>2</option><option>4</option></select></div>
-    <button class="btn" id="undo">Desfazer</button>
-    <button class="btn" id="clear">Limpar</button>
-  </div>
-  <canvas class="stage mini" width="192" height="160" aria-label="Baterista em pixel art"></canvas>
-  </div>
-
-  <div class="tools" id="tools" role="toolbar" aria-label="Ferramenta de pintura">
-    <button class="tool on" data-tool="x"><i style="background:#d9d0c2;color:#191614">x</i>Normal</button>
-    <button class="tool" data-tool="X"><i style="background:#efe7da;color:#191614;box-shadow:inset 0 0 0 2px #f0c24a">&gt;</i>Acento</button>
-    <button class="tool" data-tool="g"><i style="border:1px solid #8a8072">g</i>Ghost</button>
-    <button class="tool" data-tool="f"><i style="background:#e2674b;color:#191614">F</i>Flam</button>
-    <button class="tool" data-tool="d"><i style="background:#c27c3a;color:#191614">D</i>Drag</button>
-    <button class="tool" data-tool="z"><i style="background:repeating-linear-gradient(90deg,#d9d0c2 0 3px,#2c2722 3px 5px)">z</i>Buzz</button>
-    <button class="tool" data-tool="R"><i style="color:#f0c24a">RL</i>Rudimento</button>
-    <button class="tool" data-tool="-"><i>·</i>Apagar</button>
-  </div>
-
-  <div class="rud" id="rudBox">
-    <div class="row">
-      <div class="field"><label for="rudSel">Rudimento</label><select id="rudSel"></select></div>
-      <div class="field"><label for="orch">Orquestração</label>
-        <select id="orch">
-          <option value="snare">Só caixa</option>
-          <option value="kit">R caixa · L timbalão</option>
-          <option value="down">Descida pelos timbalões</option>
-          <option value="hands">R hi-hat · L caixa (groove linear)</option>
-          <option value="linear">R caixa · L bombo</option>
-        </select></div>
-      <div class="field"><label for="rudRep">Repetir</label>
-        <select id="rudRep"><option value="1">1 vez</option><option value="2">2 vezes</option><option value="4">4 vezes</option><option value="0">até ao fim do compasso</option></select></div>
-    </div>
-    <p>Mãos: <span class="stick" id="rudStick"></span>. Toca numa célula de qualquer linha para carimbar a partir desse passo.</p>
-  </div>
-
-  <div class="gridbox"><div id="grid"></div></div>
-  <p class="legend">x normal · &gt; acento · g ghost note · F flam · D drag (ruff) · z buzz roll (nas escovas e no Clube de jazz usa a amostra real: varrimento ou buzz). Tocar de novo com a mesma ferramenta apaga.</p>
-</section>
-
-<!-- EUCLIDIANO -->
-<section id="euclidiano">
-  <div class="cols2" style="margin-top:0">
-    <div class="panel">
-      <h3>Formas típicas<small>Ritmos euclidianos E(k,n) que aparecem em tradições de todo o mundo. Escolhe uma forma; podes rodar o padrão e aplicá-lo à grelha na peça que quiseres.</small></h3>
-      <div id="eucList"></div>
-    </div>
-    <div class="panel">
-      <h3 id="eucTitle">…</h3>
-      <p class="note">Um ritmo euclidiano distribui k golpes o mais uniformemente possível por n passos. Cada forma define o compasso e o número de passos; depois podes editar tudo em Padrão.</p>
-      <div class="eucstrip" id="eucPreview" aria-hidden="true"></div>
-      <div id="eucMeta"></div>
-      <div class="field" style="margin-top:12px"><label for="eucRot">Rodar o padrão <output id="eucRotO"></output></label><input type="range" id="eucRot" min="0" max="7" value="0"></div>
-      <div class="eucrow">
-        <div class="field"><label for="eucLane">Peça</label><select id="eucLane"></select></div>
-        <label class="toggle" style="padding-bottom:8px"><input type="checkbox" id="eucKeep">Manter o resto da grelha</label>
-      </div>
-      <div class="row" style="margin-top:12px"><button class="btn primary" id="eucApply">Aplicar à grelha</button><span class="status" id="eucStatus"></span></div>
-    </div>
-  </div>
-</section>
-
-<!-- BATERISTA -->
-<section id="baterista">
-  <div class="setups" data-tab="baterista"></div>
+<!-- RITMO -->
+<section id="ritmo" class="on">
+  <div class="stagehead"><h2>Ritmo</h2><span>O padrão escrito: edita a grelha ou gera-a a partir de uma forma euclidiana ou de um groove de baterista.</span></div>
   <div class="panel">
+    <div class="row" style="justify-content:space-between;align-items:flex-end">
+      <div class="row">
+        <div class="field"><label for="beats">Tempos por compasso</label>
+          <select id="beats"><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option><option>8</option><option>9</option><option>10</option><option>11</option><option>12</option></select></div>
+        <div class="field"><label for="sub">Subdivisão</label>
+          <select id="sub"><option value="4">Semicolcheias (4)</option><option value="3">Tercinas (3)</option><option value="2">Colcheias (2)</option></select></div>
+        <div class="field"><label for="gbars">Compassos no padrão</label>
+          <select id="gbars"><option>1</option><option>2</option><option>4</option></select></div>
+        <button class="btn" id="clear" type="button">Limpar</button>
+        <button class="btn" id="playPat" type="button" title="Toca só a grelha escrita de Ritmo, em loop e em passos direitos, e passa o transporte para o modo Padrão.">▶ Ouvir padrão</button>
+      </div>
+    </div>
+    <div id="genChip" class="genchip" hidden></div>
+    <div class="tools" id="tools" role="toolbar" aria-label="Ferramenta de pintura">
+      <button class="tool on" data-tool="x" type="button"><i style="background:#d9d0c2;color:#191614">x</i>Normal</button>
+      <button class="tool" data-tool="X" type="button"><i style="background:#efe7da;color:#191614;box-shadow:inset 0 0 0 2px #f0c24a">&gt;</i>Acento</button>
+      <button class="tool" data-tool="g" type="button"><i style="border:1px solid #8a8072">g</i>Ghost</button>
+      <button class="tool" data-tool="f" type="button"><i style="background:#e2674b;color:#191614">F</i>Flam</button>
+      <button class="tool" data-tool="d" type="button"><i style="background:#c27c3a;color:#191614">D</i>Drag</button>
+      <button class="tool" data-tool="z" type="button"><i style="background:repeating-linear-gradient(90deg,#d9d0c2 0 3px,#2c2722 3px 5px)">z</i>Buzz</button>
+      <button class="tool" data-tool="R" type="button"><i style="color:#f0c24a">RL</i>Rudimento</button>
+      <button class="tool" data-tool="-" type="button"><i>·</i>Apagar</button>
+    </div>
+
+    <div class="rud" id="rudBox">
+      <div class="row">
+        <div class="field"><label for="rudSel">Rudimento</label><select id="rudSel"></select></div>
+        <div class="field"><label for="orch">Orquestração</label>
+          <select id="orch">
+            <option value="snare">Só caixa</option>
+            <option value="kit">R caixa · L timbalão</option>
+            <option value="down">Descida pelos timbalões</option>
+            <option value="hands">R hi-hat · L caixa (groove linear)</option>
+            <option value="linear">R caixa · L bombo</option>
+          </select></div>
+        <div class="field"><label for="rudRep">Repetir</label>
+          <select id="rudRep"><option value="1">1 vez</option><option value="2">2 vezes</option><option value="4">4 vezes</option><option value="0">até ao fim do compasso</option></select></div>
+      </div>
+      <p>Mãos: <span class="stick" id="rudStick"></span>. Toca numa célula de qualquer linha para carimbar a partir desse passo.</p>
+    </div>
+  </div>
+
+  <div class="ritmo-main">
+    <div class="ritmo-editor">
+      <div class="gridbox" id="gridbox"><div id="grid"></div></div>
+      <p class="legend">x normal · &gt; acento · g ghost note · F flam · D drag (ruff) · z buzz roll (nas escovas e no Clube de jazz usa a amostra real: varrimento ou buzz). Tocar de novo com a mesma ferramenta apaga. As alterações à grelha são reversíveis com Desfazer (Ctrl+Z).</p>
+    </div>
+    <aside class="ritmo-src">
+      <details class="drawer" id="eucDrawer">
+        <summary>Euclidiano <small>formas típicas E(k,n) · pré-visualização na grelha</small></summary>
+        <div id="eucList"></div>
+        <div class="eucsel">
+          <h3 id="eucTitle">…</h3>
+          <p class="note">Um ritmo euclidiano distribui k golpes o mais uniformemente possível por n passos. Abre esta gaveta para ver a forma sobreposta na peça escolhida da grelha; podes rodar o padrão e aplicá-lo de duas maneiras.</p>
+          <div class="eucstrip" id="eucPreview" aria-hidden="true"></div>
+          <div id="eucMeta"></div>
+          <div class="eucrow">
+            <div class="field"><label for="eucRot">Rodar o padrão <output id="eucRotO"></output></label><input type="range" id="eucRot" min="0" max="7" value="0"></div>
+            <div class="field"><label for="eucLane">Peça</label><select id="eucLane"></select></div>
+          </div>
+          <div class="row" style="margin-top:12px">
+            <button class="btn primary" id="eucApply" type="button">Substituir padrão</button>
+            <button class="btn" id="eucApplyLane" type="button">Aplicar só a esta peça</button>
+          </div>
+          <div class="status" id="eucStatus"></div>
+          <p class="note">“Substituir padrão” limpa a grelha e adota a métrica da forma. “Aplicar só a esta peça” mantém o resto da grelha e os stickings. Ambas são reversíveis com Desfazer. Enquanto não editares essa peça à mão, fica um chip de gerador para rodar a forma.</p>
+        </div>
+      </details>
+      <details class="drawer" id="grooveDrawer">
+        <summary>Grooves do baterista <small>modelos de groove para escrever na grelha</small></summary>
+        <p class="note">Cada modelo escreve o seu groove na grelha e adota a métrica dele. O BPM, o swing e o personagem ficam como estão em Tocar; para mudar quem toca ou a interpretação, usa Tocar.</p>
+        <div id="grooveList" class="grovgrid"></div>
+        <div class="status" id="grooveStatus"></div>
+      </details>
+    </aside>
+  </div>
+</section>
+
+<!-- TOCAR -->
+<section id="tocar">
+  <div class="stagehead"><h2>Tocar</h2><span>Quem toca e como: personagem, interpretação, forma do take e humanização. A grelha escrita vive em Ritmo.</span></div>
+  <div class="card" id="takeCard">
+    <h3>Take<small>O que ouves no modo Take e o que sai no Exportar.</small></h3>
+    <div class="sumchips" data-summary></div>
+    <div class="timeline" id="takeTimeline" aria-label="Linha do tempo do take"></div>
+    <p class="note">Cada bloco é um compasso do take; laranja = virada, dourado = prato final. O modo Padrão ignora estas camadas e repete só a grelha escrita.</p>
+    <div class="row" style="align-items:center"><button class="btn" id="playTake" type="button" title="Toca o take completo definido em Tocar, com interpretação, viradas, pratos e humanização, e passa o transporte para o modo Take.">▶ Ouvir take</button><span class="note" id="takeModeNote"></span></div>
+    <div class="warnbox" data-warn></div>
+  </div>
+  <div class="panel" style="margin-top:16px">
+    <h3>Baterista<small>O personagem muda quem toca e o estilo dele; não mexe na grelha, na métrica nem no tempo.</small></h3>
     <div class="stagebox">
       <canvas class="stage" width="432" height="360" aria-label="Baterista escolhido a tocar"></canvas>
       <div class="stageinfo">
         <b id="charName"></b>
         <span class="note" id="charStyle"></span>
-        <div class="row"><button class="btn" id="applyStyle">Repor o groove na grelha</button><button class="btn" id="useKit" hidden></button></div>
-        <span class="note">Escolher um baterista escreve logo o groove dele na grelha, com o tempo e o swing dele. Se mudares de ideias, Desfazer (no Padrão) volta à grelha anterior.</span>
+        <div class="row"><button class="btn" id="useKit" hidden></button></div>
+        <span class="note">Trocar de personagem não altera a grelha nem o BPM. Para escrever o groove de um estilo na grelha, usa os modelos em Ritmo → Grooves do baterista.</span>
       </div>
     </div>
     <div class="chars" id="chars" role="radiogroup" aria-label="Escolher baterista"></div>
@@ -355,22 +472,22 @@ table.grid{border-collapse:separate;border-spacing:0}
         <span class="ax l">◀ adiantada</span><span class="ax r">atrasada ▶</span><span class="ax t">▲ swing</span><span class="ax b">direito ▼</span><span class="dot"></span><span class="read" id="xyRead"></span>
       </div>
       <span class="lbl">Swing em</span>
-      <div class="seg" data-sel="swingUnit"><button data-v="16">semicolcheias</button><button data-v="8">colcheias</button></div>
+      <div class="seg" data-sel="swingUnit"><button type="button" data-v="16">semicolcheias</button><button type="button" data-v="8">colcheias</button></div>
       <div class="knobs" style="margin-top:14px"><div class="knob" data-b="P:hTime" data-label="humanizar tempo"></div><div class="knob" data-b="P:breath" data-label="tempo vivo"></div></div>
     </div>
     <div class="panel">
       <h3>Toca<small>Palavras, não percentagens. Os valores exatos estão em "afinar".</small></h3>
       <span class="lbl">Força</span>
-      <div class="seg" data-word="intensity"><button data-v="35">suave</button><button data-v="65">médio</button><button data-v="92">a doer</button></div>
+      <div class="seg" data-word="intensity"><button type="button" data-v="35">suave</button><button type="button" data-v="65">médio</button><button type="button" data-v="92">a doer</button></div>
       <span class="lbl">Mãos</span>
-      <div class="seg" data-word="hVel"><button data-v="5">máquina</button><button data-v="35">humano</button><button data-v="75">com copos</button></div>
+      <div class="seg" data-word="hVel"><button type="button" data-v="5">máquina</button><button type="button" data-v="35">humano</button><button type="button" data-v="75">com copos</button></div>
       <span class="lbl">Ghost notes</span>
-      <div class="seg" data-word="ghosts"><button data-v="0">nenhuma</button><button data-v="25">poucas</button><button data-v="60">muitas</button></div>
+      <div class="seg" data-word="ghosts"><button type="button" data-v="0">nenhuma</button><button type="button" data-v="25">poucas</button><button type="button" data-v="60">muitas</button></div>
       <span class="lbl">Variação a cada compasso</span>
-      <div class="seg" data-word="vari"><button data-v="0">igual</button><button data-v="30">alguma</button><button data-v="70">muita</button></div>
+      <div class="seg" data-word="vari"><button type="button" data-v="0">igual</button><button type="button" data-v="30">alguma</button><button type="button" data-v="70">muita</button></div>
       <span class="lbl">Mão direita</span>
-      <div class="seg" data-sel="hand"><button data-v="pattern">como na grelha</button><button data-v="hh">hi-hat</button><button data-v="ride">condução</button><button data-v="open">hi-hat meio aberto</button></div>
-      <div class="row" style="margin-top:16px;align-items:center"><button class="dice" id="dice">🎲 Outro take</button><span class="note" id="takeLbl"></span></div>
+      <div class="seg" data-sel="hand"><button type="button" data-v="pattern">como na grelha</button><button type="button" data-v="hh">hi-hat</button><button type="button" data-v="ride">condução</button><button type="button" data-v="open">hi-hat meio aberto</button></div>
+      <div class="row" style="margin-top:16px;align-items:center"><button class="dice" id="dice" type="button">🎲 Outro take</button><span class="note" id="takeLbl"></span></div>
       <details class="fine"><summary>afinar ao pormenor</summary>
         <div class="knobs"><div class="knob sm" data-b="P:intensity" data-label="força"></div><div class="knob sm" data-b="P:hVel" data-label="mãos"></div><div class="knob sm" data-b="P:ghosts" data-label="ghosts"></div><div class="knob sm" data-b="P:vari" data-label="variação"></div><div class="knob sm" data-b="P:seed" data-label="take"></div></div>
       </details>
@@ -388,7 +505,7 @@ table.grid{border-collapse:separate;border-spacing:0}
         <div class="knob" data-b="P:fillAmt" data-label="tamanho da virada"></div>
       </div>
       <span class="lbl">Virada a cada (compassos)</span>
-      <div class="seg" data-sel="fillEvery"><button data-v="0">nunca</button><button data-v="2">2</button><button data-v="4">4</button><button data-v="8">8</button></div>
+      <div class="seg" data-sel="fillEvery"><button type="button" data-v="0">nunca</button><button type="button" data-v="2">2</button><button type="button" data-v="4">4</button><button type="button" data-v="8">8</button></div>
       <div style="display:flex;flex-direction:column;gap:10px;margin-top:14px">
         <label class="toggle"><input type="checkbox" id="crash" checked>Prato de ataque no início de cada frase</label>
         <label class="toggle"><input type="checkbox" id="ending" checked>Final com prato no fim do take</label>
@@ -396,99 +513,107 @@ table.grid{border-collapse:separate;border-spacing:0}
       </div>
     </div>
   </div>
-</section>
-
-<!-- HUMANIZAR -->
-<section id="humanizar">
-  <div class="cols">
-    <div class="card">
-      <h3>Humanizar com o GrooVAE<small>O Magenta.js e o modelo são carregados da internet só quando pedes. Só funciona em 4/4 com semicolcheias.</small></h3>
-      <p class="note">O GrooVAE ouve o take e devolve micro-tempo e dinâmica de baterista. Não troca as notas: aplica o desvio e a força aos eventos que já tens, mantendo flams, rufos e prato final intactos. O take humanizado é o que ouves e o que sai no Exportar.</p>
-      <div class="row"><button class="btn primary" id="humanize">Humanizar o take</button><button class="btn" id="humanizeOff">Desligar</button></div>
-      <div class="field"><label for="humMix">Quantidade de humanização</label><input type="range" id="humMix" min="0" max="100" value="70"><output id="humMixO">70%</output></div>
-      <div class="status" id="humStatus"></div>
-    </div>
-    <div class="card">
-      <h3>O que muda<small>O modelo não inventa golpes.</small></h3>
-      <p class="note">Cada bloco de 32 passos é quantizado a semicolcheias e passa pelo checkpoint <b>groovae_2bar_humanize</b>. O resultado dá um desvio de tempo e uma dinâmica por peça e passo, que são misturados com o take original segundo o slider.</p>
-      <p class="note">Mudar o padrão, o tempo, o swing, a semente ou a forma invalida a humanização — basta voltar a pedir. Desligar repõe o take tal como está na grelha. A exportação continua a funcionar sem internet.</p>
-    </div>
+  <div class="card" id="humCard" style="margin-top:16px">
+    <h3>Humanização GrooVAE<small>Micro-tempo e dinâmica de baterista aplicados ao take. O Magenta.js e o modelo são carregados da internet só quando pedes; a exportação continua a funcionar sem internet.</small></h3>
+    <div id="humElig" class="humElig"></div>
+    <div id="humState"></div>
+    <p class="note">O GrooVAE ouve o take e devolve micro-tempo e dinâmica de baterista. Não troca as notas: aplica o desvio e a força aos eventos que já tens, mantendo flams, rufos e prato final intactos. O take humanizado é o que ouves no modo Take e o que sai no Exportar. Só funciona em 4/4 com semicolcheias; mudar o ritmo, o tempo, o swing, a semente ou a forma torna a humanização desatualizada — basta voltar a pedi-la.</p>
+    <div class="row"><button class="btn primary" id="humanize" type="button">Humanizar o take</button><button class="btn" id="humanizeOff" type="button">Desligar</button></div>
+    <div class="field"><label for="humMix">Quantidade de humanização</label><input type="range" id="humMix" min="0" max="100" value="70"><output id="humMixO">70%</output></div>
+    <div class="status" id="humStatus"></div>
+    <p class="note">Cada bloco de 32 passos é quantizado a semicolcheias e passa pelo checkpoint <b>groovae_2bar_humanize</b>. O resultado dá um desvio de tempo e uma dinâmica por peça e passo, misturados com o take original segundo o slider. Desligar repõe o take tal como está na grelha. A humanização aplicada não fica guardada ao recarregar a página.</p>
   </div>
 </section>
 
-<!-- PEDALEIRA (sonoplastia) -->
-<section id="sono">
-  <div class="setups" data-tab="sono"></div>
+<!-- SOM -->
+<section id="som">
+  <div class="stagehead"><h2>Som</h2><span>Kit, mesa de mistura e pedaleira: o que se ouve por baixo do ritmo.</span></div>
   <div class="panel">
-    <h3>Efeitos<small>Cada efeito é um pedal: pisa no interruptor para o ligar ou desligar, roda os botões (arrasta para cima ou para baixo; duplo clique repõe).</small></h3>
-    <div class="board" style="margin-top:10px">
-      <div class="pedal" style="--pc:#3d6b8c" data-foot="roomAmt"><span class="led"></span><div class="knobs"><div class="knob sm" data-b="P:roomAmt" data-label="quanto"></div></div><span class="name">SALA</span><button class="foot" aria-label="Ligar ou desligar a sala"></button></div>
-      <div class="pedal" style="--pc:#a8322b" data-foot="crush"><span class="led"></span><div class="knobs"><div class="knob sm" data-b="P:crush" data-label="esmaga"></div></div><span class="name">MIC DE SALA</span><button class="foot" aria-label="Ligar ou desligar o microfone de sala esmagado"></button></div>
-      <div class="pedal" style="--pc:#3f7d4f" data-foot="comp"><span class="led"></span><div class="knobs"><div class="knob sm" data-b="P:comp" data-label="aperta"></div></div><span class="name">COMPRESSOR</span><button class="foot" aria-label="Ligar ou desligar o compressor"></button></div>
-      <div class="pedal" style="--pc:#b8862b" data-foot="tape"><span class="led"></span><div class="knobs"><div class="knob sm" data-b="P:tape" data-label="satura"></div></div><span class="name">FITA</span><button class="foot" aria-label="Ligar ou desligar a saturação de fita"></button></div>
-      <div class="pedal" style="--pc:#6c4a8a" data-foot="lofi"><span class="led"></span><div class="knobs"><div class="knob sm" data-b="P:lofi" data-label="vinil"></div></div><span class="name">LO-FI</span><button class="foot" aria-label="Ligar ou desligar o lo-fi"></button></div>
-    </div>
-    <span class="lbl" style="margin-top:16px">Onde se grava</span>
-    <div class="rooms" data-sel="room" role="radiogroup" aria-label="Espaço"></div>
+    <h3>Kit<small id="kitName"></small></h3>
+    <div class="field" style="margin-top:8px"><label for="kitSel2">Escolher kit</label><select id="kitSel2"></select></div>
+    <p class="note" id="kitDesc"></p>
+    <div class="row" style="align-items:center"><button class="btn" id="resetKit" type="button">Repor o kit escolhido</button><span class="status" id="kitStatus"></span></div>
+    <h3 style="margin-top:16px">As tuas amostras</h3>
+    <div class="drop" id="drop" style="margin-top:8px">Larga aqui WAVs de um kit (ou <label style="color:var(--brass);text-decoration:underline;cursor:pointer">escolhe ficheiros<input type="file" id="kitFiles" accept="audio/*,.wav,.aif,.aiff,.flac,.mp3,.ogg" multiple hidden></label>). São distribuídos pelas peças pelo nome: kick/bd/bombo, snare/sd/caixa, rim/stick, hh/hat, open, pedal, ride, bell, crash, tom hi/mid/floor. Vários ficheiros da mesma peça viram camadas de velocidade.</div>
   </div>
   <div class="panel" style="margin-top:16px">
-    <h3>A bateria<small>Peles, pratos e afinação. Com a vibração acumulada, cada pancada soma-se ao prato que ainda está a vibrar em vez de o cortar.</small></h3>
-    <div class="board" style="margin-top:10px">
-      <div class="pedal on" style="--pc:#8a5a2b"><span class="led"></span><div class="knobs"><div class="knob sm" data-b="P:tune" data-label="afina"></div><div class="knob sm" data-b="P:damp" data-label="abafa"></div></div><span class="name">PELES</span><span class="plate">sempre ligado</span></div>
-      <div class="pedal" style="--pc:#9a7d0a" data-foot="cymRes"><span class="led"></span><div class="knobs"><div class="knob sm" data-b="P:cymRes" data-label="vibra"></div></div><span class="name">PRATOS</span><button class="foot" aria-label="Ligar ou desligar a vibração acumulada dos pratos"></button></div>
-      <div class="pedal" style="--pc:#3a3f47" data-foot="kickBody"><span class="led"></span><div class="knobs"><div class="knob sm" data-b="P:kickBody" data-label="sub"></div></div><span class="name">BOMBO SUB</span><button class="foot" aria-label="Ligar ou desligar o corpo do bombo"></button></div>
-      <div class="pedal amp on"><span class="led"></span><div class="knobs"><div class="knob" data-b="P:master" data-label="volume"></div></div><span class="name">SAÍDA</span>
-        <div class="seg" data-sel="persp" style="justify-content:center"><button data-v="1">do baterista</button><button data-v="-1">da plateia</button></div></div>
-    </div>
-  </div>
-</section>
-
-<!-- KIT -->
-<section id="kit">
-  <div class="setups" data-tab="kit"></div>
-  <div class="cols2" style="margin-top:0">
-    <div class="panel">
-      <h3>Kit<small id="kitName"></small></h3>
-      <div class="field" style="margin-top:8px"><label for="kitSel2">Escolher kit</label><select id="kitSel2"></select></div>
-      <p class="note" id="kitDesc"></p>
-      <div class="row" style="align-items:center"><button class="btn" id="resetKit">Repor o kit escolhido</button><span class="status" id="kitStatus"></span></div>
-    </div>
-    <div class="panel">
-      <h3>As tuas amostras</h3>
-      <div class="drop" id="drop" style="margin-top:8px">Larga aqui WAVs de um kit (ou <label style="color:var(--brass);text-decoration:underline;cursor:pointer">escolhe ficheiros<input type="file" id="kitFiles" accept="audio/*,.wav,.aif,.aiff,.flac,.mp3,.ogg" multiple hidden></label>). São distribuídos pelas peças pelo nome: kick/bd/bombo, snare/sd/caixa, rim/stick, hh/hat, open, pedal, ride, bell, crash, tom hi/mid/floor. Vários ficheiros da mesma peça viram camadas de velocidade.</div>
-    </div>
-  </div>
-  <div class="panel" style="margin-top:16px">
-    <h3>Mesa<small>Clica numa peça para a ouvir e a afinar. Em "Som" trocas a peça por outra da biblioteca ou de outro kit (ex.: o bombo do Zeppelin num kit de jazz). As trocas ficam guardadas nos setups do Kit.</small></h3>
+    <h3>Mesa<small>Clica numa peça para a ouvir e a afinar. Em "Som" trocas a peça por outra da biblioteca ou de outro kit (ex.: o bombo do Zeppelin num kit de jazz). As trocas ficam guardadas na Biblioteca (Som) e no projeto.</small></h3>
     <div class="kitwrap" style="margin-top:10px">
       <div><svg id="kitSvg" viewBox="0 0 440 320" role="group" aria-label="Bateria vista de cima"></svg><div class="lanechips" id="laneChips" role="toolbar" aria-label="Peças"></div></div>
       <div class="strip" id="mix"></div>
+    </div>
+  </div>
+  <div class="panel" style="margin-top:16px">
+    <h3>Pedaleira<small>Cada efeito é um pedal: pisa no interruptor para o ligar ou desligar, roda os botões (arrasta para cima ou para baixo; duplo clique repõe).</small></h3>
+    <div class="board" style="margin-top:10px">
+      <div class="pedal" style="--pc:#3d6b8c" data-foot="roomAmt" title="SALA (reverb): o botão “quanto” define a quantidade de reverberação do espaço escolhido em “Onde se grava”; o interruptor liga ou desliga a sala."><span class="led"></span><div class="knobs"><div class="knob sm" data-b="P:roomAmt" data-label="quanto" title="Quantidade de sala (reverb): quanto som vai para a reverberação do espaço escolhido em “Onde se grava”."></div></div><span class="name">SALA</span><button class="foot" type="button" aria-label="Ligar ou desligar a sala" title="Ligar ou desligar a sala (reverb)."></button></div>
+      <div class="pedal" style="--pc:#a8322b" data-foot="crush" title="MIC DE SALA: versão esmagada do microfone de sala. O botão “esmaga” define a intensidade; o interruptor liga ou desliga."><span class="led"></span><div class="knobs"><div class="knob sm" data-b="P:crush" data-label="esmaga" title="Intensidade do microfone de sala esmagado."></div></div><span class="name">MIC DE SALA</span><button class="foot" type="button" aria-label="Ligar ou desligar o microfone de sala esmagado" title="Ligar ou desligar o microfone de sala esmagado."></button></div>
+      <div class="pedal" style="--pc:#3f7d4f" data-foot="comp"><span class="led"></span><div class="knobs"><div class="knob sm" data-b="P:comp" data-label="aperta"></div></div><span class="name">COMPRESSOR</span><button class="foot" type="button" aria-label="Ligar ou desligar o compressor"></button></div>
+      <div class="pedal" style="--pc:#b8862b" data-foot="tape"><span class="led"></span><div class="knobs"><div class="knob sm" data-b="P:tape" data-label="satura"></div></div><span class="name">FITA</span><button class="foot" type="button" aria-label="Ligar ou desligar a saturação de fita"></button></div>
+      <div class="pedal" style="--pc:#6c4a8a" data-foot="lofi"><span class="led"></span><div class="knobs"><div class="knob sm" data-b="P:lofi" data-label="vinil"></div></div><span class="name">LO-FI</span><button class="foot" type="button" aria-label="Ligar ou desligar o lo-fi"></button></div>
+    </div>
+    <span class="lbl" style="margin-top:16px" title="Cada espaço aplica uma reverberação diferente ao som da bateria. A quantidade de sala ajusta-se no pedal SALA; o MIC DE SALA acrescenta uma versão esmagada do microfone de sala.">Onde se grava</span>
+    <div class="rooms" data-sel="room" role="radiogroup" aria-label="Espaço"></div>
+    <span class="lbl" style="margin-top:18px;color:var(--brass)">A bateria</span>
+    <p class="note" style="margin:0 0 10px">Peles, pratos e afinação. Com a vibração acumulada, cada pancada soma-se ao prato que ainda está a vibrar em vez de o cortar.</p>
+    <div class="board">
+      <div class="pedal on" style="--pc:#8a5a2b"><span class="led"></span><div class="knobs"><div class="knob sm" data-b="P:tune" data-label="afina"></div><div class="knob sm" data-b="P:damp" data-label="abafa"></div></div><span class="name">PELES</span><span class="plate">sempre ligado</span></div>
+      <div class="pedal" style="--pc:#9a7d0a" data-foot="cymRes"><span class="led"></span><div class="knobs"><div class="knob sm" data-b="P:cymRes" data-label="vibra"></div></div><span class="name">PRATOS</span><button class="foot" type="button" aria-label="Ligar ou desligar a vibração acumulada dos pratos"></button></div>
+      <div class="pedal" style="--pc:#3a3f47" data-foot="kickBody"><span class="led"></span><div class="knobs"><div class="knob sm" data-b="P:kickBody" data-label="sub"></div></div><span class="name">BOMBO SUB</span><button class="foot" type="button" aria-label="Ligar ou desligar o corpo do bombo"></button></div>
+      <div class="pedal amp on"><span class="led"></span><div class="knobs"><div class="knob" data-b="P:master" data-label="volume"></div></div><span class="name">SAÍDA</span>
+        <div class="seg" data-sel="persp" style="justify-content:center"><button type="button" data-v="1">do baterista</button><button type="button" data-v="-1">da plateia</button></div></div>
     </div>
   </div>
 </section>
 
 <!-- EXPORTAR -->
 <section id="exportar">
-  <div class="setups" data-tab="exportar"></div>
-  <div class="cols">
+  <div class="stagehead"><h2>Exportar</h2><span>O take completo tal como o ouves no modo Take, mais o projeto e a biblioteca.</span></div>
+  <div class="card">
+    <h3>Resumo do take<small>Métrica, padrão, take, tempo, humanização e kit usados na exportação.</small></h3>
+    <div class="sumchips" data-summary></div>
+    <div class="warnbox" data-warn></div>
+  </div>
+  <div class="cols" style="margin-top:16px">
     <div class="card">
       <h3>Exportar o take</h3>
-      <p class="note">Renderiza o take completo (os compassos definidos em Baterista, com viradas, humanização e pedais) exatamente como o ouves, com a mesma semente. Se ligaste o GrooVAE no separador Humanizar, é esse take que sai. Recebes um .zip com o <b>WAV 44,1 kHz/24-bit estéreo</b>, um <b>MIDI</b> com o mapa GM de bateria (para trocar de kit no teu DAW) e o projeto em JSON.</p>
+      <p class="note">Renderiza o take completo (os compassos definidos em Tocar → Forma, com viradas, humanização e pedais) exatamente como o ouves no modo Take, com a mesma semente. Se a humanização GrooVAE estiver ativa e em dia, é esse take que sai. Recebes um .zip com o <b>WAV 44,1 kHz/24-bit estéreo</b>, um <b>MIDI</b> com o mapa GM de bateria (para trocar de kit no teu DAW) e o projeto em JSON.</p>
       <div class="field"><label for="expName">Nome do ficheiro</label><input id="expName" type="text" value="bateria"></div>
       <label class="toggle"><input type="checkbox" id="expTail" checked>Deixar a cauda da sala a soar no fim (3 s)</label>
       <label class="toggle"><input type="checkbox" id="expLoop">Loop perfeito: cortar em sg.dur e dobrar a cauda para o início</label>
       <label class="toggle"><input type="checkbox" id="expMagenta" checked>Incluir ficheiros para o Magenta (MIDI + NoteSequence)</label>
-      <div class="row"><button class="btn primary" id="export">Renderizar e exportar</button></div>
+      <div class="row"><button class="btn primary" id="export" type="button">Renderizar e exportar</button></div>
       <div class="status" id="expStatus"></div>
     </div>
     <div class="card">
       <h3>Projeto</h3>
-      <p class="note">O padrão e os parâmetros ficam guardados neste navegador. Para levar para outro sítio, exporta o projeto em JSON (ou usa o que vem dentro do zip) e importa-o onde quiseres.</p>
-      <div class="row"><button class="btn" id="saveJson">Exportar projeto (.json)</button><label class="btn">Importar projeto (.json)<input type="file" id="importJson" accept=".json,application/json" hidden></label></div>
+      <p class="note">O ritmo, a interpretação, a humanização, o som e a biblioteca ficam guardados neste navegador. Para levar para outro sítio, exporta o projeto em JSON (ou usa o que vem dentro do zip) e importa-o onde quiseres. Projetos antigos continuam a abrir.</p>
+      <div class="row"><button class="btn" id="saveJson" type="button">Exportar projeto (.json)</button><label class="btn">Importar projeto (.json)<input type="file" id="importJson" accept=".json,application/json" hidden></label></div>
+    </div>
+  </div>
+  <div class="card" id="bibCard" style="margin-top:16px">
+    <h3>Biblioteca<small>Presets guardados neste navegador: um projeto inteiro ou só uma parte (Ritmo, Tocar, Som).</small></h3>
+    <div class="seg" id="bibScopes" role="group" aria-label="Âmbito da biblioteca">
+      <button type="button" data-scope="projeto" class="on" aria-pressed="true">Projeto</button>
+      <button type="button" data-scope="ritmo" aria-pressed="false">Ritmo</button>
+      <button type="button" data-scope="tocar" aria-pressed="false">Tocar</button>
+      <button type="button" data-scope="som" aria-pressed="false">Som</button>
+    </div>
+    <p class="note" id="bibContents"></p>
+    <div class="bibgrid">
+      <div class="bibrow">
+        <div class="field"><label for="bibList">Presets de <span id="bibScopeName">Projeto</span></label><select id="bibList" aria-label="Presets guardados"></select></div>
+        <button class="btn" id="bibLoad" type="button">Carregar</button>
+        <button class="btn" id="bibDel" type="button">Apagar</button>
+      </div>
+      <div class="bibrow">
+        <div class="field"><label for="bibName">Guardar o estado atual como</label><input id="bibName" type="text" placeholder="Nome do preset"></div>
+        <button class="btn primary" id="bibSave" type="button">Guardar</button>
+      </div>
+      <div class="status" id="bibStatus"></div>
     </div>
   </div>
 </section>
-
 <!-- controlos originais: fonte da verdade, escondidos; os botões rotativos escrevem aqui -->
 <div id="raw" hidden>
   <input type="range" id="swing" min="50" max="75" value="50"><output id="swingO"></output>
@@ -620,18 +745,19 @@ let eucSel=0, eucRot=0;
 // ---------- estado ----------
 const P_DEFAULT = {bpm:96, beats:4, sub:4, gbars:2, style:'rock', hand:'pattern', swing:50, swingUnit:16, feel:6, hTime:6, breath:20,
   intensity:65, hVel:35, ghosts:25, vari:30, seed:7, rollLoose:40, rollRush:20, rollCresc:35, songBars:8, fillEvery:4, fillAmt:45, crash:true, ending:true, countIn:false,
-  kit:'clube', room:'studio', roomAmt:30, crush:15, tune:0, damp:20, kickBody:0, cymRes:55, persp:1, comp:30, tape:20, lofi:0, master:80, click:false};
+  kit:'clube', room:'studio', roomAmt:30, crush:15, tune:0, damp:20, kickBody:0, cymRes:55, persp:1, comp:30, tape:20, lofi:0, master:80, click:false, byp:{}, listen:'take', gen:null};
 let P = {...P_DEFAULT};
 let grid = {};      // lane -> array de chars
 let sticking = [];  // R/L por passo
 let mix = {};       // lane -> {vol,pan,tune,decay,room,mute}
 let tool = 'x';
-let history = [];
+let history = [], redoStack = [];
 
 function steps(){ return P.beats*P.sub*P.gbars; }
 function stepsPerBar(){ return P.beats*P.sub; }
 function emptyGrid(){ const g={}; LANES.forEach(l=>g[l.id]=Array(steps()).fill('-')); return g; }
 function defaultMix(){ const m={}; LANES.forEach(l=>m[l.id]={vol:80,pan:Math.round(l.pan*100),tune:0,decay:100,room:Math.round(l.room*100),mute:false,src:""}); return m; }
+function validGen(g){ return g && Number.isInteger(g.form) && EUCLID[g.form] && g.lane && LANE[g.lane] ? {form:g.form,lane:g.lane,rot:((+g.rot||0)%EUCLID[g.form].n+EUCLID[g.form].n)%EUCLID[g.form].n} : null; }
 
 // ---------- RNG ----------
 function rng(seed){ let a=seed>>>0; return ()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296;}; }
@@ -994,6 +1120,37 @@ function buildSong(raw){
   return sg;
 }
 
+// modo Padrão: a grelha escrita em loop, sem camadas geradas nem humanização
+function buildPattern(){
+  const spb=stepsPerBar(), events=[], marks=[];
+  const stepDur=60/P.bpm/P.sub;
+  let barStart=0;
+  for(let b=0;b<P.gbars;b++){
+    for(let s=0;s<spb;s++){
+      const t=barStart+s*stepDur;
+      marks.push({t,bar:b,step:b*spb+s});
+      LANES.forEach(l=>{
+        const ch=grid[l.id][b*spb+s]; if(ch==='-'||ch==null) return;
+        const lane=l.id; let v=BASEV[ch]||0.7;
+        if(['hhc','ride','hho'].includes(lane) && ch!=='X') v*= (s%P.sub===0?1:(s%P.sub===2?0.86:0.74));
+        const realArt= lane==='snare' && (ch==='f'||ch==='z') && kitMap['snare_'+ch];
+        if(realArt){ events.push({t,lane,v:ch==='z'?Math.min(1,v*1.25):v,art:ch}); return; }
+        if(ch==='f') events.push({t:Math.max(0,t-0.02),lane,v:v*0.42,grace:1});
+        if(ch==='d'){
+          events.push({t:Math.max(0,t-0.064),lane,v:v*0.36,grace:1});
+          events.push({t:Math.max(0,t-0.032),lane,v:v*0.40,grace:1});
+        }
+        events.push({t,lane,v});
+        if(ch==='z'){ const span=stepDur/8; for(let k=1;k<=7;k++) events.push({t:t+k*span,lane,v:v*0.45,grace:1}); }
+      });
+    }
+    barStart+=spb*stepDur;
+  }
+  events.sort((a,b)=>a.t-b.t);
+  return {events,marks,dur:barStart,endHit:false,pattern:true};
+}
+function buildListen(){ return P.listen==='padrao' ? buildPattern() : buildSong(); }
+
 // marca mais próxima de um tempo (pesquisa binária); o índice da marca é o passo global
 function nearestMark(marks,t){
   if(!marks.length) return -1;
@@ -1145,10 +1302,24 @@ function drawDrummer(cv, ch, now, kitId){
 }
 
 // ---------- transporte ----------
-let G=null, playing=false, song=null, startT=0, loopN=0, idx=0, timer=null, clickNext=0, raf=0;
+let G=null, playing=false, song=null, startT=0, loopN=0, idx=0, timer=null, clickNext=0, raf=0, lastPh=-1;
 async function ensureAudio(){ if(ctx.state!=='running') await ctx.resume(); if(!G) G=buildGraph(ctx); }
 let liveR=rng(1);
-function rebuild(){ if(!playing) return; const pos=(ctx.currentTime-startT); song=buildSong(); const D=song.dur; loopN=Math.floor(pos/D); const inLoop=pos-loopN*D; idx=song.events.findIndex(e=>e.t>=inLoop); if(idx<0){idx=0;loopN++;} }
+function setListen(mode){
+  const m=mode==='padrao'?'padrao':'take'; const changed=P.listen!==m;
+  P.listen=m; syncListen(); if(changed || !playing) save(); rebuild(); return changed;
+}
+async function playMode(mode){
+  if(P.listen!==mode){ P.listen=mode; syncListen(); save(); }
+  if(playing) stop();
+  await start();
+}
+function rebuild(){
+  refreshUI();
+  if(!playing) return;
+  const pos=(ctx.currentTime-startT); song=buildListen(); const D=song.dur; if(!(D>0)) return;
+  loopN=Math.floor(pos/D); const inLoop=pos-loopN*D; idx=song.events.findIndex(e=>e.t>=inLoop); if(idx<0){idx=0;loopN++;}
+}
 function schedule(){
   const ahead=ctx.currentTime+0.15; const D=song.dur;
   if(!song.events.length||D<=0){ return; }
@@ -1163,7 +1334,8 @@ function schedule(){
 }
 function click(t,acc){ const o=ctx.createOscillator(), g=ctx.createGain(); o.frequency.value=acc?1760:1180; g.gain.setValueAtTime(0.25,t); g.gain.exponentialRampToValueAtTime(0.001,t+0.04); o.connect(g); g.connect(ctx.destination); o.start(t); o.stop(t+0.05); }
 async function start(){
-  await ensureAudio(); G.update(); song=buildSong(); idx=0; loopN=0;
+  if(playing) stop();
+  await ensureAudio(); G.update(); song=buildListen(); idx=0; loopN=0;
   let t0=ctx.currentTime+0.12;
   if(P.countIn){ const bd=60/P.bpm; for(let i=0;i<P.beats;i++){ playHit(G,{t:t0+i*bd,lane:'rim',v:i===0?0.9:0.7},liveR); visHit(t0+i*bd,'rim'); } t0+=P.beats*bd; }
   startT=t0; clickNext=startT; playing=true;
@@ -1173,24 +1345,40 @@ async function start(){
 }
 function stop(){ playing=false; clearInterval(timer); cancelAnimationFrame(raf); if(G){ Object.values(G.wash).forEach(w=>{try{w.src.stop();}catch(e){}}); try{G.ns.stop();}catch(e){} G.out.disconnect(); G=null; }
   $('play').classList.remove('on'); $('play').setAttribute('aria-label','Tocar'); $('playIcon').innerHTML='<path d="M7 4v16l13-8z"/>';
-  document.querySelectorAll('.cell.ph').forEach(c=>c.classList.remove('ph')); $('pos').textContent='compasso –'; }
-let lastPh=-1;
+  document.querySelectorAll('.cell.ph').forEach(c=>c.classList.remove('ph')); document.querySelectorAll('.tlbar.now').forEach(c=>c.classList.remove('now')); lastPh=-1; $('pos').textContent='compasso –'; }
 function draw(){
   if(!playing) return;
   const pos=ctx.currentTime-startT;
   if(pos>=0 && song){ const D=song.dur; const lp=pos-Math.floor(pos/D)*D; let m=null;
     for(let i=song.marks.length-1;i>=0;i--){ if(song.marks[i].t<=lp){ m=song.marks[i]; break; } }
-    if(m && m.step!==lastPh){ document.querySelectorAll('.cell.ph').forEach(c=>c.classList.remove('ph')); document.querySelectorAll(`.cell[data-s="${m.step}"]`).forEach(c=>c.classList.add('ph')); lastPh=m.step; $('pos').textContent=`compasso ${m.bar+1}/${P.songBars}`; }
+    if(m && m.step!==lastPh){
+      document.querySelectorAll('.cell.ph').forEach(c=>c.classList.remove('ph'));
+      document.querySelectorAll(`.cell[data-s="${m.step}"]`).forEach(c=>c.classList.add('ph'));
+      document.querySelectorAll('#takeTimeline .tlbar').forEach(el=>el.classList.toggle('now',+el.dataset.bar===m.bar));
+      lastPh=m.step; $('pos').textContent=`compasso ${m.bar+1}/${song.pattern?P.gbars:P.songBars}`;
+    }
   }
   raf=requestAnimationFrame(draw);
 }
 
 // ---------- UI: grelha ----------
 const $=id=>document.getElementById(id);
-function pushHist(){ history.push(JSON.stringify({grid,sticking,beats:P.beats,sub:P.sub,gbars:P.gbars})); if(history.length>40) history.shift(); }
+function snapRhythm(){ return JSON.stringify({grid,sticking,beats:P.beats,sub:P.sub,gbars:P.gbars,gen:P.gen}); }
+function pushHist(){ history.push(snapRhythm()); if(history.length>40) history.shift(); redoStack=[]; updateHistBtns(); }
+function updateHistBtns(){ const u=$('undo'), r=$('redo'); if(u) u.disabled=!history.length; if(r) r.disabled=!redoStack.length; }
+function restoreRhythm(s){
+  const o=JSON.parse(s); grid=o.grid; sticking=o.sticking||[];
+  if(o.beats!=null){ P.beats=o.beats; P.sub=o.sub; P.gbars=o.gbars; }
+  P.gen=o.gen!==undefined?validGen(o.gen):null;
+  syncControls(); renderGrid(); renderGenChip(); renderHum(); save(); rebuild();
+}
+function undo(){ const h=history.pop(); if(!h) return; redoStack.push(snapRhythm()); if(redoStack.length>40) redoStack.shift(); restoreRhythm(h); }
+function redo(){ const h=redoStack.pop(); if(!h) return; history.push(snapRhythm()); if(history.length>40) history.shift(); restoreRhythm(h); }
+
 // a grelha nunca faz scroll para o lado: parte em linhas, por compassos (ou por tempos, se um compasso não couber)
 function gridLayout(){
-  const W=(document.querySelector('.wrap').clientWidth||1100)-36, TH=W<520?84:106;
+  const box=$('gridbox'); const bw=box?box.clientWidth:0;
+  const W=Math.max(260,(bw>120?bw:Math.min(innerWidth,1440)-40)-12), TH=W<520?84:106;
   const MIN=W<520?20:22, MAX=40, avail=W-TH;
   const need=(beats,bars)=>beats*P.sub*(MIN+2)+Math.max(0,beats-bars)*7+Math.max(0,bars-1)*14;
   const segs=[]; // linhas: [passo inicial, passo final)
@@ -1210,6 +1398,7 @@ const SHORT={crash:'Ataque',ride:'Condução',bell:'Cúpula',hho:'HH aberto',hhc
 let gridSig='';
 function renderGrid(){
   const spb=stepsPerBar(), L=gridLayout(), G=$('grid');
+  const PV=eucPreviewSet();
   G.style.setProperty('--cs',L.cs+'px'); G.style.setProperty('--ch',L.ch+'px'); G.style.setProperty('--th',L.th+'px');
   gridSig=L.sig; let out='';
   L.segs.forEach(([a,b])=>{
@@ -1223,8 +1412,10 @@ function renderGrid(){
     LANES.forEach(l=>{
       h+=`<tr><th title="${labelOf(l.id)}"><b>${name(l.id)}</b></th>`;
       for(let s=a;s<b;s++){
+        if(!grid[l.id]) grid[l.id]=Array(steps()).fill('-');
         const v=grid[l.id][s]; const lab={x:'',X:'>',g:'g',f:'F',d:'D',z:''}[v]??'';
-        h+=`<td class="${cls(s)}"><button class="cell${s%P.sub===0?' down':''}" data-l="${l.id}" data-s="${s}" data-v="${v}" aria-label="${l.name} passo ${s+1}">${lab}</button></td>`;
+        const pv=PV&&PV.lane===l.id&&PV.set.has(s);
+        h+=`<td class="${cls(s)}"><button class="cell${s%P.sub===0?' down':''}${pv?' pvhit':''}" data-l="${l.id}" data-s="${s}" data-v="${v}" aria-label="${l.name} passo ${s+1}">${lab}</button></td>`;
       }
       h+='</tr>';
     });
@@ -1257,11 +1448,17 @@ function stamp(startStep){
 $('grid').addEventListener('click',e=>{
   const c=e.target.closest('.cell'); if(!c) return;
   const l=c.dataset.l, s=+c.dataset.s;
+  const g0=validGen(P.gen);
+  const beforeG=g0?grid[g0.lane].join(''):null;
   pushHist();
   if(tool==='R') stamp(s);
   else if(tool==='-'){ grid[l][s]='-'; sticking[s]=''; }
   else { grid[l][s]= grid[l][s]===tool?'-':tool; }
-  renderGrid(); save(); rebuild();
+  if(g0){
+    if(tool==='R'){ if(grid[g0.lane].join('')!==beforeG) P.gen=null; }
+    else if(l===g0.lane) P.gen=null;
+  }
+  renderGrid(); renderGenChip(); renderHum(); save(); rebuild();
   if(!playing && grid[l][s]!=='-' && tool!=='R'){ audition(l, grid[l][s]); }
 });
 async function audition(lane,ch){ await ensureAudio(); G.update(); playHit(G,{t:ctx.currentTime+0.01,lane,v:BASEV[ch]||0.7},liveR); visHit(ctx.currentTime+0.01,lane); }
@@ -1274,22 +1471,41 @@ function resizeGrid(){ // mantém o conteúdo ao mudar a métrica
   const old=grid, n=steps(); const g={}; LANES.forEach(l=>{ g[l.id]=Array(n).fill('-'); if(old[l.id]) for(let s=0;s<n&&s<old[l.id].length;s++) g[l.id][s]=old[l.id][s]; });
   grid=g; sticking=sticking.slice(0,n);
 }
-['beats','sub','gbars'].forEach(id=>$(id).addEventListener('change',()=>{ pushHist(); P[id]=+$(id).value; resizeGrid(); renderGrid(); save(); rebuild(); }));
-$('undo').addEventListener('click',()=>{ const h=history.pop(); if(!h) return; const o=JSON.parse(h); grid=o.grid; sticking=o.sticking; if(o.beats){P.beats=o.beats;P.sub=o.sub;P.gbars=o.gbars;} syncControls(); renderGrid(); save(); rebuild(); });
-$('clear').addEventListener('click',()=>{ pushHist(); grid=emptyGrid(); sticking=[]; renderGrid(); save(); rebuild(); });
+['beats','sub','gbars'].forEach(id=>$(id).addEventListener('change',()=>{
+  pushHist(); P[id]=+$(id).value; P.gen=null; resizeGrid();
+  syncControls(); renderGrid(); renderGenChip(); renderHum(); save(); rebuild();
+}));
+$('undo').addEventListener('click',undo);
+$('redo').addEventListener('click',redo);
+$('clear').addEventListener('click',()=>{
+  pushHist(); grid=emptyGrid(); sticking=[]; P.gen=null;
+  renderGrid(); renderGenChip(); renderHum(); save(); rebuild();
+});
 
-function applyStyle(key){
-  const st=STYLES[key]; pushHist();
-  Object.assign(P,{beats:st.beats,sub:st.sub,bpm:st.bpm,swing:st.swing,swingUnit:st.unit});
+// grooves do baterista: escrevem só o ritmo na grelha (métrica + grelha); a interpretação fica em Tocar
+function applyGroove(key, withFeel){
+  const st=STYLES[key]; if(!st) return;
+  pushHist();
+  Object.assign(P,{beats:st.beats,sub:st.sub});
+  if(withFeel) Object.assign(P,{bpm:st.bpm,swing:st.swing,swingUnit:st.unit});
   const spb=st.beats*st.sub;
   let maxLen=0; Object.values(st.p).forEach(s=>maxLen=Math.max(maxLen,s.length));
-  P.gbars = maxLen>spb ? Math.min(4,Math.ceil(maxLen/spb)) : P.gbars;
+  P.gbars = maxLen>spb ? Math.min(4,Math.ceil(maxLen/spb)) : (P.gbars||1);
   if(![1,2,4].includes(P.gbars)) P.gbars=2;
-  grid=emptyGrid(); sticking=[];
+  grid=emptyGrid(); sticking=[]; P.gen=null;
   const n=steps();
-  Object.entries(st.p).forEach(([lane,str])=>{ for(let s=0;s<n;s++){ const ch=str[s%str.length]; grid[lane][s]= ch||'-'; } });
-  syncControls(); renderGrid(); save(); rebuild();
+  Object.entries(st.p).forEach(([lane,str])=>{ if(!grid[lane]) return; for(let s=0;s<n;s++){ const ch=str[s%str.length]; grid[lane][s]= ch||'-'; } });
+  syncControls(); renderGrid(); renderGenChip(); renderHum(); save(); rebuild();
 }
+function applyStyle(key){ applyGroove(key,false); }
+function renderGrooves(){
+  const el=$('grooveList'); if(!el) return;
+  el.innerHTML=Object.entries(STYLES).map(([k,st])=>{
+    const ch=CHARS[k]; const sub=st.sub===3?'tercinas':st.sub===4?'semicolcheias':'colcheias';
+    return `<button class="grovbtn" type="button" data-style="${k}"><span class="eucname"><b>${st.n}</b><em>${st.beats} t. · ${sub}</em></span><small>${ch?ch.name:'Baterista'} · ${st.bpm} BPM sugerido</small></button>`;
+  }).join('');
+}
+
 // ---------- euclidiano: E(k,n) e portfolio de formas típicas ----------
 function eucPat(k,n,rot){
   if(k<=0) return Array(n).fill(0);
@@ -1309,11 +1525,25 @@ function eucGridPat(pr,rot){
   for(let p=0;p<pr.n;p++) if(pat[p]) out[p*pr.unit]=true;
   return out;
 }
+function eucPreviewSet(){
+  const dr=$('eucDrawer'); if(!dr||!dr.open) return null;
+  const ln=$('eucLane'); if(!ln||!ln.value) return null;
+  const pr=EUCLID[eucSel]; if(!pr) return null;
+  const pat=eucPat(pr.k,pr.n,eucRot), out=new Set(), spb=stepsPerBar();
+  for(let p=0;p<pr.n;p++){
+    if(!pat[p]) continue;
+    const beatPos=p*pr.unit/pr.sub; if(beatPos>=P.beats) continue;
+    const off=Math.round(beatPos*P.sub);
+    for(let b=0;b<P.gbars;b++){ const s=b*spb+off; if(s>=0&&s<steps()) out.add(s); }
+  }
+  return {lane:ln.value,set:out};
+}
+function eucOverlay(){ const dr=$('eucDrawer'); if(dr&&dr.open) renderGrid(); }
 function renderEucList(){
   const gs=[]; EUCLID.forEach((pr,i)=>{ let g=gs.find(x=>x.meter===pr.meter); if(!g){ g={meter:pr.meter,items:[]}; gs.push(g); } g.items.push([pr,i]); });
   $('eucList').innerHTML=gs.map(g=>`<div class="eucgrp"><span class="lbl">${g.meter}</span><div class="eucgrid">${g.items.map(([pr,i])=>{
     const pat=eucPat(pr.k,pr.n,pr.rot);
-    return `<button class="eucbtn${i===eucSel?' on':''}" data-i="${i}" aria-pressed="${i===eucSel}"><span class="eucname"><b>${pr.name}</b><em>E(${pr.k},${pr.n})</em></span><small>${pr.origin} · ${eucGaps(pat)}</small><span class="eucspark">${pat.map(v=>`<i${v?' class="on"':''}></i>`).join('')}</span></button>`; }).join('')}</div></div>`).join('');
+    return `<button class="eucbtn${i===eucSel?' on':''}" type="button" data-i="${i}" aria-pressed="${i===eucSel}"><span class="eucname"><b>${pr.name}</b><em>E(${pr.k},${pr.n})</em></span><small>${pr.origin} · ${eucGaps(pat)}</small><span class="eucspark">${pat.map(v=>`<i${v?' class="on"':''}></i>`).join('')}</span></button>`; }).join('')}</div></div>`).join('');
 }
 function renderEuc(){
   const pr=EUCLID[eucSel], pat=eucPat(pr.k,pr.n,eucRot), spb=pr.beats*pr.sub;
@@ -1325,33 +1555,67 @@ function renderEuc(){
 function eucSelect(i){
   eucSel=Math.max(0,Math.min(EUCLID.length-1,i)); const pr=EUCLID[eucSel];
   eucRot=pr.rot; $('eucLane').value=pr.lane||'kick'; $('eucStatus').textContent='';
-  renderEucList(); renderEuc();
+  renderEucList(); renderEuc(); eucOverlay();
 }
 const EUC_LANES=['kick','snare','rim','hhc','ride','hho','hhp','bell','crash','tomh','toml','tomf'];
 function eucInit(){ $('eucLane').innerHTML=EUC_LANES.map(l=>`<option value="${l}">${LANE[l].name}</option>`).join(''); eucSelect(0); }
-$('eucList').addEventListener('click',e=>{ const b=e.target.closest('.eucbtn'); if(b) eucSelect(+b.dataset.i); });
-$('eucRot').addEventListener('input',()=>{ eucRot=+$('eucRot').value; $('eucStatus').textContent=''; renderEuc(); });
-$('eucApply').addEventListener('click',()=>{
-  const pr=EUCLID[eucSel], lane=$('eucLane').value, keep=$('eucKeep').checked;
+function eucFillLane(pr,lane,rot){
+  const pat=eucPat(pr.k,pr.n,rot), spb=stepsPerBar(), total=steps();
+  grid[lane]=Array(total).fill('-');
+  for(let b=0;b<P.gbars;b++) for(let p=0;p<pr.n;p++) if(pat[p]){ const idx=b*spb+p*pr.unit; if(idx<total) grid[lane][idx]='x'; }
+}
+function applyEuc(clear){
+  const pr=EUCLID[eucSel], lane=$('eucLane').value;
   pushHist();
   P.beats=pr.beats; P.sub=pr.sub; P.gbars=pr.gbars||1;
-  if(keep) resizeGrid(); else { grid=emptyGrid(); sticking=[]; }
-  const pat=eucPat(pr.k,pr.n,eucRot), spb=stepsPerBar(), total=steps();
-  grid[lane]=Array(total).fill('-');
-  for(let b=0;b<P.gbars;b++) for(let p=0;p<pr.n;p++) if(pat[p]) grid[lane][b*spb+p*pr.unit]='x';
-  syncControls(); renderGrid(); save(); rebuild();
-  $('eucStatus').textContent=`Aplicado: ${pr.name} em ${LANE[lane].name} · ${pr.meter} · ${total} passos.`;
+  if(clear){ grid=emptyGrid(); sticking=[]; } else resizeGrid();
+  eucFillLane(pr,lane,eucRot);
+  P.gen={form:eucSel,lane,rot:eucRot};
+  syncControls(); renderGrid(); renderGenChip(); renderHum(); save(); rebuild();
+  $('eucStatus').textContent=`Aplicado${clear?'':' só à peça'}: ${pr.name} em ${LANE[lane].name} · ${pr.meter} · ${steps()} passos.`;
+}
+$('eucDrawer').addEventListener('toggle',()=>renderGrid());
+$('eucList').addEventListener('click',e=>{ const b=e.target.closest('.eucbtn'); if(b) eucSelect(+b.dataset.i); });
+$('eucRot').addEventListener('input',()=>{ eucRot=+$('eucRot').value; $('eucStatus').textContent=''; renderEuc(); eucOverlay(); });
+$('eucLane').addEventListener('change',()=>{ $('eucStatus').textContent=''; eucOverlay(); });
+$('eucApply').addEventListener('click',()=>applyEuc(true));
+$('eucApplyLane').addEventListener('click',()=>applyEuc(false));
+$('grooveList').addEventListener('click',e=>{
+  const b=e.target.closest('[data-style]'); if(!b) return;
+  applyGroove(b.dataset.style,false);
+  $('grooveStatus').textContent=`Groove “${STYLES[b.dataset.style].n}” escrito na grelha (${P.beats} tempos em ${subName()}).`;
 });
+function genRotate(delta){
+  const g=validGen(P.gen); if(!g) return;
+  const pr=EUCLID[g.form];
+  pushHist();
+  g.rot=((g.rot+delta)%pr.n+pr.n)%pr.n; P.gen=g;
+  eucFillLane(pr,g.lane,g.rot);
+  eucSel=g.form; eucRot=g.rot; $('eucLane').value=g.lane; renderEucList(); renderEuc();
+  syncControls(); renderGrid(); renderGenChip(); renderHum(); save(); rebuild();
+}
+function genDetach(){
+  if(!P.gen) return;
+  pushHist(); P.gen=null; renderGenChip(); renderHum(); save(); rebuild();
+}
+
 function renderChars(){
-  $('chars').innerHTML=Object.entries(STYLES).map(([k,st])=>`<button class="charbtn${P.style===k?' on':''}" role="radio" aria-checked="${P.style===k}" data-style="${k}"><canvas width="96" height="80"></canvas>${CHARS[k].name}<small>${st.n} · ${st.bpm} BPM</small></button>`).join('');
+  $('chars').innerHTML=Object.entries(STYLES).map(([k,st])=>`<button class="charbtn${P.style===k?' on':''}" type="button" role="radio" aria-checked="${P.style===k}" data-style="${k}"><canvas width="96" height="80"></canvas>${CHARS[k].name}<small>${st.n} · ${st.bpm} BPM</small></button>`).join('');
   document.querySelectorAll('.charbtn').forEach(b=>drawDrummer(b.querySelector('canvas'),CHARS[b.dataset.style],0.5,P.kit));
   updateCharInfo();
 }
-function updateCharInfo(){ const st=STYLES[P.style]||STYLES.rock; $('charName').textContent=CHARS[P.style].name; $('charStyle').textContent=`${st.n} · ${st.bpm} BPM · ${st.beats} tempos em ${st.sub===3?'tercinas':'semicolcheias'}${st.swing>50?' · swing '+st.swing+'%':''}`;
-  const k=st.kit&&KITS.find(x=>x.id===st.kit); const b=$('useKit'); b.hidden=!k||P.kit===st.kit; if(k) b.textContent='🥁 Usar o kit dele: '+k.name.replace(/^Indie · /,''); }
+function updateCharInfo(){
+  const st=STYLES[P.style]||STYLES.rock; $('charName').textContent=CHARS[P.style].name;
+  $('charStyle').textContent=`Estilo base: ${st.n} · ${st.bpm} BPM sugerido · ${st.beats} tempos em ${st.sub===3?'tercinas':st.sub===4?'semicolcheias':'colcheias'}${st.swing>50?' · swing '+st.swing+'%':''}`;
+  const k=st.kit&&KITS.find(x=>x.id===st.kit); const b=$('useKit'); b.hidden=!k||P.kit===st.kit; if(k) b.textContent='🥁 Usar o kit dele: '+k.name.replace(/^Indie · /,'');
+}
 $('useKit').addEventListener('click',()=>{ const st=STYLES[P.style]; if(st&&st.kit) selectKit(st.kit,true).then(updateCharInfo); });
-$('chars').addEventListener('click',e=>{ const b=e.target.closest('.charbtn'); if(!b) return; P.style=b.dataset.style; document.querySelectorAll('.charbtn').forEach(x=>{ x.classList.toggle('on',x===b); x.setAttribute('aria-checked',x===b); }); updateCharInfo(); applyStyle(P.style); });
-$('applyStyle').addEventListener('click',()=>applyStyle(P.style));
+$('chars').addEventListener('click',e=>{
+  const b=e.target.closest('.charbtn'); if(!b) return;
+  P.style=b.dataset.style;
+  document.querySelectorAll('.charbtn').forEach(x=>{ x.classList.toggle('on',x===b); x.setAttribute('aria-checked',x===b); });
+  updateCharInfo(); save(); rebuild();
+});
 function stageLoop(){ const now=ctx.currentTime; visTick(now); const ch=CHARS[P.style]||CHARS.rock; document.querySelectorAll('canvas.stage').forEach(cv=>{ if(cv.offsetParent) drawDrummer(cv,ch,now,P.kit); });
   const ks=$('kitSvg'); if(ks.offsetParent) ks.querySelectorAll('[data-pl]').forEach(g=>g.classList.toggle('hit',now-(VIS.last[g.dataset.pl]??-9)<0.09));
   requestAnimationFrame(stageLoop); }
@@ -1367,7 +1631,13 @@ function syncControls(){
   SELECTS.forEach(k=>$(k).value=P[k]); CHECKS.forEach(k=>$(k).checked=P[k]);
   ['beats','sub','gbars','bpm'].forEach(k=>$(k).value=P[k]);
   $('clickBtn').classList.toggle('on',P.click); $('clickBtn').setAttribute('aria-pressed',P.click);
+  if($('humMix')){ $('humMix').value=humMix; $('humMixO').textContent=humMix+'%'; }
+  syncListen();
   syncFancy();
+}
+function syncListen(){
+  const m=P.listen==='padrao'?'padrao':'take';
+  document.querySelectorAll('[data-listen]').forEach(b=>{ const on=b.dataset.listen===m; b.classList.toggle('on',on); b.setAttribute('aria-pressed',on); });
 }
 SLIDERS.forEach(k=>$(k).addEventListener('input',()=>{ P[k]=+$(k).value; $(k+'O').textContent=FMT[k](P[k]); if(G) G.update(); save(); debRebuild(); }));
 SELECTS.forEach(k=>$(k).addEventListener('change',()=>{ const v=$(k).value; P[k]= isNaN(+v)?v:+v; if(G) G.update(); save(); rebuild(); }));
@@ -1378,8 +1648,34 @@ $('bpm').addEventListener('change',()=>setBpm(+$('bpm').value));
 $('bpmUp').addEventListener('click',()=>setBpm(P.bpm+1)); $('bpmDown').addEventListener('click',()=>setBpm(P.bpm-1));
 $('clickBtn').addEventListener('click',()=>{ P.click=!P.click; syncControls(); save(); if(playing) clickNext=Math.max(clickNext,ctx.currentTime); });
 $('play').addEventListener('click',()=>playing?stop():start());
-document.addEventListener('keydown',e=>{ if(e.code==='Space' && !['INPUT','SELECT','TEXTAREA','BUTTON'].includes(e.target.tagName)){ e.preventDefault(); playing?stop():start(); } });
-$('tabs').addEventListener('click',e=>{ const b=e.target.closest('button'); if(!b) return; document.querySelectorAll('nav button').forEach(x=>x.classList.toggle('on',x===b)); document.querySelectorAll('section').forEach(s=>s.classList.toggle('on',s.id===b.dataset.tab)); });
+document.querySelectorAll('[data-listen]').forEach(b=>b.addEventListener('click',()=>setListen(b.dataset.listen)));
+$('playPat').addEventListener('click',()=>playMode('padrao'));
+$('playTake').addEventListener('click',()=>playMode('take'));
+const typingTag=t=>t&&['INPUT','SELECT','TEXTAREA'].includes(t.tagName);
+document.addEventListener('keydown',e=>{
+  if(e.code==='Space' && !['INPUT','SELECT','TEXTAREA','BUTTON'].includes(e.target.tagName)){ e.preventDefault(); playing?stop():start(); return; }
+  if((e.ctrlKey||e.metaKey) && !e.altKey && !typingTag(e.target)){
+    const k=e.key.toLowerCase();
+    if(k==='z'){ e.preventDefault(); if(e.shiftKey) redo(); else undo(); }
+    else if(k==='y'){ e.preventDefault(); redo(); }
+  }
+});
+const TABS=['ritmo','tocar','som','exportar'];
+function showTab(tab){
+  if(!TABS.includes(tab)) tab='ritmo';
+  document.querySelectorAll('#tabs button').forEach(x=>{ const on=x.dataset.tab===tab; x.classList.toggle('on',on); x.setAttribute('aria-current',on?'page':'false'); });
+  document.querySelectorAll('.wrap > section').forEach(s=>s.classList.toggle('on',s.id===tab));
+  try{ window.history.replaceState(null,'','#'+tab); }catch(e){}
+  if(window.scrollY) window.scrollTo(0,0);
+}
+$('tabs').addEventListener('click',e=>{ const b=e.target.closest('button'); if(!b) return; showTab(b.dataset.tab); });
+$('statusbar').addEventListener('click',e=>{
+  const c=e.target.closest('[data-goto]'); if(!c) return;
+  showTab(c.dataset.goto);
+  if(c.id==='chipHum'){ const h=$('humCard'); if(h) h.scrollIntoView({behavior:'smooth',block:'center'}); }
+});
+function currentTab(){ const h=(location.hash||'').replace('#',''); return TABS.includes(h)?h:'ritmo'; }
+addEventListener('hashchange',()=>showTab(currentTab()));
 
 // ---------- UI: mesa ----------
 function soundSelect(lane){
@@ -1563,8 +1859,8 @@ function humBlockNS(sg,off,stepSec){
 }
 async function humanize(){
   const st=$('humStatus'), btn=$('humanize');
-  if(P.beats!==4||P.sub!==4){ st.textContent='O GrooVAE só humaniza 4/4 com semicolcheias (4 tempos, subdivisão 4). Muda a métrica ou usa o resto.'; return; }
-  btn.disabled=true; let vae=null;
+  if(P.beats!==4||P.sub!==4){ st.textContent='O GrooVAE só humaniza 4/4 com semicolcheias (4 tempos, subdivisão 4). A métrica atual é '+meterName()+'.'; renderHum(); return; }
+  btn.disabled=true; btn.dataset.busy='1'; let vae=null;
   try{
     st.textContent='A carregar o Magenta.js…';
     const mm=await loadMagenta();
@@ -1598,18 +1894,51 @@ async function humanize(){
   }catch(e){
     HUM=null;
     st.textContent='Não consegui humanizar: '+((e&&(e.message||e))||'erro')+'. O Magenta.js e o modelo precisam de internet.';
+    rebuild();
   }finally{
     if(vae){ try{ vae.dispose(); }catch(e){} }
-    btn.disabled=false;
+    delete btn.dataset.busy;
+    renderHum();
   }
 }
 
-function projBytes(){ return new TextEncoder().encode(JSON.stringify({P,grid,sticking,mix,setups:SETUPS},null,1)); }
+function serializeHum(){ return HUM ? {key:HUM.key, map:[...HUM.map]} : null; }
+function parseHum(h){ return h && typeof h.key==='string' && Array.isArray(h.map) ? {key:h.key, map:new Map(h.map)} : null; }
+function humState(){
+  const elig=P.beats===4 && P.sub===4;
+  let code, label, short;
+  if(!HUM){ code='off'; label='sem humanização'; short='off'; }
+  else if(HUM.key!==humKey()){ code='stale'; label='desatualizada'; short='desatualizada'; }
+  else if(humMix<=0){ code='zero'; label='0%'; short='0%'; }
+  else { code='active'; label='ativa a '+humMix+'%'; short='ativa '+humMix+'%'; }
+  return {elig, code, label, short};
+}
+function renderHum(){
+  const hs=humState(), card=$('humCard'); if(!card) return;
+  card.classList.toggle('ineligible',!hs.elig);
+  const el=$('humElig'); el.textContent=hs.elig?'✓ 4/4 com semicolcheias — o GrooVAE pode humanizar este ritmo.':'✗ Só em 4/4 com semicolcheias (métrica atual: '+meterName()+').';
+  el.className='humElig '+(hs.elig?'ok':'bad');
+  let txt;
+  if(!hs.elig) txt='O GrooVAE está indisponível para esta métrica. Podes continuar a tocar e exportar; o take sai tal como está na grelha e em Tocar.';
+  else if(hs.code==='off') txt='Ainda não há humanização aplicada. O take e a exportação saem exatamente como estão na grelha e em Tocar.';
+  else if(hs.code==='stale') txt='Desatualizada: o ritmo, o tempo, a interpretação ou a forma mudaram depois de humanizar. O take e a exportação estão a usar o take original — volta a pedir a humanização.';
+  else if(hs.code==='zero') txt='Humanização calculada mas com quantidade 0%: o take e a exportação saem sem desvio.';
+  else txt='Ativa a '+humMix+'%: o take e a exportação usam esta humanização ('+HUM.map.size+' golpes).';
+  $('humState').textContent=txt;
+  $('humanize').disabled=!hs.elig || ($('humanize').dataset.busy==='1');
+  $('humanizeOff').disabled=!HUM;
+  $('humMix').disabled=!hs.elig;
+  $('humMix').value=humMix; $('humMixO').textContent=humMix+'%';
+  const chip=$('chipHum');
+  if(chip){ chip.innerHTML='Humanização <b>'+hs.short+'</b>'; chip.classList.toggle('on',hs.code==='active'); chip.classList.toggle('warn',hs.code==='stale'||hs.code==='zero'); }
+}
+
+function projBytes(){ return new TextEncoder().encode(JSON.stringify({P,grid,sticking,mix,humMix,hum:serializeHum(),setups:BIB,version:2},null,1)); }
 let downloads=null;
 try{ window.claude && window.claude.use && window.claude.use('downloads').then(d=>downloads=d).catch(()=>{}); }catch(e){}
 $('humanize').addEventListener('click',humanize);
-$('humanizeOff').addEventListener('click',()=>{ HUM=null; $('humStatus').textContent='Humanização desligada.'; rebuild(); });
-$('humMix').addEventListener('input',()=>{ humMix=+$('humMix').value; $('humMixO').textContent=humMix+'%'; debRebuild(); });
+$('humanizeOff').addEventListener('click',()=>{ HUM=null; $('humStatus').textContent='Humanização desligada.'; save(); rebuild(); });
+$('humMix').addEventListener('input',()=>{ humMix=+$('humMix').value; $('humMixO').textContent=humMix+'%'; renderHum(); save(); debRebuild(); });
 $('export').addEventListener('click',async()=>{
   const st=$('expStatus'); const btn=$('export'); btn.disabled=true;
   try{
@@ -1644,55 +1973,223 @@ $('saveJson').addEventListener('click',async()=>{
     else { const a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download=base; document.body.appendChild(a); a.click(); a.remove(); st.textContent=`Projeto guardado em ${base}.`; }
   }catch(err){ st.textContent= err&&err.code==='declined'?'Exportação cancelada.':'Falhou ao guardar o projeto: '+(err&&(err.message||err.code)||err); }
 });
-$('importJson').addEventListener('change',async e=>{ const f=e.target.files[0]; if(!f) return; try{ const o=JSON.parse(await f.text()); P={...P_DEFAULT,...o.P}; grid=o.grid; sticking=o.sticking||[]; mix={...defaultMix(),...o.mix}; if(o.setups){ Object.entries(o.setups).forEach(([t,l])=>{ SETUPS[t]=SETUPS[t]||[]; l.forEach(it=>{ if(!SETUPS[t].some(x=>x.name===it.name)) SETUPS[t].push(it); }); }); saveSetups(); renderSetups(); } syncControls(); renderGrid(); renderMix(); renderChars(); await selectKit(P.kit,false); save(); rebuild(); $('expStatus').textContent='Projeto importado (com setups).'; }catch(err){ $('expStatus').textContent='Esse ficheiro não é um projeto do Rudimentos.'; } });
+$('importJson').addEventListener('change',async e=>{
+  const f=e.target.files[0]; if(!f) return;
+  try{
+    const o=JSON.parse(await f.text());
+    if(!o||!o.P||!o.grid) throw new Error('projeto inválido');
+    await bibApply('projeto',{P:o.P,grid:o.grid,sticking:o.sticking,mix:o.mix,humMix:o.humMix,hum:o.hum});
+    const src=o.biblioteca||o.setups; let added=0;
+    if(src && typeof src==='object'){
+      const legacy=!BIB_ORDER.some(k=>Array.isArray(src[k]));
+      BIB_ORDER.forEach(k=>{
+        let list=null;
+        if(legacy){ list=null; Object.entries(src).forEach(([t,l])=>{ if(LEGACY_SCOPE[t]===k && Array.isArray(l)){ list=list||[]; list=list.concat(l); } }); }
+        else if(Array.isArray(src[k])) list=src[k];
+        if(!list) return;
+        list.forEach(it=>{ const c=cleanBibItem(it); if(c && !BIB[k].some(x=>x.name===c.name)){ BIB[k].push(c); added++; } });
+      });
+      saveBib(); renderBib();
+    }
+    e.target.value='';
+    $('expStatus').textContent='Projeto importado'+(added?' (biblioteca: '+added+' preset(s) novo(s))':'')+'.';
+  }catch(err){
+    e.target.value='';
+    $('expStatus').textContent='Esse ficheiro não é um projeto do Rudimentos.';
+  }
+});
 
-
-// ---------- setups por separador ----------
-const TAB_KEYS={
-  padrao:{p:['beats','sub','gbars'],grid:true,label:'Padrão'},
-  baterista:{p:['style','hand','swing','swingUnit','feel','hTime','breath','intensity','hVel','ghosts','vari','seed','rollLoose','rollRush','rollCresc','songBars','fillEvery','fillAmt','crash','ending','countIn','bpm'],label:'Baterista'},
-  sono:{p:['room','roomAmt','crush','tune','damp','cymRes','kickBody','persp','comp','tape','lofi','master','byp'],label:'Pedaleira'},
-  kit:{p:['kit'],mix:true,label:'Kit'},
-  exportar:{all:true,label:'Sessão'},
+// ---------- biblioteca unificada: projeto / ritmo / tocar / som ----------
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const BIB_KEY='baterista.biblioteca';
+const BIB_ORDER=['projeto','ritmo','tocar','som'];
+const LEGACY_SCOPE={padrao:'ritmo',baterista:'tocar',sono:'som',kit:'som',exportar:'projeto'};
+const BIB_KEYS={
+  projeto:{label:'Projeto',all:true,
+    desc:'Guarda e repõe o projeto inteiro: ritmo, interpretação, humanização e som. Para levar também a biblioteca, exporta o projeto em JSON.'},
+  ritmo:{label:'Ritmo',p:['beats','sub','gbars','gen'],grid:true,
+    desc:'Só o Ritmo: métrica, compassos do padrão, grelha escrita, stickings e gerador euclidiano. O take, o tempo e o som ficam como estão.'},
+  tocar:{label:'Tocar',p:['style','hand','swing','swingUnit','feel','hTime','breath','intensity','hVel','ghosts','vari','seed','rollLoose','rollRush','rollCresc','songBars','fillEvery','fillAmt','crash','ending','countIn','bpm'],hum:true,
+    desc:'Só Tocar: personagem, interpretação, forma do take, tempo e humanização (incluindo a humanização calculada, se existir).'},
+  som:{label:'Som',p:['kit','room','roomAmt','crush','tune','damp','cymRes','kickBody','persp','comp','tape','lofi','master','byp'],mix:true,
+    desc:'Só Som: kit, mistura das peças e pedaleira (espaço, efeitos e afinação).'},
 };
-let SETUPS={};
-function loadSetups(){ try{ SETUPS=JSON.parse(localStorage.getItem('baterista.setups'))||{}; }catch(e){ SETUPS={}; } }
-function saveSetups(){ try{ localStorage.setItem('baterista.setups',JSON.stringify(SETUPS)); }catch(e){} }
-function snapshot(tab){
-  const k=TAB_KEYS[tab];
-  if(k.all) return JSON.parse(JSON.stringify({P,grid,sticking,mix}));
-  const o={P:{}}; k.p.forEach(x=>o.P[x]=P[x]);
+let BIB={projeto:[],ritmo:[],tocar:[],som:[]};
+let bibScope='projeto';
+function cleanBibItem(it){ if(!it||typeof it!=='object'||!it.name||it.data==null) return null; return {name:String(it.name),data:it.data,ts:+it.ts||Date.now()}; }
+function loadBib(){
+  BIB={projeto:[],ritmo:[],tocar:[],som:[]};
+  let raw=null; try{ raw=JSON.parse(localStorage.getItem(BIB_KEY)); }catch(e){}
+  if(raw && typeof raw==='object'){
+    BIB_ORDER.forEach(k=>{ if(Array.isArray(raw[k])) BIB[k]=raw[k].map(cleanBibItem).filter(Boolean); });
+    return;
+  }
+  // primeira utilização da versão nova: importa os setups antigos (sem apagar a chave antiga)
+  let old=null; try{ old=JSON.parse(localStorage.getItem('baterista.setups')); }catch(e){}
+  if(old && typeof old==='object'){
+    Object.entries(old).forEach(([t,l])=>{ const nk=LEGACY_SCOPE[t]; if(!nk||!Array.isArray(l)) return; l.forEach(it=>{ const c=cleanBibItem(it); if(c) BIB[nk].push(c); }); });
+    saveBib();
+  }
+}
+function saveBib(){ try{ localStorage.setItem(BIB_KEY,JSON.stringify(BIB)); }catch(e){} }
+function bibSnapshot(scope){
+  if(scope==='projeto') return JSON.parse(JSON.stringify({P,grid,sticking,mix,humMix,hum:serializeHum()}));
+  const k=BIB_KEYS[scope], o={P:{}};
+  (k.p||[]).forEach(x=>{ o.P[x]= x==='gen' ? (P.gen?{...P.gen}:null) : P[x]; });
   if(k.grid){ o.grid=JSON.parse(JSON.stringify(grid)); o.sticking=[...sticking]; }
   if(k.mix) o.mix=JSON.parse(JSON.stringify(mix));
+  if(k.hum){ o.humMix=humMix; o.hum=serializeHum(); }
   return o;
 }
-async function applySnapshot(tab,o){
-  const k=TAB_KEYS[tab]; const prevKit=P.kit;
-  if(k.grid||k.all) pushHist();
-  Object.assign(P,o.P||{});
-  if(o.grid){ grid=JSON.parse(JSON.stringify(o.grid)); sticking=[...(o.sticking||[])]; resizeGrid(); }
-  if(o.mix) mix={...defaultMix(),...JSON.parse(JSON.stringify(o.mix))};
-  syncControls(); renderGrid(); renderMix(); renderChars(); if(G) G.update();
-  if(P.kit!==prevKit) await selectKit(P.kit,false); else { if(o.mix&&kitInfo){ kitMap=JSON.parse(JSON.stringify(await fetchKit(kitInfo))); await applyOverrides(); renderGrid(); renderMix(); } save(); rebuild(); }
+async function bibApply(scope,o){
+  const k=BIB_KEYS[scope]; if(!k||!o) return;
+  const prevKit=P.kit;
+  if(scope==='projeto'){
+    if(!o.P||!o.grid) throw new Error('projeto inválido');
+    pushHist();
+    P={...P_DEFAULT,...JSON.parse(JSON.stringify(o.P))};
+    P.byp=(P.byp&&typeof P.byp==='object')?P.byp:{};
+    if(!STYLES[P.style]) P.style='rock';
+    P.listen=P.listen==='padrao'?'padrao':'take';
+    P.gen=validGen(P.gen);
+    grid=JSON.parse(JSON.stringify(o.grid)); sticking=[...(o.sticking||[])];
+    mix={...defaultMix(),...JSON.parse(JSON.stringify(o.mix||{}))};
+    if(o.humMix!=null) humMix=Math.max(0,Math.min(100,+o.humMix));
+    HUM=parseHum(o.hum);
+  } else {
+    if(k.grid) pushHist();
+    const src=o.P||{};
+    Object.keys(src).forEach(x=>{
+      if(x==='gen') P.gen=validGen(src[x]);
+      else if(x==='byp') P.byp=(src[x]&&typeof src[x]==='object')?JSON.parse(JSON.stringify(src[x])):{};
+      else if(x in P_DEFAULT || x==='kit') P[x]=src[x];
+    });
+    if(k.grid){ if(!('gen' in src)) P.gen=null; grid=JSON.parse(JSON.stringify(o.grid||grid)); sticking=[...(o.sticking||[])]; }
+    if(k.mix) mix={...defaultMix(),...JSON.parse(JSON.stringify(o.mix||{}))};
+    if(k.hum){ if(o.humMix!=null) humMix=Math.max(0,Math.min(100,+o.humMix)); HUM=parseHum(o.hum); }
+  }
+  resizeGrid();
+  syncControls(); renderGrid(); renderMix(); renderChars();
+  if(P.kit!==prevKit || (k.mix && kitInfo)){
+    if(P.kit!==prevKit) await selectKit(P.kit,false);
+    else {
+      try{ kitMap=JSON.parse(JSON.stringify(await fetchKit(kitInfo))); await applyOverrides(); }catch(e){}
+      renderGrid(); renderMix(); save(); rebuild();
+    }
+  } else { save(); rebuild(); }
+  if(G) G.update();
 }
-function renderSetups(){
-  document.querySelectorAll('.setups').forEach(box=>{
-    const tab=box.dataset.tab, k=TAB_KEYS[tab], list=SETUPS[tab]||[];
-    const id='su_'+tab, open=box.querySelector('details[open]')?' open':'';
-    box.innerHTML=`<details${open}><summary>💾 Setups · ${k.label}${list.length?' ('+list.length+')':''}</summary><div class="subar">
-      <select id="${id}" aria-label="Setups guardados de ${k.label}"><option value="">${list.length?'Escolhe um para o carregar…':'Ainda sem setups guardados'}</option>${list.map((x,i)=>`<option value="${i}">${x.name}</option>`).join('')}</select>
-      <input id="${id}_n" type="text" placeholder="${k.label} ${list.length+1}" aria-label="Nome do setup">
-      <button class="btn" data-act="save">Guardar</button>
-      <button class="btn" data-act="del" ${list.length?'':'disabled'}>Apagar</button>
-      <span class="ok" id="${id}_ok"></span></div></details>`;
-  });
+function renderBib(){
+  const k=BIB_KEYS[bibScope], list=BIB[bibScope]||[];
+  document.querySelectorAll('#bibScopes button').forEach(b=>{ const on=b.dataset.scope===bibScope; b.classList.toggle('on',on); b.setAttribute('aria-pressed',on); });
+  $('bibScopeName').textContent=k.label;
+  $('bibContents').textContent=k.desc;
+  const sel=$('bibList'), prev=sel.value;
+  sel.innerHTML=`<option value="">${list.length?'Escolhe um preset para carregar…':'Ainda sem presets guardados'}</option>`+list.map((x,i)=>`<option value="${i}">${esc(x.name)}</option>`).join('');
+  if(prev!=='' && +prev<list.length) sel.value=prev;
+  $('bibDel').disabled=!list.length;
 }
-document.addEventListener('click',e=>{ document.querySelectorAll('.setups details[open]').forEach(d=>{ if(!d.contains(e.target)) d.open=false; }); });
-document.addEventListener('change',e=>{ const box=e.target.closest('.setups'); if(!box||e.target.tagName!=='SELECT') return; const tab=box.dataset.tab, i=e.target.value; if(i==='') return; const it=(SETUPS[tab]||[])[+i]; if(!it) return; applySnapshot(tab,it.data); $('su_'+tab+'_ok').textContent='“'+it.name+'” carregado'; });
-document.addEventListener('click',e=>{ const b=e.target.closest('.setups button'); if(!b) return; const box=b.closest('.setups'), tab=box.dataset.tab, id='su_'+tab; const list=SETUPS[tab]=SETUPS[tab]||[];
-  if(b.dataset.act==='save'){ const name=($(id+'_n').value||'').trim()||(TAB_KEYS[tab].label+' '+(list.length+1)); const ix=list.findIndex(x=>x.name===name); const it={name,data:snapshot(tab),ts:Date.now()}; if(ix>=0) list[ix]=it; else list.push(it); saveSetups(); renderSetups(); $(id).value=String(ix>=0?ix:list.length-1); $(id+'_ok').textContent='“'+name+'” guardado'; }
-  if(b.dataset.act==='del'){ const i=$(id).value; if(i===''){ $(id+'_ok').textContent='Escolhe primeiro o setup a apagar'; return; } const [it]=list.splice(+i,1); saveSetups(); renderSetups(); $(id+'_ok').textContent='“'+it.name+'” apagado'; }
+function renderBibStatus(msg){ const el=$('bibStatus'); if(el) el.textContent=msg; }
+$('bibScopes').addEventListener('click',e=>{
+  const b=e.target.closest('button[data-scope]'); if(!b) return;
+  bibScope=b.dataset.scope; renderBib(); renderBibStatus('');
 });
+$('bibList').addEventListener('change',()=>renderBibStatus(''));
+$('bibLoad').addEventListener('click',async()=>{
+  const list=BIB[bibScope]||[], i=$('bibList').value;
+  if(i===''){ renderBibStatus('Escolhe primeiro um preset para carregar.'); return; }
+  const it=list[+i]; if(!it) return;
+  try{
+    renderBibStatus('A carregar…');
+    await bibApply(bibScope,it.data);
+    renderBibStatus('“'+it.name+'” carregado em '+BIB_KEYS[bibScope].label+'.');
+  }catch(err){ renderBibStatus('Não consegui carregar esse preset.'); }
+});
+$('bibSave').addEventListener('click',()=>{
+  const k=BIB_KEYS[bibScope], list=BIB[bibScope]=BIB[bibScope]||[];
+  const name=($('bibName').value||'').trim()||(k.label+' '+(list.length+1));
+  const it={name,data:bibSnapshot(bibScope),ts:Date.now()};
+  const ix=list.findIndex(x=>x.name===name); if(ix>=0) list[ix]=it; else list.push(it);
+  saveBib(); renderBib();
+  $('bibList').value=String(ix>=0?ix:list.length-1);
+  $('bibName').value='';
+  renderBibStatus('“'+name+'” guardado em '+k.label+'.');
+});
+$('bibDel').addEventListener('click',()=>{
+  const list=BIB[bibScope]||[], i=$('bibList').value;
+  if(i==='' || !list[+i]){ renderBibStatus('Escolhe primeiro o preset a apagar.'); return; }
+  const [it]=list.splice(+i,1);
+  saveBib(); renderBib();
+  renderBibStatus('“'+it.name+'” apagado.');
+});
+
+// ---------- estado global: chips, resumo, linha do tempo, avisos ----------
+function meterName(){ return P.sub===3 ? (P.beats*3)+'/8' : P.beats+'/4'; }
+function subName(){ return P.sub===3?'tercinas':P.sub===4?'semicolcheias':'colcheias'; }
+function gridHasHits(){ return LANES.some(l=>(grid[l.id]||[]).some(c=>c&&c!=='-')); }
+function renderGenChip(){
+  const el=$('genChip'); if(!el) return;
+  const g=validGen(P.gen);
+  if(!g){ el.hidden=true; el.innerHTML=''; return; }
+  const pr=EUCLID[g.form];
+  el.hidden=false;
+  el.innerHTML=`<span class="dot"></span><span>Gerador: <b>${esc(LANE[g.lane].name)} · E(${pr.k},${pr.n})</b> · ${esc(pr.name)}</span><output>rotação ${g.rot}/${pr.n}</output><button type="button" data-gen="prev" title="Rodar a forma para trás" aria-label="Rodar a forma para trás">◀</button><button type="button" data-gen="next" title="Rodar a forma para a frente" aria-label="Rodar a forma para a frente">▶</button><button type="button" class="x" data-gen="off" title="Deixar de seguir a forma (a grelha fica igual)" aria-label="Desligar o gerador">✕</button>`;
+}
+$('genChip').addEventListener('click',e=>{
+  const b=e.target.closest('[data-gen]'); if(!b) return;
+  if(b.dataset.gen==='prev') genRotate(-1);
+  else if(b.dataset.gen==='next') genRotate(1);
+  else genDetach();
+});
+function renderSummary(){
+  const hs=humState();
+  const kit=(kitInfo&&kitInfo.name)?kitInfo.name.replace(/^Indie · /,''):P.kit;
+  const items=[
+    ['Métrica', meterName()+' · '+subName(), false],
+    ['Padrão', P.gbars+(P.gbars===1?' compasso':' compassos')+' · '+steps()+' passos', false],
+    ['Take', P.songBars+' compassos', false],
+    ['Tempo', P.bpm+' BPM', false],
+    ['Humanização', hs.short, hs.code==='active'],
+    ['Kit', kit, false],
+  ];
+  const html=items.map(([l,v,hot])=>`<div class="sumitem${hot?' hot':''}"><small>${l}</small><b title="${esc(v)}">${esc(v)}</b></div>`).join('');
+  document.querySelectorAll('[data-summary]').forEach(el=>{ el.innerHTML=html; });
+}
+function renderTimeline(){
+  const el=$('takeTimeline'); if(!el) return;
+  let h='';
+  for(let b=0;b<P.songBars;b++){
+    const cls=['tlbar'], bits=[];
+    if(b===0 && P.crash){ cls.push('start'); bits.push('ataque'); }
+    if(P.fillEvery>0 && (b+1)%P.fillEvery===0){ cls.push('fill'); bits.push('virada'); }
+    if(P.ending && b===P.songBars-1){ cls.push('end'); bits.push('prato final'); }
+    h+=`<div class="${cls.join(' ')}" data-bar="${b}" title="Compasso ${b+1}${bits.length?' · '+bits.join(', '):''}">${b+1}</div>`;
+  }
+  el.innerHTML=h;
+}
+function renderWarnings(){
+  const w=[];
+  if(HUM && HUM.key!==humKey()) w.push('A humanização está desatualizada: o ritmo ou a interpretação mudaram depois de humanizar. O take e a exportação estão a usar o take original; volta a Tocar → Humanização para a aplicar outra vez.');
+  else if(HUM && humMix<=0) w.push('A humanização está calculada mas com quantidade 0%: não está a alterar o take nem a exportação.');
+  if(!gridHasHits()) w.push('A grelha do Ritmo está vazia — o padrão não toca nada e o take só tem as camadas geradas (viradas, pratos, ghosts).');
+  const html=w.length?w.map(t=>`<span class="warnitem">⚠ ${esc(t)}</span>`).join(''):'<span class="okitem">Sem avisos: o take, o modo Padrão e a exportação estão coerentes.</span>';
+  document.querySelectorAll('[data-warn]').forEach(el=>{ el.innerHTML=html; });
+}
+function refreshUI(){
+  const hs=humState();
+  renderGenChip();
+  const cR=$('chipRitmo'); if(cR) cR.innerHTML='Ritmo <b>'+esc(P.gbars+'× '+meterName())+'</b>';
+  const cT=$('chipTocar'); if(cT){ const ch=CHARS[P.style]||{name:P.style}; cT.innerHTML='Tocar <b>'+esc(ch.name)+' · '+P.bpm+' BPM</b>'; }
+  const cS=$('chipSom'); if(cS){ const kn=kitInfo?kitInfo.name.split('·').pop().trim():P.kit; cS.innerHTML='Som <b>'+esc(kn)+'</b>'; }
+  const cK=$('chipTake'); if(cK){ const sec=Math.round(P.songBars*P.beats*60/P.bpm); cK.innerHTML='Take <b>'+P.songBars+' comp. · '+sec+' s</b>'; }
+  renderSummary(); renderTimeline(); renderWarnings(); renderHum();
+  syncListen(); updateHistBtns();
+  const note=$('takeModeNote');
+  if(note) note.textContent = P.listen==='padrao'
+    ? `O transporte está em Padrão: repete ${P.gbars} ${P.gbars===1?'compasso':'compassos'} da grelha escrita, sem camadas geradas nem humanização.`
+    : `O transporte está em Take: ${P.songBars} compassos com interpretação, viradas e humanização.`;
+  lastPh=-1;
+}
 
 // ---------- controlos da pedaleira: botões rotativos, palavras, pad XY, pedais ----------
 // "P:chave" escreve no controlo original escondido (#raw) e dispara 'input', como antes;
@@ -1748,12 +2245,12 @@ document.addEventListener('click',e=>{
   else return;
   syncFancy();
 });
-const ROOMS=[['booth','cabine seca','<rect x="30" y="12" width="36" height="42" fill="none" stroke="currentColor" stroke-width="3"/><path d="M36 20h24M36 28h24M36 36h24M36 44h24" stroke="currentColor" opacity=".45"/>'],
-  ['studio','estúdio de madeira','<rect x="10" y="12" width="76" height="44" fill="none" stroke="currentColor" stroke-width="3"/><path d="M16 18h10v32H16zM70 18h10v32H70z" fill="currentColor" opacity=".45"/><circle cx="48" cy="34" r="8" fill="none" stroke="currentColor" stroke-width="3"/>'],
-  ['garage','garagem','<path d="M10 56V26L48 8l38 18v30" fill="none" stroke="currentColor" stroke-width="3"/><path d="M24 56V32h48v24" fill="none" stroke="currentColor" stroke-width="3"/><path d="M24 39h48M24 46h48M24 52h48" stroke="currentColor"/>'],
-  ['hall','sala grande','<path d="M8 56V18h80v38" fill="none" stroke="currentColor" stroke-width="3"/><path d="M14 46h68M18 40h60M22 34h52" stroke="currentColor" opacity=".6"/><rect x="34" y="22" width="28" height="6" fill="currentColor"/>'],
-  ['church','igreja','<path d="M28 58V26l20-16 20 16v32" fill="none" stroke="currentColor" stroke-width="3"/><path d="M48 0v14M42 6h12" stroke="currentColor" stroke-width="3"/><path d="M42 58V40a6 6 0 0 1 12 0v18" fill="none" stroke="currentColor" stroke-width="3"/>']];
-document.querySelector('.rooms[data-sel="room"]').innerHTML=ROOMS.map(([v,n,a])=>`<button class="room" data-v="${v}" role="radio"><svg viewBox="0 0 96 64" aria-hidden="true">${a}</svg>${n}</button>`).join('');
+const ROOMS=[['booth','cabine seca','<rect x="30" y="12" width="36" height="42" fill="none" stroke="currentColor" stroke-width="3"/><path d="M36 20h24M36 28h24M36 36h24M36 44h24" stroke="currentColor" opacity=".45"/>','Cabine seca: reverb curto e seco, quase sem cauda — som próximo e controlado.'],
+  ['studio','estúdio de madeira','<rect x="10" y="12" width="76" height="44" fill="none" stroke="currentColor" stroke-width="3"/><path d="M16 18h10v32H16zM70 18h10v32H70z" fill="currentColor" opacity=".45"/><circle cx="48" cy="34" r="8" fill="none" stroke="currentColor" stroke-width="3"/>','Estúdio de madeira: reverb curto e definido, com reflexões de sala de madeira — calor e detalhe.'],
+  ['garage','garagem','<path d="M10 56V26L48 8l38 18v30" fill="none" stroke="currentColor" stroke-width="3"/><path d="M24 56V32h48v24" fill="none" stroke="currentColor" stroke-width="3"/><path d="M24 39h48M24 46h48M24 52h48" stroke="currentColor"/>','Garagem: reverb médio, mais áspero e vivo — sala crua e presente.'],
+  ['hall','sala grande','<path d="M8 56V18h80v38" fill="none" stroke="currentColor" stroke-width="3"/><path d="M14 46h68M18 40h60M22 34h52" stroke="currentColor" opacity=".6"/><rect x="34" y="22" width="28" height="6" fill="currentColor"/>','Sala grande: reverb longo e amplo, com cauda bem audível.'],
+  ['church','igreja','<path d="M28 58V26l20-16 20 16v32" fill="none" stroke="currentColor" stroke-width="3"/><path d="M48 0v14M42 6h12" stroke="currentColor" stroke-width="3"/><path d="M42 58V40a6 6 0 0 1 12 0v18" fill="none" stroke="currentColor" stroke-width="3"/>','Igreja: reverb muito longo e etéreo, de espaço grande de pedra.']];
+document.querySelector('.rooms[data-sel="room"]').innerHTML=ROOMS.map(([v,n,a,d])=>`<button class="room" data-v="${v}" role="radio" title="${esc(d)}"><svg viewBox="0 0 96 64" aria-hidden="true">${a}</svg>${n}</button>`).join('');
 // pad XY: x = caixa adiantada/atrasada (feel), y = swing
 const xy=$('xy');
 function xySet(fx,fy){ fx=Math.max(0,Math.min(1,fx)); fy=Math.max(0,Math.min(1,fy));
@@ -1786,15 +2283,35 @@ function syncFancy(skip){
 initKnobs(document);
 
 // ---------- guardar ----------
-function save(){ try{ localStorage.setItem('baterista.v2',JSON.stringify({P,grid,sticking,mix})); }catch(e){} }
-function load(){ try{ const o=JSON.parse(localStorage.getItem('baterista.v2')); if(o&&o.grid&&o.P){ P={...P_DEFAULT,...o.P}; grid=o.grid; sticking=o.sticking||[]; mix={...defaultMix(),...o.mix}; resizeGrid(); return true; } }catch(e){} return false; }
+function save(){ try{ localStorage.setItem('baterista.v2',JSON.stringify({P,grid,sticking,mix,humMix})); }catch(e){} }
+function load(){
+  try{
+    const o=JSON.parse(localStorage.getItem('baterista.v2')); if(!o||!o.grid||!o.P) return false;
+    P={...P_DEFAULT,...o.P};
+    P.byp=(P.byp&&typeof P.byp==='object')?P.byp:{};
+    if(!STYLES[P.style]) P.style='rock';
+    P.listen=P.listen==='padrao'?'padrao':'take';
+    P.gen=validGen(P.gen);
+    grid=o.grid; sticking=o.sticking||[]; mix={...defaultMix(),...o.mix};
+    if(o.humMix!=null) humMix=Math.max(0,Math.min(100,+o.humMix));
+    resizeGrid(); return true;
+  }catch(e){ return false; }
+}
 
 // ---------- arranque ----------
 mix=defaultMix();
-if(!load()){ grid=emptyGrid(); applyStyle('funk'); history=[]; }
+if(!load()){
+  grid=emptyGrid();
+  P={...P_DEFAULT};
+  applyGroove('funk',true);
+  history=[]; redoStack=[]; P.gen=null; P.listen='take';
+}
+loadBib();
 syncControls(); renderGrid(); renderMix(); updateRudStick(); eucInit();
 ['kitSel','kitSel2'].forEach(id=>$(id).addEventListener('change',()=>selectKit($(id).value,true)));
-loadSetups(); renderSetups(); renderChars(); requestAnimationFrame(stageLoop);
+renderGrooves(); renderChars(); renderBib(); showTab(currentTab());
+requestAnimationFrame(stageLoop);
+refreshUI();
 initKits();
 </script>
 <p style="margin:24px auto;padding:0 16px;text-align:center;font-size:13px;opacity:.75"><a href="privacy.html" data-privacy-link style="color:inherit">Privacidade</a></p>
